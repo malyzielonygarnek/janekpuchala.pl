@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Janek Puchała</title>
+<meta name="description" content="cześć tu Janek">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --tlo: #F7F7F5;
+    --tekst: #16161A;
+
+    /* ── ROZMIAR NAPISU ──
+       Środkowa wartość steruje wielkością. Większa = większy napis.
+       11vw ≈ pół ekranu. Spróbuj 9vw (mniej) albo 13vw (więcej). */
+    --skala: clamp(2.5rem, 11vw, 11rem);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root { --tlo: #16161A; --tekst: #F7F7F5; }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    display: grid;
+    place-items: center;
+    padding: 6vmin;
+    background: var(--tlo);
+    color: var(--tekst);
+    font-family: 'Montserrat', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Maska: przycina napis, żeby wjeżdżał "zza krawędzi", a nie z pustego miejsca */
+  .maska {
+    overflow: hidden;
+    padding: 0.18em 0.06em 0.12em;
+  }
+
+  h1 {
+    font-size: var(--skala);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    max-width: 9ch;
+    text-wrap: balance;
+
+    /* Czas trwania: większa wartość = wolniejsze wsuwanie */
+    animation: wsuwanie 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes wsuwanie {
+    from { transform: translateY(-115%); }
+    to   { transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    h1 { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="maska">
+    <h1>cześć tu Janek</h1>
+  </div>
+</body>
+</html>
