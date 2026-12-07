@@ -2,39 +2,190 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<title>janekpuchala.pl</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Janek Puchała — produkt, ludzie, zapachy</title>
+<meta name="description" content="Janek Puchała. Product manager z Krakowa. Rozbieram produkty na części i składam je lepiej.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <style>
-  html, body {
+  :root {
+    --bg: #111;
+    --fg: #f3efe8;
+    --muted: #a49d92;
+    --line: #2a2723;
+    --accent: #d9a441;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
     margin: 0;
-    height: 100%;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1.15rem;
+    line-height: 1.65;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--fg); }
+
+  /* Hero — kontynuacja starego „hejka tu janek” */
+  .hero {
+    min-height: 100vh;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: center;
-    background: #111;
+    padding: 0 6vw;
     overflow: hidden;
   }
-  h1 {
+  .hero h1 {
     font-family: 'Montserrat', sans-serif;
-    font-size: 50vh;
-    color: #fff;
+    font-weight: 700;
+    font-size: clamp(3.5rem, 13vw, 12rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
     margin: 0;
-    text-align: center;
     animation: slideDown 1s ease-out;
   }
+  .hero p {
+    max-width: 34rem;
+    margin: 2rem 0 0;
+    font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+    color: var(--muted);
+    animation: fadeIn 1s ease-out 0.6s both;
+  }
+  .hero p strong { color: var(--fg); font-weight: 600; }
+  .scroll {
+    margin-top: 3rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    animation: fadeIn 1s ease-out 1.2s both;
+    align-self: flex-start;
+  }
   @keyframes slideDown {
-    from {
-      transform: translateY(-150vh);
-      opacity: 0;
-    }
-    to {
-      transform: translateY(0);
-      opacity: 1;
-    }
+    from { transform: translateY(-150vh); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero h1, .hero p, .scroll { animation: none; }
+  }
+
+  /* Sekcje */
+  main { padding: 0 6vw 6rem; }
+  section {
+    display: grid;
+    grid-template-columns: minmax(8rem, 14rem) minmax(0, 38rem);
+    gap: 1rem 4rem;
+    padding: 4rem 0;
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0.35rem 0 0;
+  }
+  section p { margin: 0 0 1.1rem; }
+  section p:last-child { margin-bottom: 0; }
+  .lead { font-size: 1.4rem; line-height: 1.45; }
+  ul.plain { list-style: none; padding: 0; margin: 0; }
+  ul.plain li { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+  ul.plain li:first-child { padding-top: 0; }
+  ul.plain li:last-child { border-bottom: 0; }
+  ul.plain b {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .muted { color: var(--muted); }
+  .now-date {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  footer {
+    padding: 2rem 6vw 3rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  @media (max-width: 720px) {
+    section { grid-template-columns: 1fr; padding: 3rem 0; }
+    .lead { font-size: 1.25rem; }
   }
 </style>
 </head>
 <body>
-  <h1>hejka tu janek</h1>
+
+<header class="hero">
+  <h1>hejka,<br>tu janek</h1>
+  <p><strong>Product manager z Krakowa.</strong> Rozbieram produkty na części, sprawdzam, co naprawdę działa, i składam je lepiej.</p>
+  <a class="scroll" href="#o-mnie">więcej ↓</a>
+</header>
+
+<main>
+
+  <section id="o-mnie">
+    <h2>O mnie</h2>
+    <div>
+      <p class="lead">Pracuję w produkcie, bo lubię problemy, które mają ludzi po obu stronach: tych, którzy budują, i tych, którzy potem z tego korzystają.</p>
+      <p>Na co dzień jestem PM-em w TrueLoyal. Robimy programy lojalnościowe i retencję dla e-commerce, czyli to, co sprawia, że klient wraca. Wcześniej projektowałem jako UX designer i współprowadziłem software house.</p>
+      <p class="muted">Studiowałem informatykę społeczną na AGH (badania, UX, dane) i zarządzanie produktem na UEK.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Jak pracuję</h2>
+    <ul class="plain">
+      <li><b>Krytyka i iteracja</b>Najlepszy jestem, gdy coś już istnieje: feature, ekran, proces. Rozbieram to, nazywam, co nie działa i dlaczego, a potem proponuję następną wersję.</li>
+      <li><b>Dane tam, gdzie pomagają</b>Lubię sprawdzić, czy coś naprawdę działa, zamiast zgadywać. Czasem wystarczy arkusz i dobrze zadane pytanie.</li>
+      <li><b>AI na zapleczu, ludzie przy ladzie</b>Używam AI codziennie, żeby szybciej analizować i budować. Ale tam, gdzie liczy się doświadczenie człowieka, zostawiam miejsce człowiekowi.</li>
+      <li><b>Sprinty zamiast maratonów</b>Pracuję intensywnymi zrywami z jasnym celem i końcem. Dlatego tnę pracę na kawałki, które da się dowieźć.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Poza pracą</h2>
+    <div>
+      <p>Perfumy. Chodzę do niszowych perfumerii i rozmawiam z ludźmi, którzy tam pracują. Kiedyś sprzedawczyni zapytała, czy jestem kucharzem, bo opisuję zapachy jak jedzenie.</p>
+      <p>Poza tym kultura, wydarzenia, Kraków i ludzie, z którymi da się długo rozmawiać przy jednym stole.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Teraz</h2>
+    <div>
+      <p class="now-date">grudzień 2026</p>
+      <p>Stawiam tę stronę. Docelowo ma być moim żywym miejscem w sieci, z tekstami, inspiracjami i notatkami, które dojrzewają publicznie. To jest wersja pierwsza.</p>
+      <p>Myślę też o tym, jak mierzyć to, co ludzi naprawdę ciekawi, np. w perfumerii, bez wpychania technologii między klienta a zapach.</p>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <h2>Kontakt</h2>
+    <div>
+      <!-- TODO: wstawić linki, np.
+           <p><a href="https://www.linkedin.com/in/...">LinkedIn</a></p>
+           <p><a href="mailto:...">e-mail</a></p> -->
+      <p>Kontakt pojawi się tu lada chwila. Jeśli już mnie znasz, wiesz, gdzie mnie szukać.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>janekpuchala.pl · wersja 1 · zrobione w jeden zryw</footer>
+
 </body>
 </html>
