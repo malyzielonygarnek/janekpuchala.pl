@@ -1,188 +1,358 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Janek Puchała — produkt, ludzie, zapachy</title>
-<meta name="description" content="Janek Puchała. Product manager z Krakowa. Rozbieram produkty na części i składam je lepiej.">
+<title>CV · Janek Puchała</title>
+<meta name="description" content="Janek Puchała — Product Manager who tinkers, Kraków. Product Manager at TrueLoyal, ex UX/UI designer.">
+<!-- Layout after briana.design/cv (D-39, D-40), colours: "zieleń". Content from Janek's LinkedIn, 16.12.2026. Code written from scratch. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #111;
-    --fg: #f3efe8;
-    --muted: #a49d92;
-    --line: #2a2723;
-    --accent: #d9a441;
+    --tlo: #f3ecdc; --tusz: #2a211b; --naglowek: #2f4a34; --daty: #8a5a34; --linia: rgba(107, 74, 50, .32);
+    --serif: "Cormorant Garamond", Cormorant, Garamond, Georgia, serif;
+    --sans: Inter, "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", Consolas, ui-monospace, monospace;
+    --szary: color-mix(in srgb, var(--tusz) 62%, transparent);
+    --tekst: color-mix(in srgb, var(--tusz) 75%, transparent);
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: 'Source Serif 4', Georgia, serif;
-    font-size: 1.15rem;
-    line-height: 1.65;
-  }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  a:hover { color: var(--fg); }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--tlo); color: var(--tusz); font: 16px/24px var(--sans); }
+  a { color: inherit; text-underline-offset: 3px; }
+  .male { font: 500 11.2px/16.8px var(--sans); letter-spacing: .18em; text-transform: uppercase; }
 
-  /* Hero — kontynuacja starego „hejka tu janek” */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 0 6vw;
-    overflow: hidden;
-  }
-  .hero h1 {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 700;
-    font-size: clamp(3.5rem, 13vw, 12rem);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    margin: 0;
-    animation: slideDown 1s ease-out;
-  }
-  .hero p {
-    max-width: 34rem;
-    margin: 2rem 0 0;
-    font-size: clamp(1.2rem, 2.2vw, 1.5rem);
-    color: var(--muted);
-    animation: fadeIn 1s ease-out 0.6s both;
-  }
-  .hero p strong { color: var(--fg); font-weight: 600; }
-  .scroll {
-    margin-top: 3rem;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-decoration: none;
-    animation: fadeIn 1s ease-out 1.2s both;
-    align-self: flex-start;
-  }
-  @keyframes slideDown {
-    from { transform: translateY(-150vh); opacity: 0; }
-    to   { transform: translateY(0); opacity: 1; }
-  }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(8px); }
-    to   { opacity: 1; transform: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero h1, .hero p, .scroll { animation: none; }
-  }
+  header { border-bottom: 1px solid var(--linia); }
+  .pasek { max-width: 1180px; margin: 0 auto; padding: 26px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .logo { font: 400 36px/36px var(--serif); letter-spacing: -.025em; text-decoration: none; color: var(--naglowek); }
+  nav { display: flex; gap: 28px; }
+  nav a { text-decoration: none; opacity: .7; }
+  nav a:hover { opacity: 1; }
 
-  /* Sekcje */
-  main { padding: 0 6vw 6rem; }
-  section {
-    display: grid;
-    grid-template-columns: minmax(8rem, 14rem) minmax(0, 38rem);
-    gap: 1rem 4rem;
-    padding: 4rem 0;
-    border-top: 1px solid var(--line);
+  main { max-width: 992px; margin: 0 auto; padding: 72px 24px 0; }
+  .glowa { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+  h1 { margin: 0 0 14px; font: 400 60px/1.05 var(--serif); letter-spacing: -.01em; color: var(--naglowek); }
+  .podtytul { margin: 0; color: var(--szary); }
+  .pdf { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid color-mix(in srgb, var(--tusz) 40%, transparent); border-radius: 999px; background: none; color: color-mix(in srgb, var(--tusz) 80%, transparent); text-decoration: none; transition: border-color .2s, color .2s; white-space: nowrap; }
+  .pdf:hover { border-color: color-mix(in srgb, var(--tusz) 70%, transparent); color: var(--tusz); }
+  .pdf svg { width: 16px; height: 16px; }
+
+  section { padding-top: 24px; border-top: 1px solid var(--linia); margin-top: 64px; }
+  main > section:first-of-type { margin-top: 0; border-top: 0; padding-top: 0; }
+  h2 { margin: 0; color: var(--szary); }
+
+  .firmy { margin-top: 24px; }
+  .firma { border-top: 1px solid var(--linia); padding-top: 24px; }
+  .firma + .firma { margin-top: 40px; }
+  .firma-glowa { margin-bottom: 16px; }
+  h3 { margin: 0; font: 600 30px/36px var(--serif); letter-spacing: -.01em; color: var(--naglowek); }
+  .meta { margin: 2px 0 0; font-size: 14px; line-height: 20px; color: var(--szary); }
+  .rola { display: grid; grid-template-columns: 4fr 8fr; gap: 0 24px; }
+  .rola + .rola { margin-top: 32px; }
+  .daty { margin: 0; padding-top: 12px; font: 14px/20px var(--mono); color: var(--daty); }
+  .tytul { margin: 0; font: 400 30px/1.375 var(--serif); letter-spacing: -.025em; }
+  .rola ul { margin: 8px 0 0; padding-left: 20px; font-size: 18px; line-height: 28px; color: var(--tekst); }
+  .rola li + li { margin-top: 6px; }
+  .rola p.opis { margin: 8px 0 0; font-size: 18px; line-height: 28px; color: var(--tekst); }
+  .rola p.opis b { font-weight: 500; color: var(--tusz); }
+
+  .lista { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 12px; font: 400 20px/28px var(--serif); }
+  .lista .kr { color: color-mix(in srgb, var(--tusz) 30%, transparent); }
+
+  footer { margin-top: 96px; border-top: 1px solid var(--linia); }
+  footer .pasek { color: var(--szary); padding-top: 24px; padding-bottom: 24px; }
+
+  .druk { display: none; }
+  .historie .opis + .opis { margin-top: 12px; }
+  .historie + section { margin-top: 64px; border-top: 1px solid var(--linia); padding-top: 24px; }
+
+  @media screen and (max-width: 760px) {
+    .pasek { flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px; }
+    .logo { font-size: 30px; }
+    nav { flex-wrap: wrap; gap: 10px 18px; }
+    main { padding: 44px 20px 0; }
+    .glowa { flex-direction: column; align-items: flex-start; }
+    h1 { font-size: 48px; }
+    .rola { grid-template-columns: 1fr; }
+    .daty { padding-top: 0; margin-bottom: 4px; }
+    .tytul { font-size: 26px; }
+    .rola ul, .rola p.opis { font-size: 16px; line-height: 26px; }
   }
-  h2 {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0.35rem 0 0;
-  }
-  section p { margin: 0 0 1.1rem; }
-  section p:last-child { margin-bottom: 0; }
-  .lead { font-size: 1.4rem; line-height: 1.45; }
-  ul.plain { list-style: none; padding: 0; margin: 0; }
-  ul.plain li { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
-  ul.plain li:first-child { padding-top: 0; }
-  ul.plain li:last-child { border-bottom: 0; }
-  ul.plain b {
-    display: block;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
-  }
-  .muted { color: var(--muted); }
-  .now-date {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 0.8rem;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-  }
-  footer {
-    padding: 2rem 6vw 3rem;
-    color: var(--muted);
-    font-size: 0.95rem;
-  }
-  @media (max-width: 720px) {
-    section { grid-template-columns: 1fr; padding: 3rem 0; }
-    .lead { font-size: 1.25rem; }
+  @page { size: A4; margin: 10mm 15mm; background: #f3ecdc; }
+  @media print {
+    html, body { background: var(--tlo); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    header, footer, .pdf, .ekran, .historie, .cytat { display: none; }
+    .historie + section { margin-top: 10pt; border-top: 0; padding-top: 0; }
+    .druk { display: inline; }
+    body { font-size: 9pt; line-height: 1.34; }
+    main { max-width: none; padding: 0; }
+    .glowa { margin-bottom: 16pt; }
+    h1 { font-size: 30pt; margin-bottom: 5pt; }
+    .male { font-size: 6.8pt; line-height: 10pt; }
+    section { margin-top: 10pt; padding-top: 0; border-top: 0; }
+    .firmy { margin-top: 6pt; }
+    .firma { padding-top: 6pt; }
+    .firma + .firma { margin-top: 7pt; }
+    .firma-glowa { margin-bottom: 5pt; }
+    h3 { font-size: 14.5pt; line-height: 1.2; }
+    .meta { font-size: 8pt; line-height: 1.4; }
+    .rola { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 0 12pt; }
+    .rola + .rola { margin-top: 6pt; }
+    .daty { font-size: 6.6pt; line-height: 1.4; padding-top: 4.5pt; white-space: nowrap; }
+    .tytul { font-size: 13pt; line-height: 1.3; }
+    .rola ul, .rola p.opis { font-size: 8.9pt; line-height: 1.32; margin-top: 1pt; }
+    .rola ul { padding-left: 11pt; }
+    .rola li + li { margin-top: 1pt; }
+    .koniec { display: grid; grid-template-columns: 3fr 4.7fr 4.3fr; gap: 0 12pt; margin-top: 10pt; border-top: 1px solid var(--linia); padding-top: 6pt; break-inside: avoid; }
+    .koniec section { margin: 0; }
+    .koniec .firma { border: 0; padding: 0; }
+    .koniec .rola { display: flex; flex-direction: column-reverse; }
+    .koniec .daty { padding-top: 2pt; }
+    .koniec .tytul { font-size: 11pt; line-height: 1.35; }
+    .koniec .opis { font-size: 8.5pt; }
+    .lista { margin-top: 6pt; font-size: 11pt; line-height: 1.35; gap: 0 4pt; }
+    h2, h3, .meta, .firma-glowa, .tytul { break-after: avoid; }
+    .firma-glowa, .krotka { break-inside: avoid; }
+    li, p.opis { break-inside: avoid; }
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <h1>hejka,<br>tu janek</h1>
-  <p><strong>Product manager z Krakowa.</strong> Rozbieram produkty na części, sprawdzam, co naprawdę działa, i składam je lepiej.</p>
-  <a class="scroll" href="#o-mnie">więcej ↓</a>
+<header>
+  <div class="pasek">
+    <a class="logo" href="/">Janek Puchała</a>
+    <nav class="male" aria-label="links">
+      <a href="https://www.linkedin.com/in/janpuchala">LinkedIn</a><a href="mailto:cv@janekpuchala.pl">Email</a>
+    </nav>
+  </div>
 </header>
 
 <main>
-
-  <section id="o-mnie">
-    <h2>O mnie</h2>
+  <div class="glowa">
     <div>
-      <p class="lead">Pracuję w produkcie, bo lubię problemy, które mają ludzi po obu stronach: tych, którzy budują, i tych, którzy potem z tego korzystają.</p>
-      <p>Na co dzień jestem PM-em w TrueLoyal. Robimy programy lojalnościowe i retencję dla e-commerce, czyli to, co sprawia, że klient wraca. Wcześniej projektowałem jako UX designer i współprowadziłem software house.</p>
-      <p class="muted">Studiowałem informatykę społeczną na AGH (badania, UX, dane) i zarządzanie produktem na UEK.</p>
+      <h1>Janek Puchała</h1>
+      <p class="podtytul"><span class="ekran">Product Manager who tinkers</span><span class="druk">Product Manager · B2B SaaS &amp; AI prototyping · ex-UX</span> · Kraków, Poland · <a href="mailto:cv@janekpuchala.pl">cv@janekpuchala.pl</a><span class="druk"> · <a href="https://www.linkedin.com/in/janpuchala">linkedin.com/in/janpuchala</a> · <a href="https://janekpuchala.pl">janekpuchala.pl</a></span></p>
+    </div>
+    <a class="pdf male" href="janek-puchala-cv.pdf" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+      Download PDF
+    </a>
+  </div>
+
+  <section class="historie">
+    <h2 class="male">Two stories</h2>
+    <div class="firmy">
+      <div class="firma">
+        <div class="rola">
+          <p class="daty">TrueLoyal</p>
+          <div>
+            <p class="tytul">Where did the ticket go?</p>
+            <p class="opis">Statuses were scattered between the helpdesk, Slack, GitHub and calls. Things got lost, and not everyone had access to every place.</p>
+            <p class="opis">I started with a structured ticket form and rebuilt it when engineers needed more. I tried a bot that asked for missing details, and it fell short. When people began pasting long AI-written notes, I stopped adding to the noise and told them those were hard to read.</p>
+            <p class="opis">What works today: a triage tool that pulls data from all our sources and suggests ratings, a chatbot that explains where a ticket stands, and a board that nudges people when something changes. My job moved from chasing details to making decisions.</p>
+          </div>
+        </div>
+      </div>
+      <div class="firma">
+        <div class="rola">
+          <p class="daty">TrueLoyal</p>
+          <div>
+            <p class="tytul">The app that was due in two months</p>
+            <p class="opis">The hardest part was letting myself do it: a product person building software a client would actually use. I knew how the pieces fit. The app talks to our open API, I have access to that, so maybe I can build it myself.</p>
+            <p class="opis">I built it with Claude, with a canvas showing every screen and state, each with its own code. QA commented right on the screens and Claude picked it up, with no extra process. Then a round of client feedback. It is live.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section>
-    <h2>Jak pracuję</h2>
-    <ul class="plain">
-      <li><b>Krytyka i iteracja</b>Najlepszy jestem, gdy coś już istnieje: feature, ekran, proces. Rozbieram to, nazywam, co nie działa i dlaczego, a potem proponuję następną wersję.</li>
-      <li><b>Dane tam, gdzie pomagają</b>Lubię sprawdzić, czy coś naprawdę działa, zamiast zgadywać. Czasem wystarczy arkusz i dobrze zadane pytanie.</li>
-      <li><b>AI na zapleczu, ludzie przy ladzie</b>Używam AI codziennie, żeby szybciej analizować i budować. Ale tam, gdzie liczy się doświadczenie człowieka, zostawiam miejsce człowiekowi.</li>
-      <li><b>Sprinty zamiast maratonów</b>Pracuję intensywnymi zrywami z jasnym celem i końcem. Dlatego tnę pracę na kawałki, które da się dowieźć.</li>
-    </ul>
-  </section>
+    <h2 class="male">Experience</h2>
+    <div class="firmy">
 
-  <section>
-    <h2>Poza pracą</h2>
-    <div>
-      <p>Perfumy. Chodzę do niszowych perfumerii i rozmawiam z ludźmi, którzy tam pracują. Kiedyś sprzedawczyni zapytała, czy jestem kucharzem, bo opisuję zapachy jak jedzenie.</p>
-      <p>Poza tym kultura, wydarzenia, Kraków i ludzie, z którymi da się długo rozmawiać przy jednym stole.</p>
+      <div class="firma">
+        <div class="firma-glowa"><h3>TrueLoyal</h3><p class="meta">formerly TINT · 2 yrs 5 mos</p></div>
+        <div class="rola">
+          <p class="daty">Feb 2025 — Present</p>
+          <div>
+            <p class="tytul">Product Manager</p>
+            <ul>
+              <li>Moved from product design into product management almost by accident. Curiosity drives me: I ask questions, then evaluate, deconstruct and iterate.</li>
+              <li>Rebuilt how customer issues travel between support, Slack, GitHub and calls, with a triage tool, a status chatbot and a project board around it.</li>
+              <li>Vibe-coded a complete Android app for Clover on our open API, two months before development was due to start. It went through QA and client feedback and is live with clients.</li>
+              <li>Shaped product strategy; scoped, designed and built features across loyalty mechanics (points, rewards, coupons, tiers), with technical specs and customer-impact analysis.</li>
+              <li>Say no to work without evidence, cut scope creep and spot risks early, e.g. our capacity when a key handover fell on Black Friday.</li>
+              <li>Built product analytics from the ground up and ran build-vs-buy, partner, competitive and ICP/TAM analysis.</li>
+              <li>Built internal tools on the Claude API and documentation that lets non-technical teammates explore our code with AI.</li>
+              <li>Speak plain language and engineering jargon, and account for frontend, backend and infrastructure in solutions.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="rola">
+          <p class="daty">Aug 2024 — Feb 2025 · 7 mos</p>
+          <div>
+            <p class="tytul">Product Designer</p>
+            <ul>
+              <li>Gathered requirements, prototyped and, after launch, tested a segmentation tool for much narrower customer targeting.</li>
+              <li>Designed and built a visual gamification engine: a canvas of nodes with events, triggers, streaks, challenges and custom workflows.</li>
+              <li>Extended the internal form builder with multi-page forms and conditional logic.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="firma krotka">
+        <div class="firma-glowa"><h3>Freelance</h3><p class="meta">Self-employed · 6 yrs 7 mos</p></div>
+        <div class="rola">
+          <p class="daty">Jun 2020 — Present</p>
+          <div>
+            <p class="tytul">UX Designer</p>
+            <ul>
+              <li>Qualitative and quantitative research, website audits, workshops and discovery sessions.</li>
+              <li>Mobile app mockups, landing pages and support during implementation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="firma">
+        <div class="firma-glowa"><h3>Future Processing</h3><p class="meta">Full-time · 3 yrs 4 mos · Gliwice, Poland</p></div>
+        <div class="rola">
+          <p class="daty">Sep 2022 — Aug 2024 · 2 yrs</p>
+          <div>
+            <p class="tytul">UX/UI Designer</p>
+            <ul>
+              <li>Led a Virtual Data Room product for a UK-based M&amp;A company for two years end to end, as both business analyst and experience designer.</li>
+              <li>Designed across a cancer foundation, Swiss mortgages, energy and utilities, payment terminals in Germany and beacon-based marketing.</li>
+              <li>Supported four Scrum teams in a 50-person team, ran strategic workshops and shadowing, and took part in pre-sales.</li>
+              <li>Built an internal 360-feedback tool and wiki, gave trainings and wrote UX writing guidelines.</li>
+              <li>In a 2022 360 review, 19 of the 21 people who responded wanted to work with me.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="rola">
+          <p class="daty">May 2021 — Sep 2022 · 1 yr 5 mos</p>
+          <div>
+            <p class="tytul">Junior UX/UI Designer</p>
+            <ul>
+              <li>Discovery workshops, lo-fi and hi-fi mockups (file management, loans, insurance, internal tools), design system.</li>
+              <li>In-depth interviews, surveys, audits and usability tests. Promoted to mid-level after 15 months.</li>
+            </ul>
+            <p class="opis cytat"><i>“Very easy to work with; good communication skills; lots of good input during brainstorming sessions; very eager to come up with a new solution but at the same time, he can defend his ideas by supporting them with research or just right arguments.”</i> — 360 feedback, 2022</p>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
   <section>
-    <h2>Teraz</h2>
-    <div>
-      <p class="now-date">grudzień 2026</p>
-      <p>Stawiam tę stronę. Docelowo ma być moim żywym miejscem w sieci, z tekstami, inspiracjami i notatkami, które dojrzewają publicznie. To jest wersja pierwsza.</p>
-      <p>Myślę też o tym, jak mierzyć to, co ludzi naprawdę ciekawi, np. w perfumerii, bez wpychania technologii między klienta a zapach.</p>
+    <h2 class="male">Education</h2>
+    <div class="firmy">
+
+      <div class="firma">
+        <div class="firma-glowa"><h3>Krakow University of Economics</h3><p class="meta">Uniwersytet Ekonomiczny w Krakowie</p></div>
+        <div class="rola">
+          <p class="daty">Oct 2024 — Oct 2026</p>
+          <div>
+            <p class="tytul">MA, Marketing and Market Communication</p>
+            <p class="opis"><b>Thesis: Consumer Loyalty Strategies in Light of Gen Z Customer Expectations.</b> CAWI survey (n=126). Finding: advocacy is driven by innovation, co-creation and brand values, not discounts.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="firma">
+        <div class="firma-glowa"><h3>AGH University of Krakow</h3></div>
+        <div class="rola">
+          <p class="daty">Sep 2023 — Feb 2024</p>
+          <div>
+            <p class="tytul">MA, Sociology</p>
+            <p class="opis">Specialization: e-business.</p>
+          </div>
+        </div>
+        <div class="rola">
+          <p class="daty">2019 — 2022</p>
+          <div>
+            <p class="tytul">BA, Social Informatics</p>
+            <p class="opis">Interface and service design · Qualitative and quantitative research · Usability testing · Databases · Web technologies · Data mining</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="firma krotka">
+        <div class="firma-glowa"><h3>Jagiellonian University</h3></div>
+        <div class="rola">
+          <p class="daty">Oct 2022 — Oct 2023</p>
+          <div>
+            <p class="tytul">BA, International Relations and Affairs</p>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <section id="kontakt">
-    <h2>Kontakt</h2>
-    <div>
-      <p>Najłatwiej złapiesz mnie na <a href="https://www.linkedin.com/in/janpuchala/">LinkedInie</a> albo mailem: <a href="mailto:ogrod@janekpuchala.pl">ogrod@janekpuchala.pl</a>.</p>
+  <section>
+    <h2 class="male">Community</h2>
+    <div class="firmy">
+      <div class="firma krotka">
+        <div class="firma-glowa"><h3>Grupa Robocza</h3><p class="meta">Interdisciplinary project collective · Poland</p></div>
+        <div class="rola">
+          <p class="daty">2020 — 2024</p>
+          <div>
+            <p class="tytul">Working expeditions</p>
+            <ul>
+              <li>Yearly expeditions in 2020, 2021, 2022 and 2024, talking about the things design never has time for.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="firma krotka">
+        <div class="firma-glowa"><h3>Events &amp; meetups</h3></div>
+        <div class="rola">
+          <p class="daty">Ongoing</p>
+          <div>
+            <p class="tytul">Design community</p>
+            <ul>
+              <li>Attended UX Camp four times, in Copenhagen and Berlin; regular at design meetups.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
+  <div class="koniec">
+  <section>
+    <h2 class="male">Certifications</h2>
+    <div class="firmy">
+      <div class="firma">
+        <div class="rola">
+          <p class="daty">Apr 2023</p>
+          <div><p class="tytul">Cambridge English: CAE, C1</p><p class="opis">Score 199/210.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="male">Skills</h2>
+    <div class="lista"><span>Experience design</span><span class="kr">·</span><span>User-centered design</span><span class="kr">·</span><span>UX research</span><span class="kr">·</span><span>UX content design</span><span class="kr">·</span><span>Agile</span><span class="kr">·</span><span>Business strategy</span><span class="kr">·</span><span>Business process improvement</span></div>
+  </section>
+
+  <section>
+    <h2 class="male">Tools</h2>
+    <div class="lista"><span>Claude</span><span class="kr">·</span><span>Claude Code</span><span class="kr">·</span><span>Gemini</span><span class="kr">·</span><span>OpenAI</span><span class="kr">·</span><span>Shopify</span><span class="kr">·</span><span>n8n</span><span class="kr">·</span><span>Klaviyo</span><span class="kr">·</span><span>GitHub</span><span class="kr">·</span><span>Figma</span><span class="kr">·</span><span>Appcues</span><span class="kr">·</span><span>Claude API</span></div>
+  </section>
+  </div>
 </main>
 
-<footer>janekpuchala.pl · wersja 1 · zrobione w jeden zryw</footer>
+<footer>
+  <div class="pasek male"><span>© 2026 — Janek Puchała</span><span>janekpuchala.pl</span></div>
+</footer>
 
 </body>
 </html>
