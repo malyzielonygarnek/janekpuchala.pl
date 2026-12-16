@@ -58,6 +58,7 @@
   .rola p.opis { margin: 8px 0 0; font-size: 18px; line-height: 28px; color: var(--tekst); }
   .rola p.opis b { font-weight: 500; color: var(--tusz); }
 
+  .razem .firma + .firma { border-top: 0; padding-top: 0; margin-top: 28px; }
   .lista { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 12px; font: 400 20px/28px var(--serif); }
   .lista .kr { color: color-mix(in srgb, var(--tusz) 30%, transparent); }
 
@@ -113,6 +114,8 @@
     .koniec .tytul { font-size: 11pt; line-height: 1.35; }
     .koniec .opis { font-size: 8.5pt; }
     .lista { margin-top: 6pt; font-size: 11pt; line-height: 1.35; gap: 0 4pt; }
+    .razem .firma + .firma { margin-top: 6pt; padding-top: 0; }
+    .koniec .rola + .rola { margin-top: 6pt; }
     h2, h3, .meta, .firma-glowa, .tytul { break-after: avoid; }
     .firma-glowa, .krotka { break-inside: avoid; }
     li, p.opis { break-inside: avoid; }
@@ -204,20 +207,6 @@
         </div>
       </div>
 
-      <div class="firma krotka">
-        <div class="firma-glowa"><h3>Freelance</h3><p class="meta">Self-employed · 6 yrs 7 mos</p></div>
-        <div class="rola">
-          <p class="daty">Jun 2020 — Present</p>
-          <div>
-            <p class="tytul">UX Designer</p>
-            <ul>
-              <li>Qualitative and quantitative research, website audits, workshops and discovery sessions.</li>
-              <li>Mobile app mockups, landing pages and support during implementation.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
       <div class="firma">
         <div class="firma-glowa"><h3>Future Processing</h3><p class="meta">Full-time · 3 yrs 4 mos · Gliwice, Poland</p></div>
         <div class="rola">
@@ -249,7 +238,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="razem">
     <h2 class="male">Education</h2>
     <div class="firmy">
 
@@ -259,7 +248,7 @@
           <p class="daty">Oct 2024 — Oct 2026</p>
           <div>
             <p class="tytul">MA, Marketing and Market Communication</p>
-            <p class="opis"><b>Thesis: Consumer Loyalty Strategies in Light of Gen Z Customer Expectations.</b> CAWI survey (n=126). Finding: advocacy is driven by innovation, co-creation and brand values, not discounts.</p>
+            <p class="opis"><b>Thesis: Consumer Loyalty Strategies in Light of Gen Z Customer Expectations.</b> Finding: advocacy is driven by innovation, co-creation and brand values, not discounts.</p>
           </div>
         </div>
       </div>
@@ -282,20 +271,10 @@
         </div>
       </div>
 
-      <div class="firma krotka">
-        <div class="firma-glowa"><h3>Jagiellonian University</h3></div>
-        <div class="rola">
-          <p class="daty">Oct 2022 — Oct 2023</p>
-          <div>
-            <p class="tytul">BA, International Relations and Affairs</p>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
-  <section>
+  <section class="razem">
     <h2 class="male">Community</h2>
     <div class="firmy">
       <div class="firma krotka">
@@ -327,9 +306,13 @@
 
   <div class="koniec">
   <section>
-    <h2 class="male">Certifications</h2>
+    <h2 class="male">Courses &amp; certificates</h2>
     <div class="firmy">
       <div class="firma">
+        <div class="rola">
+          <p class="daty">2025 — 2026</p>
+          <div><p class="tytul">Theatre workshops</p><p class="opis">Two semesters of acting classes, warsztaty-teatralne.pl, Kraków.</p></div>
+        </div>
         <div class="rola">
           <p class="daty">Apr 2023</p>
           <div><p class="tytul">Cambridge English: CAE, C1</p><p class="opis">Score 199/210.</p></div>
@@ -345,7 +328,7 @@
 
   <section>
     <h2 class="male">Tools</h2>
-    <div class="lista"><span>Claude</span><span class="kr">·</span><span>Claude Code</span><span class="kr">·</span><span>Gemini</span><span class="kr">·</span><span>OpenAI</span><span class="kr">·</span><span>Shopify</span><span class="kr">·</span><span>n8n</span><span class="kr">·</span><span>Klaviyo</span><span class="kr">·</span><span>GitHub</span><span class="kr">·</span><span>Figma</span><span class="kr">·</span><span>Appcues</span><span class="kr">·</span><span>Claude API</span></div>
+    <div class="lista"><span>Claude</span><span class="kr">·</span><span>Claude Code</span><span class="kr">·</span><span>Gemini</span><span class="kr">·</span><span>OpenAI</span><span class="kr">·</span><span>Shopify</span><span class="kr">·</span><span>n8n</span><span class="kr">·</span><span>Klaviyo</span><span class="kr">·</span><span>GitHub</span><span class="kr">·</span><span>Figma</span><span class="kr">·</span><span>Appcues</span><span class="kr">·</span><span>Claude API</span><span class="kr">·</span><span>Linear</span><span class="kr">·</span><span>Notion</span><span class="kr">·</span><span>Wispr Flow</span></div>
   </section>
   </div>
 </main>
