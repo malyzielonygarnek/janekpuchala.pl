@@ -1,4 +1,4 @@
-/* Krowodrza krowim okiem. Kolory i zasady ze strony (nowa/STYL.md): papier, mosiądz, cień z rastra, nic rozmytego. */
+/* Kraków krowim okiem. Kolory i zasady ze strony (nowa/STYL.md): papier, mosiądz, cień z rastra, nic rozmytego. */
 @font-face { font-family: "Poltawski Nowy"; font-weight: 400 700; font-display: swap; src: url(font/poltawski-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF, U+2020-20CF; }
 @font-face { font-family: "Poltawski Nowy"; font-weight: 400 700; font-display: swap; src: url(font/poltawski-latin.woff2) format("woff2"); }
 :root { --papier: #fdf6e2; --krem: #f6e6c4; --ciemne: #28180f; --drewno: #734624; --rdza: #a03d1b; --mosiadz: #d9aa38; --zolta: #f7d65f; --ziel: #2c4636; --tlo: #1b2a21; --kroj: "Poltawski Nowy", "Palatino Linotype", Palatino, Georgia, serif;
@@ -62,9 +62,10 @@ figure img.pion { height: auto; max-height: 440px; object-fit: contain; }
 #spis { width: min(560px, 100%); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0 20px calc(20px + env(safe-area-inset-bottom)); border: 0; background: var(--papier); color: var(--ciemne); overscroll-behavior: contain; }
 #spis::backdrop { background: rgb(12 17 14 / .6); }
 #spis header { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; background: var(--papier); margin: 0 -20px; padding: calc(12px + env(safe-area-inset-top)) 20px 12px; }
-#filtry { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 2px 8px; }
-#filtry button { min-height: 40px; padding: 0 12px 2px; border: 0; background: none; box-shadow: 0 0 0 1.5px var(--drewno); font-size: 16px; }
-#filtry button[aria-pressed=true] { background: var(--ziel); color: var(--krem); box-shadow: 0 0 0 1.5px var(--ziel); }
+#filtry, #dzielnice { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 2px 8px; }
+#filtry { margin-top: 14px; }
+#filtry button, #dzielnice button { min-height: 40px; padding: 0 12px 2px; border: 0; background: none; box-shadow: 0 0 0 1.5px var(--drewno); font-size: 16px; }
+#filtry button[aria-pressed=true], #dzielnice button[aria-pressed=true] { background: var(--ziel); color: var(--krem); box-shadow: 0 0 0 1.5px var(--ziel); }
 #lista { list-style: none; }
 #lista li + li { border-top: 1px solid #d8c69c; }
 #lista button { display: grid; grid-template-columns: 26px 1fr auto; gap: 1px 12px; width: 100%; padding: 12px 0; border: 0; background: none; text-align: left; }

@@ -1,5 +1,5 @@
 /* Żeby mapa działała też bez zasięgu: najpierw sieć (z limitem 3 s), potem kopia w telefonie. Zdjęcia dochodzą, gdy je otworzysz. */
-const N = 'krowodrza-1', PLIKI = ['./', 'mapa.css', 'mapa.js', 'teren.js', 'miejsca.js', 'manifest.webmanifest', 'ikona-192.png', 'font/poltawski-latin.woff2', 'font/poltawski-latin-ext.woff2'];
+const N = 'krowodrza-2', PLIKI = ['./', 'mapa.css', 'mapa.js', 'teren.js', 'miejsca.js', 'manifest.webmanifest', 'ikona-192.png', 'font/poltawski-latin.woff2', 'font/poltawski-latin-ext.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(N).then(c => c.addAll(PLIKI)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('krowodrza-') && x !== N).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

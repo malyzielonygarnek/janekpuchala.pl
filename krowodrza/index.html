@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Krowodrza krowim okiem</title>
-<meta name="description" content="Mapa, która wie, gdzie stoisz, i opowiada, co masz obok: stare budynki, pomniki, forty i dziwne rzeźby krakowskiej Krowodrzy.">
+<title>Kraków krowim okiem</title>
+<meta name="description" content="Mapa, która wie, gdzie stoisz, i opowiada, co masz obok: stare budynki, pomniki, forty i dziwne rzeźby. Krowodrza, Stare Miasto, Kazimierz i Podgórze.">
 <meta name="theme-color" content="#161f19">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikona-192.png">
@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="mapa.css">
 </head>
 <body>
-<h1 class="tylko-czytnik">Krowodrza krowim okiem</h1>
-<div id="mapa" aria-label="Mapa Krowodrzy. Te same miejsca są na liście pod przyciskiem Spis.">
+<h1 class="tylko-czytnik">Kraków krowim okiem</h1>
+<div id="mapa" aria-label="Mapa Krakowa. Te same miejsca są na liście pod przyciskiem Spis.">
   <canvas id="plotno"></canvas>
   <canvas id="swiatlo"></canvas>
   <div id="piny"></div>
@@ -33,6 +33,7 @@
 
 <dialog id="spis" aria-labelledby="spis-tytul">
   <header><h2 id="spis-tytul">Spis miejsc</h2><button class="guzik" id="spis-zamknij" type="button">zamknij</button></header>
+  <div id="dzielnice" role="group" aria-label="Dzielnica"></div>
   <div id="filtry" role="group" aria-label="Rodzaj miejsca"></div>
   <ol id="lista"></ol>
   <footer>

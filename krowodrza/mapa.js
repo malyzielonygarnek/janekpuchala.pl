@@ -1,4 +1,4 @@
-/* Krowodrza krowim okiem: własna mapa na canvasie, bez bibliotek i bez zewnętrznych serwerów.
+/* Kraków krowim okiem: własna mapa na canvasie, bez bibliotek i bez zewnętrznych serwerów.
    Jednostka mapy to pół metra, x na wschód, y na południe (patrz nowa/krowodrza/zrob_teren.py). */
 (() => {
 'use strict';
@@ -7,7 +7,7 @@ const M = window.MIEJSCA.map(m => ({ ...m, x: (m.lon - T.lon0) * T.kx * 2, y: (T
 const spokoj = matchMedia('(prefers-reduced-motion: reduce)');
 const pamiec = { wez(k, d) { try { return JSON.parse(localStorage.getItem('krowodrza.' + k)) ?? d; } catch { return d; } }, daj(k, v) { try { localStorage.setItem('krowodrza.' + k, JSON.stringify(v)); } catch { /* tryb prywatny */ } } };
 const znane = new Set(pamiec.wez('znane', []));
-const TYPY = { dom: 'budynki', pomnik: 'pomniki', wojna: 'wojna', wies: 'dawna wieś', zielen: 'parki i sport', dziwne: 'dziwne' };
+const TYPY = { dom: 'budynki', pomnik: 'pomniki', wojna: 'wojna', wies: 'dawne czasy', zielen: 'parki i sport', dziwne: 'dziwne' };
 
 /* ---------- obrazki z pikseli ---------- */
 const GLIF = {
@@ -41,10 +41,10 @@ function dodaj(warstwa, kod, zamknij) {
 for (const w of ['zielen', 'woda', 'budynki']) T[w].forEach(k => dodaj(w, k, true));
 for (const w of ['rzeka', 'tory', 'tramwaj']) T[w].forEach(k => dodaj(w, k));
 T.ulice.forEach((u, i) => u.forEach(k => dodaj('u' + i, k)));
-const GR = dekoduj(T.granica), granica = new Path2D(), poza = new Path2D();
-GR.forEach(([x, y], i) => { i ? granica.lineTo(x, y) : granica.moveTo(x, y); }); granica.closePath();
+const OBSZARY = T.granice.map(dekoduj), granica = new Path2D(), poza = new Path2D();
+for (const o of OBSZARY) { o.forEach(([x, y], i) => { i ? granica.lineTo(x, y) : granica.moveTo(x, y); }); granica.closePath(); }
 poza.rect(-2e4, -2e4, 4e4, 4e4); poza.addPath(granica);
-const RAMA = GR.reduce((r, [x, y]) => [Math.min(r[0], x), Math.min(r[1], y), Math.max(r[2], x), Math.max(r[3], y)], [1e9, 1e9, -1e9, -1e9]);
+const RAMA = OBSZARY.flat().reduce((r, [x, y]) => [Math.min(r[0], x), Math.min(r[1], y), Math.max(r[2], x), Math.max(r[3], y)], [1e9, 1e9, -1e9, -1e9]);
 const PAL = {
   noc: { tlo: '#1f3026', zielen: '#2f5140', woda: '#2f5a6e', budynki: '#8a5a34', u: ['#3f5546', '#53685a', '#71826c', '#97a083'], tory: '#0f1712', tramwaj: '#0f1712', poza: 'rgb(18 26 20 / .62)', granica: '#d9aa38', napis: '#f6e6c4', halo: '#161f19' },
   dzien: { tlo: '#f0e4c1', zielen: '#c2cd95', woda: '#92bcc4', budynki: '#c89a68', u: ['#fbf4de', '#fffaea', '#fffaea', '#fff3c4'], tory: '#734624', tramwaj: '#a98a5e', poza: 'rgb(222 205 160 / .6)', granica: '#a03d1b', napis: '#28180f', halo: '#fdf6e2' },
@@ -192,7 +192,7 @@ const KIER = ['na północ', 'na północny wschód', 'na wschód', 'na południ
 const kat = m => (Math.atan2(m.x - ja.x, ja.y - m.y) * 180 / Math.PI + 360) % 360;
 function dystansOdGranicy() {
   let w = false, b = 1e9;
-  for (let i = 0, j = GR.length - 1; i < GR.length; j = i++) {
+  for (const GR of OBSZARY) for (let i = 0, j = GR.length - 1; i < GR.length; j = i++) {
     const [x1, y1] = GR[i], [x2, y2] = GR[j], dx = x2 - x1, dy = y2 - y1, l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((ja.x - x1) * dx + (ja.y - y1) * dy) / l)) : 0;
     if ((y1 > ja.y) !== (y2 > ja.y) && ja.x < dx * (ja.y - y1) / dy + x1) w = !w;
     b = Math.min(b, Math.hypot(ja.x - x1 - t * dx, ja.y - y1 - t * dy) / 2);
@@ -223,7 +223,7 @@ function lokalizuj() {
     if (ja.jest && Math.abs(x - ja.x) > 6) $('krowa').classList.toggle('lewo', x < ja.x);
     Object.assign(ja, { jest: true, gps: true, x, y, dokl: p.coords.accuracy }); brudne = true; $('gdzie').textContent = 'gdzie jestem'; komunikat = '';
     const daleko = dystansOdGranicy();
-    if (daleko > 400) { komunikat = `Krowodrza zaczyna się ${metry(daleko)} stąd. Na razie możesz pochodzić palcem po mapie.`; if (pierwsza) { sledz = false; lec((RAMA[0] + RAMA[2]) / 2, (RAMA[1] + RAMA[3]) / 2, minS()); } }
+    if (daleko > 400) { komunikat = `Mapa zaczyna się ${metry(daleko)} stąd. Na razie możesz pochodzić palcem po mapie.`; if (pierwsza) { sledz = false; lec((RAMA[0] + RAMA[2]) / 2, (RAMA[1] + RAMA[3]) / 2, minS()); } }
     odswiez(pierwsza); if (daleko <= 400 && sledz) lec(ja.x, ja.y, pierwsza ? Math.max(s, .55) : s);
     pierwsza = false;
   }, e => {
@@ -247,7 +247,7 @@ function licz() { $('licznik').textContent = znane.size ? `znasz ${znane.size} z
 function poczatek() {
   wybrane = null; pelna = false; const r = el('div', 'rzad');
   r.append(guzik('gdzie jestem', lokalizuj, true), guzik('postawię krowę sam', () => { postaw(...[cx, cy], true); lec(cx, cy, Math.max(s, .3)); }));
-  wloz(el('h2', '', 'Krowodrza krowim okiem'), el('p', 'hak', komunikat || `Krowa stanie tam, gdzie ty, a tutaj przeczytasz, co masz obok i co było tu wcześniej. Miejsc na mapie: ${M.length}.`), r); $('gdzie').hidden = true;
+  wloz(el('h2', '', 'Kraków krowim okiem'), el('p', 'hak', komunikat || `Krowa stanie tam, gdzie ty, a tutaj przeczytasz, co masz obok i co było tu wcześniej. Miejsc na mapie: ${M.length}.`), r); $('gdzie').hidden = true;
 }
 function kierunek(m) {
   const p = el('p', 'gdzie'); if (!ja.jest) { p.textContent = [TYPY[m.typ], m.rok].filter(Boolean).join(', '); return p; }
@@ -279,15 +279,19 @@ function pokaz(m, cala, zMapy) {
 }
 
 /* ---------- spis ---------- */
-let filtr = null;
+let filtr = null, dziel = null;
 function spis() {
-  const l = $('lista'), n = M.filter(m => !filtr || m.typ === filtr).sort((a, b) => ja.jest ? odl(a) - odl(b) : a.nazwa.localeCompare(b.nazwa, 'pl'));
+  const l = $('lista'), n = M.filter(m => (!filtr || m.typ === filtr) && (!dziel || m.dziel === dziel)).sort((a, b) => ja.jest ? odl(a) - odl(b) : a.nazwa.localeCompare(b.nazwa, 'pl'));
   l.replaceChildren(...n.map(m => {
     const li = el('li', znane.has(m.id) ? 'znane' : ''), b = el('button'); b.type = 'button'; b.append(znaczek(m.typ), el('b', '', m.nazwa), el('span', 'm', ja.jest ? metry(odl(m)) : ''), el('span', 'h', m.hak));
     b.addEventListener('click', () => { $('spis').close(); pokaz(m, false, true); lec(m.x, m.y, Math.max(s, .5)); }); li.append(b); return li;
   }));
 }
-[[null, 'wszystko'], ...Object.entries(TYPY)].forEach(([k, n]) => { if (k && !M.some(m => m.typ === k)) return; const b = el('button', '', n); b.type = 'button'; b.setAttribute('aria-pressed', k === filtr); b.addEventListener('click', () => { filtr = k; [...$('filtry').children].forEach(x => x.setAttribute('aria-pressed', x === b)); spis(); }); $('filtry').append(b); });
+function filtry(gdzie, lista, ustaw) {
+  lista.forEach(([k, n], i) => { const b = el('button', '', n); b.type = 'button'; b.setAttribute('aria-pressed', !i); b.addEventListener('click', () => { ustaw(k); [...$(gdzie).children].forEach(x => x.setAttribute('aria-pressed', x === b)); spis(); }); $(gdzie).append(b); });
+}
+filtry('dzielnice', [[null, 'cały Kraków'], ...['Krowodrza', 'Stare Miasto', 'Kazimierz', 'Podgórze'].filter(n => M.some(m => m.dziel === n)).map(n => [n, n])], k => { dziel = k; });
+filtry('filtry', [[null, 'wszystko'], ...Object.entries(TYPY).filter(([k]) => M.some(m => m.typ === k))], k => { filtr = k; });
 $('spis-otworz').addEventListener('click', () => { spis(); $('spis').showModal(); $('spis').scrollTop = 0; });
 $('spis-zamknij').addEventListener('click', () => $('spis').close());
 $('spis').addEventListener('click', e => { if (e.target === $('spis')) $('spis').close(); });
