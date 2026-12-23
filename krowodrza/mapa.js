@@ -4,6 +4,7 @@
 'use strict';
 const T = window.TEREN, $ = id => document.getElementById(id), html = document.documentElement;
 const M = window.MIEJSCA.map(m => ({ ...m, x: (m.lon - T.lon0) * T.kx * 2, y: (T.lat0 - m.lat) * T.ky * 2 }));
+const BEZ_GPS = document.querySelector('meta[name=bez-gps]')?.content;   /* adres pełnej wersji, tylko w artefakcie na claude.ai */
 const spokoj = matchMedia('(prefers-reduced-motion: reduce)');
 const pamiec = { wez(k, d) { try { return JSON.parse(localStorage.getItem('krowodrza.' + k)) ?? d; } catch { return d; } }, daj(k, v) { try { localStorage.setItem('krowodrza.' + k, JSON.stringify(v)); } catch { /* tryb prywatny */ } } };
 const znane = new Set(pamiec.wez('znane', []));
@@ -41,7 +42,7 @@ function dodaj(warstwa, kod, zamknij) {
 for (const w of ['zielen', 'woda', 'budynki']) T[w].forEach(k => dodaj(w, k, true));
 for (const w of ['rzeka', 'tory', 'tramwaj']) T[w].forEach(k => dodaj(w, k));
 T.ulice.forEach((u, i) => u.forEach(k => dodaj('u' + i, k)));
-const OBSZARY = T.granice.map(dekoduj), granica = new Path2D(), poza = new Path2D();
+const OBSZARY = (T.granice || [T.granica]).map(dekoduj), granica = new Path2D(), poza = new Path2D();
 for (const o of OBSZARY) { o.forEach(([x, y], i) => { i ? granica.lineTo(x, y) : granica.moveTo(x, y); }); granica.closePath(); }
 poza.rect(-2e4, -2e4, 4e4, 4e4); poza.addPath(granica);
 const RAMA = OBSZARY.flat().reduce((r, [x, y]) => [Math.min(r[0], x), Math.min(r[1], y), Math.max(r[2], x), Math.max(r[3], y)], [1e9, 1e9, -1e9, -1e9]);
@@ -55,19 +56,22 @@ const plotno = $('plotno'), g = plotno.getContext('2d'), swiatlo = $('swiatlo'),
 let W = 0, H = 0, D = 1, cx = 0, cy = 0, s = .1, brudne = true, ruch = 0;
 const ja = { jest: false, x: 0, y: 0, dokl: 0, gps: false };
 let sledz = false, wybrane = null, pelna = false, reczna = false;
-const szeroko = () => W >= 760;
+const szeroko = () => W >= 760 || (H <= 480 && W >= 600);
 /* środek wolnego kawałka mapy, czyli tego, którego nie zasłania kartka */
 function srodek() { const k = $('kartka'), wolne = szeroko() ? H : Math.max(H * .3, H - k.offsetHeight); return szeroko() ? [(W + k.offsetWidth + 24) / 2, H / 2] : [W / 2, (wolne + 56) / 2]; }
 const naEkran = (x, y) => { const [a, b] = srodekTeraz; return [(x - cx) * s + a, (y - cy) * s + b]; };
 const naMape = (x, y) => { const [a, b] = srodekTeraz; return [(x - a) / s + cx, (y - b) / s + cy]; };
 let srodekTeraz = [0, 0];
-const minS = () => { const wys = szeroko() ? H - 60 : H - $('kartka').offsetHeight - 90, sz = szeroko() ? W - 500 : W - 24; return Math.min(sz / (RAMA[2] - RAMA[0]), Math.max(160, wys) / (RAMA[3] - RAMA[1])); };
+const minS = () => { const wys = szeroko() ? H - 60 : H - $('kartka').offsetHeight - 90, sz = szeroko() ? W - $('kartka').offsetWidth - 80 : W - 24; return Math.min(sz / (RAMA[2] - RAMA[0]), Math.max(160, wys) / (RAMA[3] - RAMA[1])); };
 const przytnij = v => Math.max(minS() * .8, Math.min(2.2, v));
 function calosc() { s = minS() * (szeroko() ? 1 : 1.3); cx = (RAMA[0] + RAMA[2]) / 2; cy = (RAMA[1] + RAMA[3]) / 2; brudne = true; }
+let celS = 0;
+const stop = () => { cancelAnimationFrame(ruch); celS = 0; };
 function lec(x, y, skala) {
-  cancelAnimationFrame(ruch); const z = [cx, cy, s], k = przytnij(skala || s), t0 = performance.now();
+  const k = przytnij(skala || celS || s); stop(); const z = [cx, cy, s], t0 = performance.now();
   if (spokoj.matches || document.hidden) { cx = x; cy = y; s = k; brudne = true; return; }
-  const krok = t => { const p = Math.min(1, (t - t0) / 520), e = 1 - (1 - p) ** 3; cx = z[0] + (x - z[0]) * e; cy = z[1] + (y - z[1]) * e; s = z[2] * (k / z[2]) ** e; brudne = true; if (p < 1) ruch = requestAnimationFrame(krok); };
+  const krok = t => { const p = Math.min(1, (t - t0) / 520), e = 1 - (1 - p) ** 3; cx = z[0] + (x - z[0]) * e; cy = z[1] + (y - z[1]) * e; s = z[2] * (k / z[2]) ** e; brudne = true; if (p < 1) ruch = requestAnimationFrame(krok); else celS = 0; };
+  celS = k;
   ruch = requestAnimationFrame(krok);
 }
 function rozmiar() {
@@ -149,8 +153,9 @@ function piny() {
 const palce = new Map(); let przesuniete = false, start = null, ciagnieKrowe = false, ostatniTap = 0;
 const mapa = $('mapa');
 mapa.addEventListener('pointerdown', e => {
-  cancelAnimationFrame(ruch); palce.set(e.pointerId, [e.clientX, e.clientY]);
-  if (palce.size === 1) { przesuniete = false; start = [e.clientX, e.clientY]; ciagnieKrowe = !!e.target.closest('#krowa'); }
+  stop(); palce.set(e.pointerId, [e.clientX, e.clientY]);
+  if (palce.size === 1) { przesuniete = false; start = [e.clientX, e.clientY]; ciagnieKrowe = straz === null && !!e.target.closest('#krowa'); }
+  else if (ciagnieKrowe) { ciagnieKrowe = false; if (przesuniete) odswiez(true); }
 });
 addEventListener('pointermove', e => {
   const st = palce.get(e.pointerId); if (!st) return; const n = [e.clientX, e.clientY];
@@ -174,7 +179,7 @@ function koniec(e) {
   }
 }
 addEventListener('pointerup', koniec); addEventListener('pointercancel', koniec);
-function skaluj(u, v, ile) { const [x, y] = naMape(u, v), [a, b] = srodekTeraz; s = przytnij(s * ile); cx = x - (u - a) / s; cy = y - (v - b) / s; brudne = true; }
+function skaluj(u, v, ile) { stop(); const [x, y] = naMape(u, v), [a, b] = srodekTeraz; s = przytnij(s * ile); cx = x - (u - a) / s; cy = y - (v - b) / s; brudne = true; }
 mapa.addEventListener('wheel', e => { e.preventDefault(); skaluj(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0016))); }, { passive: false });
 addEventListener('keydown', e => {
   if ($('spis').open) return;
@@ -200,54 +205,78 @@ function dystansOdGranicy() {
   return w ? 0 : b;
 }
 let pominiete = new Set(), odKiedy = [0, 0], straz = null, blokada = null, komunikat = '';
+let zadane = false, zbliz = false, szukam = false, ostatnia = 0; const wPoblizu = new Set();
+function koniecGps() { if (straz !== null) navigator.geolocation.clearWatch(straz); straz = null; szukam = false; sledz = false; reczna = true; $('gdzie').textContent = 'gdzie jestem'; blokada?.release(); blokada = null; }
 function postaw(x, y, od) {
-  if (straz !== null) { navigator.geolocation.clearWatch(straz); straz = null; }
+  koniecGps();
   $('krowa').classList.toggle('lewo', x < ja.x - 1 || (x <= ja.x + 1 && $('krowa').classList.contains('lewo')));
-  Object.assign(ja, { jest: true, gps: false, x, y }); reczna = true; sledz = false; komunikat = ''; brudne = true; if (od) odswiez(true);
+  Object.assign(ja, { jest: true, gps: false, x, y }); komunikat = ''; brudne = true; if (od) odswiez(true);
 }
 function najblizsze() { const n = [...M].sort((a, b) => odl(a) - odl(b)); return n.find(m => !pominiete.has(m.id)) || (pominiete = new Set(), n[0]); }
+const prog = () => Math.max(60, Math.min(ja.gps ? ja.dokl : 0, 90));
 /* podpowiada najbliższe miejsce, ale nie przerywa czytania */
 function odswiez(nowe) {
-  if (!ja.jest || (pelna && !nowe)) return;
+  if (!ja.jest) return;
+  if (pelna && !nowe) return wiersz();
   if (Math.hypot(ja.x - odKiedy[0], ja.y - odKiedy[1]) > 160) { pominiete = new Set(); odKiedy = [ja.x, ja.y]; }
-  const n = najblizsze(), wszedl = n !== wybrane && odl(n) < Math.max(60, Math.min(ja.dokl, 90));
-  if (nowe || !wybrane || wybrane.reczne === false || wszedl) { if (wszedl && !nowe && !znane.has(n.id) && navigator.vibrate) navigator.vibrate(60); n.reczne = false; pokaz(n, false); } else pokaz(wybrane, false);
+  for (const m of wPoblizu) if (odl(m) > prog() + 20) wPoblizu.delete(m);
+  const n = najblizsze(), wszedl = n !== wybrane && odl(n) < prog() && !wPoblizu.has(n);
+  if (nowe || !wybrane || (wybrane.reczne ? wszedl : odl(n) + 15 < odl(wybrane))) { if (wszedl && !nowe && !znane.has(n.id) && navigator.vibrate) navigator.vibrate(60); n.reczne = false; if (odl(n) < prog()) wPoblizu.add(n); pokaz(n, false); } else pokaz(wybrane, false);
+}
+function poPozycji() {
+  const daleko = dystansOdGranicy(); reczna = daleko > 400;
+  komunikat = reczna ? `Mapa zaczyna się ${metry(daleko)} stąd. Na razie dotknij mapy, a krowa stanie w tym miejscu.` : '';
+  odswiez(zadane); zadane = false; if (pelna || !sledz) return;
+  if (reczna) { sledz = false; lec((RAMA[0] + RAMA[2]) / 2, (RAMA[1] + RAMA[3]) / 2, minS()); } else lec(ja.x, ja.y, zbliz ? Math.max(s, .55) : 0);
+  zbliz = false;
 }
 function lokalizuj() {
   if (!navigator.geolocation) { komunikat = 'Ta przeglądarka nie podaje lokalizacji. Postaw krowę palcem tam, gdzie stoisz.'; return poczatek(); }
-  reczna = false; sledz = true; komunikat = '';
-  if (straz !== null) { if (ja.jest) { lec(ja.x, ja.y, Math.max(s, .55)); odswiez(true); } return; }
-  $('gdzie').textContent = 'szukam…'; let pierwsza = true;
+  sledz = zbliz = zadane = true; pominiete = new Set();
+  if (straz !== null && !szukam && Date.now() - ostatnia < 15000) poPozycji(); else if (!szukam) szukaj();
+}
+function szukaj() {
+  if (straz !== null) navigator.geolocation.clearWatch(straz);
+  szukam = true; reczna = false; $('gdzie').textContent = 'szukam…';
   straz = navigator.geolocation.watchPosition(p => {
     const x = (p.coords.longitude - T.lon0) * T.kx * 2, y = (T.lat0 - p.coords.latitude) * T.ky * 2;
     if (ja.jest && Math.abs(x - ja.x) > 6) $('krowa').classList.toggle('lewo', x < ja.x);
-    Object.assign(ja, { jest: true, gps: true, x, y, dokl: p.coords.accuracy }); brudne = true; $('gdzie').textContent = 'gdzie jestem'; komunikat = '';
-    const daleko = dystansOdGranicy();
-    if (daleko > 400) { komunikat = `Mapa zaczyna się ${metry(daleko)} stąd. Na razie możesz pochodzić palcem po mapie.`; if (pierwsza) { sledz = false; lec((RAMA[0] + RAMA[2]) / 2, (RAMA[1] + RAMA[3]) / 2, minS()); } }
-    odswiez(pierwsza); if (daleko <= 400 && sledz) lec(ja.x, ja.y, pierwsza ? Math.max(s, .55) : s);
-    pierwsza = false;
+    Object.assign(ja, { jest: true, gps: true, x, y, dokl: p.coords.accuracy }); brudne = true; ostatnia = Date.now();
+    if (szukam) { szukam = false; $('gdzie').textContent = 'gdzie jestem'; niegas(); }
+    poPozycji();
   }, e => {
-    $('gdzie').textContent = 'gdzie jestem'; if (e.code !== 1 && ja.jest) return;
-    navigator.geolocation.clearWatch(straz); straz = null; sledz = false;
-    komunikat = e.code === 1 ? 'Przeglądarka nie dostała zgody na lokalizację. Możesz to zmienić w ustawieniach przeglądarki albo postawić krowę palcem.' : 'Nie udało się złapać pozycji. Spróbuj za chwilę pod gołym niebem albo postaw krowę palcem.';
-    if (wybrane) pokaz(wybrane, pelna); else poczatek();
+    if (e.code !== 1 && !szukam) return;
+    const stara = ja.gps; koniecGps();
+    komunikat = e.code === 1 ? 'Przeglądarka nie dostała zgody na lokalizację. Możesz to zmienić w ustawieniach przeglądarki albo postawić krowę palcem.' : stara ? 'Nie udało się odświeżyć pozycji. Krowa stoi tam, gdzie widziałem cię ostatnio.' : 'Nie udało się złapać pozycji. Spróbuj za chwilę pod gołym niebem albo postaw krowę palcem.';
+    if (!wybrane) poczatek(); else if (pelna) wiersz(); else pokaz(wybrane, false);
   }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
-  niegas();
+  if (!wybrane) { komunikat = 'Szukam, gdzie stoisz. Pod gołym niebem pójdzie szybciej.'; poczatek(); } else { komunikat = ''; wiersz(); }
 }
-async function niegas() { try { blokada = await navigator.wakeLock?.request('screen'); } catch { blokada = null; } }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && straz !== null) niegas(); });
+async function niegas() { try { const b = await navigator.wakeLock?.request('screen'); if (straz === null) b?.release(); else blokada = b; } catch { blokada = null; } }
+document.addEventListener('visibilitychange', () => { if (document.hidden || straz === null) return; niegas(); if (!szukam && Date.now() - ostatnia > 15000) szukaj(); });
 
 /* ---------- kartka ---------- */
 function el(tag, klasa, tekst) { const e = document.createElement(tag); if (klasa) e.className = klasa; if (tekst != null) e.textContent = tekst; return e; }
 function guzik(tekst, co, glowny) { const b = el('button', 'guzik' + (glowny ? ' glowny' : ''), tekst); b.type = 'button'; b.addEventListener('click', co); return b; }
 function odnosnik(tekst, url) { const a = el('a', '', tekst); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; }
-function wloz(...co) { const k = $('kartka'); k.replaceChildren(...co.filter(Boolean)); k.scrollTop = 0; zmierz(); }
+function licencja(l) {
+  const z = /^CC (BY(?:-SA)?) (\d\.\d)(?: (\w\w))?$/.exec(l);
+  return z ? odnosnik(l, `https://creativecommons.org/licenses/${z[1].toLowerCase()}/${z[2]}/${z[3] ? z[3] + '/' : ''}`) : l === 'CC0' ? odnosnik(l, 'https://creativecommons.org/publicdomain/zero/1.0/') : l;
+}
+function wloz(...co) { const k = $('kartka'), byl = k.contains(document.activeElement); k.replaceChildren(...co.filter(Boolean)); k.scrollTop = 0; zmierz(); const t = k.querySelector('h2'); t.tabIndex = -1; if (byl) t.focus({ preventScroll: true }); else $('glos').textContent = [...k.querySelectorAll('.komunikat, .gdzie, h2')].map(x => x.textContent).join('. '); }
+/* podmienia tylko odległość i komunikat, tekst i przewinięcie zostają */
+function wiersz() {
+  const k = $('kartka'), st = k.querySelector('.gdzie'), nw = kierunek(wybrane); if (st.outerHTML !== nw.outerHTML) st.replaceWith(nw);
+  let i = k.querySelector('.komunikat'); if ((i?.textContent || '') === komunikat) return;
+  if (!komunikat) i.remove(); else { if (!i) k.prepend(i = el('p', 'uwaga komunikat')); i.textContent = $('glos').textContent = komunikat; } zmierz();
+}
 function zmierz() { html.style.setProperty('--karta', (szeroko() ? 0 : $('kartka').offsetHeight) + 'px'); brudne = true; }
 function licz() { $('licznik').textContent = znane.size ? `znasz ${znane.size} z ${M.length}` : ''; }
 function poczatek() {
   wybrane = null; pelna = false; const r = el('div', 'rzad');
-  r.append(guzik('gdzie jestem', lokalizuj, true), guzik('postawię krowę sam', () => { postaw(...[cx, cy], true); lec(cx, cy, Math.max(s, .3)); }));
-  wloz(el('h2', '', 'Kraków krowim okiem'), el('p', 'hak', komunikat || `Krowa stanie tam, gdzie ty, a tutaj przeczytasz, co masz obok i co było tu wcześniej. Miejsc na mapie: ${M.length}.`), r); $('gdzie').hidden = true;
+  if (BEZ_GPS) { const a = odnosnik('wersja z lokalizacją', BEZ_GPS); a.className = 'guzik'; r.append(a); } else r.append(guzik(szukam ? 'szukam…' : 'gdzie jestem', lokalizuj, true));
+  r[BEZ_GPS ? 'prepend' : 'append'](guzik(BEZ_GPS ? 'postaw krowę' : 'postawię krowę sam', () => { postaw(...[cx, cy], true); lec(cx, cy, Math.max(s, .3)); }, !!BEZ_GPS));
+  wloz(el('h2', '', 'Kraków krowim okiem'), el('p', 'hak', komunikat || `${BEZ_GPS ? 'Postaw krowę na mapie i przeciągaj ją palcem' : 'Krowa stanie tam, gdzie ty'}, a tutaj przeczytasz, co masz obok i co było tu wcześniej. Miejsc na mapie: ${M.length}.`), r); $('gdzie').hidden = true;
 }
 function kierunek(m) {
   const p = el('p', 'gdzie'); if (!ja.jest) { p.textContent = [TYPY[m.typ], m.rok].filter(Boolean).join(', '); return p; }
@@ -258,22 +287,22 @@ function kierunek(m) {
   return p;
 }
 function pokaz(m, cala, zMapy) {
-  const nowa = m !== wybrane || cala !== pelna; if (zMapy) { m.reczne = true; sledz = false; }
-  wybrane = m; pelna = cala; $('gdzie').hidden = false;
+  const nowa = m !== wybrane || cala !== pelna; if (zMapy) { m.reczne = true; sledz = false; } if (zMapy || cala) zadane = false; if (nowa && m.reczne && ja.jest) for (const x of M) if (odl(x) < prog()) wPoblizu.add(x);
+  wybrane = m; pelna = cala; $('gdzie').hidden = !!BEZ_GPS;
   if (cala && !znane.has(m.id)) { znane.add(m.id); pamiec.daj('znane', [...znane]); licz(); }
-  if (!nowa && !cala && !zMapy) { const st = $('kartka').querySelector('.gdzie'), info = $('kartka').querySelector('.komunikat'); if (st && !!info === !!komunikat) { st.replaceWith(kierunek(m)); if (info) info.textContent = komunikat; brudne = true; return; } }
+  if (!nowa && !zMapy) { wiersz(); brudne = true; return; }
   const r = el('div', 'rzad'), info = komunikat && el('p', 'uwaga komunikat', komunikat), t = el('h2', '', m.nazwa); t.tabIndex = -1;
   const dalej = () => { pominiete.add(m.id); const n = ja.jest ? najblizsze() : M[(M.indexOf(m) + 1) % M.length]; n.reczne = true; pokaz(n, false); lec(n.x, n.y); sledz = false; };
   if (!cala) {
-    r.append(guzik('opowiedz', () => { pokaz(m, true); $('kartka').querySelector('h2').focus({ preventScroll: true }); }, true), guzik('następne', dalej)); wloz(info, kierunek(m), t, el('p', 'hak', m.hak), r);
+    r.append(guzik('opowiedz', () => { pokaz(m, true); }, true), guzik('następne', dalej)); wloz(info, kierunek(m), t, el('p', 'hak', m.hak), r);
   } else {
     const tx = el('div', 'tekst'); m.tekst.forEach(a => tx.append(el('p', '', a)));
     if (m.patrz) { const q = el('p', 'patrz', m.patrz); q.prepend(el('b', '', 'Na co spojrzeć')); tx.append(q); } if (m.uwaga) tx.append(el('p', 'uwaga', m.uwaga));
     let f = null;
-    if (m.foto) { f = el('figure'); const i = el('img'); i.src = 'foto/' + m.foto.plik; i.width = m.foto.w; i.height = m.foto.h; i.alt = m.nazwa; if (m.foto.h > m.foto.w) i.className = 'pion'; const c = el('figcaption', 'podpis', m.id === 'kopiec-esterki' ? 'Ryc. ' : 'Fot. '); c.append(odnosnik(m.foto.autor, m.foto.url), ', ' + m.foto.lic); f.append(i, c); }
+    if (m.foto) { f = el('figure'); const i = el('img'); i.src = 'foto/' + m.foto.plik; i.width = m.foto.w; i.height = m.foto.h; i.alt = m.nazwa; if (m.foto.h > m.foto.w) i.className = 'pion'; const c = el('figcaption', 'podpis', m.id === 'kopiec-esterki' ? 'Ryc. ' : 'Fot. '); c.append(odnosnik(m.foto.autor, m.foto.url), ', ', licencja(m.foto.lic)); f.append(i, c); }
     const z = el('p', 'zrodla', 'Źródła: '); m.zrodla.forEach(([n, u], i) => { if (i) z.append(', '); z.append(odnosnik(n, u)); }); tx.append(z);
     r.append(guzik('następne', dalej, true), guzik('zwiń', () => pokaz(m, false))); const a = odnosnik('zaprowadź mnie', `https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lon}&travelmode=walking`); a.className = 'guzik'; r.append(a);
-    wloz(kierunek(m), t, el('p', 'hak', m.hak), f, tx, r);
+    wloz(info, kierunek(m), t, el('p', 'hak', m.hak), f, tx, r);
   }
   if (zMapy || cala) { const v = naEkran(m.x, m.y); if (zMapy ? v[0] < 40 || v[0] > W - 40 || v[1] < 80 || v[1] > H - $('kartka').offsetHeight - 30 : true) lec(m.x, m.y); }
 }
@@ -309,8 +338,11 @@ function pora() { const n = wlasna ?? slonceNisko(); html.className = n ? 'noc' 
 $('lampa').addEventListener('click', () => { wlasna = html.className !== 'noc'; pora(); }); setInterval(pora, 6e4);
 
 addEventListener('resize', () => { rozmiar(); zmierz(); if (!wybrane && !ja.jest) calosc(); });
-rozmiar(); pora(); licz(); poczatek(); calosc();
+$('lampa').hidden = $('spis-otworz').hidden = false; rozmiar(); pora(); licz(); poczatek(); calosc();
 document.fonts?.ready.then(() => { zmierz(); if (!wybrane && !ja.jest) calosc(); });
-navigator.permissions?.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') lokalizuj(); }).catch(() => {});
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if (!BEZ_GPS) navigator.permissions?.query({ name: 'geolocation' }).then(p => { if (p.state === 'granted') lokalizuj(); }).catch(() => {});
+if (!BEZ_GPS && 'serviceWorker' in navigator && location.protocol === 'https:') {
+  /* nowa wersja czeka już pobrana w całości: przełącz na nią od razu przy otwarciu i wczytaj raz jeszcze */
+  navigator.serviceWorker.register('sw.js').then(r => { if (!r.waiting || !navigator.serviceWorker.controller) return; navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true }); r.waiting.postMessage('przelacz'); }).catch(() => {});
+}
 })();

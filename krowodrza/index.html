@@ -13,23 +13,24 @@
 </head>
 <body>
 <h1 class="tylko-czytnik">Kraków krowim okiem</h1>
-<div id="mapa" aria-label="Mapa Krakowa. Te same miejsca są na liście pod przyciskiem Spis.">
+<nav id="gora">
+  <a class="guzik" href="../" aria-label="Wróć na stronę Janka">wróć</a>
+  <span id="licznik"></span>
+  <button class="guzik" id="lampa" type="button" hidden></button>
+  <button class="guzik" id="spis-otworz" type="button" hidden>spis</button>
+</nav>
+<a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+<button class="guzik" id="gdzie" type="button" hidden>gdzie jestem</button>
+
+<main id="kartka"><h2>Kraków krowim okiem</h2><p class="hak" id="start">Rozkładam mapę…</p></main>
+<p id="glos" class="tylko-czytnik" role="status"></p>
+
+<div id="mapa" role="region" aria-label="Mapa Krakowa. Te same miejsca są na liście pod przyciskiem Spis.">
   <canvas id="plotno"></canvas>
   <canvas id="swiatlo"></canvas>
   <div id="piny"></div>
   <button id="krowa" type="button" aria-label="Twoje miejsce na mapie. Możesz przeciągnąć krowę." hidden><canvas width="18" height="14"></canvas></button>
 </div>
-
-<nav id="gora">
-  <a class="guzik" href="../" aria-label="Wróć na stronę Janka">wróć</a>
-  <span id="licznik"></span>
-  <button class="guzik" id="lampa" type="button"></button>
-  <button class="guzik" id="spis-otworz" type="button">spis</button>
-</nav>
-<a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
-<button class="guzik" id="gdzie" type="button">gdzie jestem</button>
-
-<main id="kartka" aria-live="polite"></main>
 
 <dialog id="spis" aria-labelledby="spis-tytul">
   <header><h2 id="spis-tytul">Spis miejsc</h2><button class="guzik" id="spis-zamknij" type="button">zamknij</button></header>
@@ -38,13 +39,13 @@
   <ol id="lista"></ol>
   <footer>
     <p>Twoja pozycja zostaje w telefonie. Strona nigdzie jej nie wysyła ani nie zapisuje, pamięta tylko, które miejsca już znasz.</p>
-    <p>Mapa: <a href="https://www.openstreetmap.org/copyright" rel="noopener">© autorzy OpenStreetMap</a>. Zdjęcia: Wikimedia Commons, zmniejszone, autor i licencja przy każdym. Źródła są pod każdą historią.</p>
+    <p>Mapa: <a href="https://www.openstreetmap.org/copyright" rel="noopener">© autorzy OpenStreetMap</a>. Zdjęcia: Wikimedia Commons, zmniejszone, czasem przycięte albo z zamazaną tablicą rejestracyjną, autor i licencja przy każdym. Źródła są pod każdą historią.</p>
     <p><button class="link" id="zapomnij" type="button">Zapomnij odkryte miejsca</button></p>
   </footer>
 </dialog>
 <noscript><p style="position:fixed;inset:auto 16px 16px;background:#fdf6e2;padding:16px">Mapa potrzebuje JavaScriptu.</p></noscript>
-<script src="teren.js"></script>
-<script src="miejsca.js"></script>
-<script src="mapa.js"></script>
+<script src="teren.js" onerror="const p=document.getElementById('start');if(p)p.innerHTML='Mapa się nie wczytała. &lt;a href=&quot;&quot;&gt;Spróbuj jeszcze raz&lt;/a&gt;'"></script>
+<script src="miejsca.js" onerror="const p=document.getElementById('start');if(p)p.innerHTML='Mapa się nie wczytała. &lt;a href=&quot;&quot;&gt;Spróbuj jeszcze raz&lt;/a&gt;'"></script>
+<script src="mapa.js" onerror="const p=document.getElementById('start');if(p)p.innerHTML='Mapa się nie wczytała. &lt;a href=&quot;&quot;&gt;Spróbuj jeszcze raz&lt;/a&gt;'"></script>
 </body>
 </html>

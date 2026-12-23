@@ -81,4 +81,12 @@ figure img.pion { height: auto; max-height: 440px; object-fit: contain; }
   #gdzie { bottom: 24px; right: 24px; }
   #osm { left: auto; right: 24px; bottom: 80px; }
 }
-@media (max-height: 480px) and (min-width: 600px) { #kartka { right: auto; width: 360px; max-height: 100dvh; } #gora { left: 372px; } #gdzie { bottom: 12px; } }
+button, a, #kartka { touch-action: manipulation; }
+.komunikat { position: sticky; top: 0; z-index: 1; background: var(--papier); padding-bottom: 6px; }
+.noc :is(#krowa, #gora *, #gdzie, #osm):focus-visible { outline-color: var(--zolta); }
+@media (max-width: 359px) { #gora { gap: 6px; } #gora .guzik { padding-inline: 9px; } #licznik { padding-inline: 5px; font-size: 13px; } }
+@media (max-height: 620px) and (max-width: 599px) { #kartka { max-height: 60dvh; } #kartka:has(.tekst) ~ #gdzie, #gdzie:has(~ #kartka .tekst) { display: none; } #osm { left: auto; right: 12px; } }
+@media (max-height: 480px) and (min-width: 600px) {
+  #kartka { left: 0; right: auto; bottom: 0; width: calc(360px + env(safe-area-inset-left)); max-height: 100dvh; padding-left: calc(20px + env(safe-area-inset-left)); }
+  #gora { left: calc(372px + env(safe-area-inset-left)); gap: 6px; } #licznik { padding-inline: 5px; font-size: 13px; } #gdzie { bottom: 12px; } #osm { left: auto; right: calc(12px + env(safe-area-inset-right)); bottom: 68px; }
+}
