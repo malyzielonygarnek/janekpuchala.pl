@@ -450,7 +450,7 @@
     dodaj('kolor', poduszka(.55, .15, .5, .07), '#5d3820', M(2.28, .53, 2.38, -.4, .06));
     dodaj('kolor', poduszka(.46, .05, .34, .02), '#c8c1b0', M(2.1, .93, 1.85, .1, 0, .04)); dodaj('kolor', poduszka(.44, .3, .03, .012), '#b9b2a1', M(2.1, .79, 2.02, .05, -.12));
 
-    // stół z zieloną narzutą wzdłuż blatu i cztery zielone krzesła (IMG_5120: „to jest ważne”)
+    // stół z zieloną narzutą wzdłuż blatu i cztery zielone krzesła („to jest ważne”)
     (function () {
       const x0 = .5, x1 = 1.72, z0 = .56, z1 = 1.22, y = .75; let z = (z0 + z1) / 2 - .19;
       pud('fornir', '#ffffff', x0, x1, y - .03, y, z0, z1, { uv: .9 }); pud('kolor', '#5a341a', x0 + .05, x1 - .05, y - .1, y - .03, z0 + .05, z1 - .05);
@@ -479,7 +479,7 @@
     // księga gości na stołku
     (function () { const m = M(2.52, .474, 3.94, .22), kg = { grupa: 'ksiega' }; dodaj('kolor', new T.BoxGeometry(.33, .012, .23), '#1d3157', m, kg); [-1, 1].forEach(function (s) { dodaj('kolor', new T.BoxGeometry(.15, .014, .21), '#fdf6e2', m.clone().multiply(M(s * .078, .01, 0, 0, 0, s * .05)), kg); }); for (let i = 0; i < 5; i++) dodaj('kolor', new T.PlaneGeometry(.11, .006), '#c99a60', m.clone().multiply(M(.08, .021, -.07 + i * .032, 0, -PI / 2)), kg); pret('kolor', '#161f19', [2.66, .5, 4.02], [2.74, .487, 3.93], .006, kg); })();
 
-    // pomarańczowa konewka (IMG_0969): podlewa pnącze na regale
+    // pomarańczowa konewka: podlewa pnącze na regale
     wal('kolor', '#e38140', 3.72, 0, .2, 3.3, .085, .07, 10); pret('kolor', '#c65a28', [3.67, .06, 3.34], [3.5, .27, 3.42], .014); pret('kolor', '#c65a28', [3.78, .19, 3.26], [3.86, .1, 3.2], .009);
 
     // telewizor na szafce i karteczki: na biurku oraz na boku regału (tam naprawdę wisiały)
@@ -490,7 +490,7 @@
       for (let i = 0; i < 9; i++) dodaj('kolor', new T.PlaneGeometry(.075, .075), K[(i * 5 + 1) % 6], M(4.02 + (i % 3) * .11 + q() * .03, 1.66 - Math.floor(i / 3) * .2 - q() * .06, REGAL.z0 - .004, PI, 0, (q() - .5) * .3));
     })();
 
-    // drobiazgi ze zdjęć prawdziwego salonu (IMG_0969, 0970, 0971): lustro, numer startowy, lampiony, kwiaty z klocków, deska
+    // drobiazgi ze zdjęć prawdziwego salonu: lustro, numer startowy, lampiony, kwiaty z klocków, deska
     dodaj('lustro', new T.CircleGeometry(.158, 22), '#ffffff', M(.02, 2.03, 1.36, PI / 2)); dodaj('kolor', new T.TorusGeometry(.166, .019, 6, 22), '#28503f', M(.022, 2.03, 1.36, PI / 2));
     dodaj('numer', new T.PlaneGeometry(.255, .17), '#ffffff', M(4.13, .9, REGAL.z0 - .005, PI, 0, .05));
     [[3.55, 1.92, 1, .3], [3.34, 2.1, .74, 1.4]].forEach(function (l, n) {      // biały papier na drucikach między dwiema obręczami: każdy pas wybrzusza się osobno, więc światło samo rysuje harmonijkę
@@ -559,14 +559,14 @@
     pud('kolor', '#2c4636', 3.92, 4.34, .5, .53, 2.42, 3.16);
     [[3.95, 2.45], [4.31, 2.45], [3.95, 3.13], [4.31, 3.13]].forEach(function (n) { pud('kolor', '#26392d', n[0] - .018, n[0] + .018, 0, .5, n[1] - .018, n[1] + .018); });
     dodaj('swiec', new T.SphereGeometry(.15, 14, 10), '#ffdf9c', M(4.12, .76, 2.66, 0, 0, 0, 1, 1.25, 1)); wal('kolor', '#28180f', 4.12, .53, .59, 2.66, .06, .06, 10);
-    const gl = { grupa: 'ziny' };                                             // przy półce z tekstami znika: półka ma być spokojna (D-102)
+    const gl = { grupa: 'ziny' };                                             // przy półce z tekstami znika: półka ma być spokojna
     wal('glosnik', '#c8c1b0', GLO[0], REGAL.y, REGAL.y + .17, GLO[2], .06, .06, 14, gl); wal('swiec', '#5fb9cf', GLO[0], REGAL.y + .165, REGAL.y + .176, GLO[2], .056, .056, 14, gl); wal('kolor', '#918b7d', GLO[0], REGAL.y + .174, REGAL.y + .18, GLO[2], .044, .044, 14, gl);
     doniczka('#3c2415', 4.05, 0, 2.18, .13, .24); zamia(4.05, .22, 2.18, 1.0, 7, 21);
 
     // regał: ciemna meblościanka
     regal();
 
-    // drzwi: skrzydło ze zdjęcia (IMG_5670), zawias od strony regału, otwierają się do salonu
+    // drzwi: skrzydło ze zdjęcia, zawias od strony regału, otwierają się do salonu
     const dr = { grupa: 'drzwi' }, ram = '#e9dfc7';
     pud('kolor', ram, 3.02, 3.1, 0, 2.1, D - .04, D + .07); pud('kolor', ram, 3.94, 4.02, 0, 2.1, D - .04, D + .07); pud('kolor', ram, 3.02, 4.02, 2.04, 2.12, D - .04, D + .07);
     pud('kolor', '#efe6d0', 3.1, 3.94, .01, 2.04, D - .003, D + .028, dr);
@@ -580,7 +580,7 @@
       pret('kolor', '#a87a22', [3.165, 1.115, D + .06], [3.29, 1.12, D + .06], .009, dr); pret('kolor', '#a87a22', [3.875 - .71, 1.115, D - .035], [3.29, 1.12, D - .035], .009, dr);
     })();
 
-    // przedpokój, z filmu IMG_7804: ciemne ściany, biała szafa, plecak i pomarańczowa torba, klapki
+    // przedpokój, z filmu: ciemne ściany, biała szafa, plecak i pomarańczowa torba, klapki
     const ko = { grupa: 'korytarz' }, X0 = 2.2, X1 = 4.62, Z1 = D + 3;
     pud('parkiet', '#e8dccb', X0 - .6, X1 + .5, -.05, 0, D + .05, Z1, { uv: .72, grupa: 'korytarz' }); pud('kolor', '#2a1710', X0 - .6, 3.02, 0, H, D + .05, D + .06, ko); pud('kolor', '#2a1710', 4.02, X1 + .5, 0, H, D + .05, D + .06, ko); pud('kolor', '#3c2115', 3.02, 4.02, 2.12, H, D + .05, D + .06, ko);
     pud('kolor', '#2a1710', X0 - .05, X0, 0, H, D, Z1, ko); pud('kolor', '#5a4a3a', X0 - .6, X1 + .5, H, H + .05, D, Z1, ko);
@@ -842,13 +842,14 @@
       renderer = new T.WebGLRenderer({ canvas: cv, context: gl, antialias: false });
     } catch (e) { return Promise.reject(e); }
     // telefon potrafi zabrać kartę graficzną w tle: wtedy zostaje nieruchomy kadr, a po powrocie salon wstaje
-    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); utrata = true; (opcje.naUtrate || Boolean)(); });
-    cv.addEventListener('webglcontextrestored', function () { utrata = false; renderer.shadowMap.needsUpdate = true; zmierz(); doRys = true; (opcje.naPowrot || Boolean)(); });
+    cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); utrata = true; const dojazd = ruch; ruch = null; (opcje.naUtrate || Boolean)(); if (dojazd) dojazd.ok(); });      // kto był w drodze do sali, i tak do niej wchodzi
+    cv.addEventListener('webglcontextrestored', function () { utrata = false; if (koniec) return; renderer.shadowMap.needsUpdate = true; zmierz(); doRys = true; (opcje.naPowrot || Boolean)(); });
     renderer.setPixelRatio(1); renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
-    return wczytaj().then(function (tek) {
+    const oddech = function () { return new Promise(function (ok) { setTimeout(ok, 0); }); };      // między kawałkami budowania strona odpowiada na dotyk
+    return wczytaj().then(async function (tek) {
       scena = new T.Scene(); scena.background = kolor('#10172b'); kam = new T.PerspectiveCamera(50, 1, .06, 17); kam.rotation.order = 'YXZ';
-      zbuduj();
-      const mat = materialy(tek), mm = {};
+      zbuduj(); await oddech();
+      const mat = materialy(tek), mm = {}; await oddech();
       Object.keys(wiadra).forEach(function (k) {
         const w = wiadra[k], g = new T.BufferGeometry();
         g.setAttribute('position', new T.Float32BufferAttribute(w.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(w.n, 3));
@@ -858,7 +859,7 @@
         m.castShadow = !swieci; m.receiveShadow = !(w.mat === 'swiec' || w.mat === 'noc' || w.mat === 'papier'); m.frustumCulled = false;      // papier prześwituje: cienie liści wyglądałyby na nim jak pęknięcia
         scena.add(m); (siatki[w.grupa] || (siatki[w.grupa] = [])).push(m); delete wiadra[k];
       });
-      ogloszenie();
+      ogloszenie(); await oddech();
       // skrzydło z karteczkami obraca się na zawiasie; przedpokój istnieje tylko przy wejściu
       zawias = new T.Group(); zawias.position.set(3.94, 0, D + .01); scena.add(zawias); ['drzwi', 'kartki'].forEach(function (g) { (siatki[g] || []).forEach(function (m) { m.position.set(-3.94, 0, -D - .01); zawias.add(m); }); }); (siatki.korytarz || []).forEach(function (m) { m.castShadow = false; m.visible = false; });
       // światło: cztery małe lampy, trzy z cieniem
@@ -876,8 +877,15 @@
       const q = new T.Mesh(new T.PlaneGeometry(2, 2), post); q.frustumCulled = false; plansza.add(q);
       renderer.shadowMap.needsUpdate = true;
       gotowe = true; swiatla(!ciemno); start = performance.now(); ustawPoze(kadr(gdzie, 1.6)); zmierz(); window.addEventListener('resize', function () { zmierz(); if (!ruch && !chodzenie) ustawPoze(kadr(gdzie, W0 / H0)); powiadom(); });
+      await oddech(); await programy(renderer.getContext());
       requestAnimationFrame(petla);
     });
+  }
+
+  function programy(gl) {                        // karta graficzna buduje wszystkie programy naraz, a strona w tym czasie odpowiada. Bez tego pierwsze rysowanie czekało na każdy po kolei i po otwarciu kartki wszystko stało przez 2 do 5 sekund. Działa razem ze zmianą w three.min.js (listaU): lista uniformów powstaje dopiero przy pierwszym użyciu, tak jak w nowszych wersjach three
+    const e = gl.getExtension('KHR_parallel_shader_compile'); renderer.debug.checkShaderErrors = false;
+    renderer.setRenderTarget(cel); renderer.compile(scena, kam); renderer.setRenderTarget(null); renderer.compile(plansza, plansza.userData.k);
+    return new Promise(function (ok) { const t0 = performance.now(); (function czy() { if (!e || performance.now() - t0 > 8000 || renderer.info.programs.every(function (p) { return gl.getProgramParameter(p.program, e.COMPLETION_STATUS_KHR); })) ok(); else setTimeout(czy, 30); })(); });
   }
 
   // Bukiet stoi na lewym brzegu ławy i na starcie widać go całego obok kartki. Im węższe okno, tym bliżej kanapy; te same progi mają kadry po drzwiach (strona.js i narzedzia/drzwi.js).
@@ -924,7 +932,7 @@
   }
 
   // blok naprzeciwko (publikacja/naprzeciwko.js) stoi za szybą od początku. To kilka płócien jedno za drugim (niebo z miastem, blok, krzaki przy ulicy, śnieg), więc po drodze i przy przewijaniu widać paralaksę,
-  // a z miejsca gościa jeden piksel każdego płótna to dokładnie jeden piksel salonu. Z pokoju blok stoi zawsze na samej górze i kawałek w bok (blok.bok), żeby przez drzwi balkonowe patrzyły na ciebie kot i krowa; w drodze do szyby zjeżdża tam, gdzie go zostawiono
+  // a z miejsca gościa jeden piksel każdego płótna to dokładnie jeden piksel salonu. Z pokoju blok stoi zawsze na samej górze, kawałek w bok (blok.bok) i na takiej wysokości (blok.zPokoju), żeby przez drzwi balkonowe patrzyły na ciebie kot i krowa; w drodze do szyby zjeżdża tam, gdzie go zostawiono
   let blok = null, lupa = false, wychyl = 0, pochyl = 0, skrawek = null;
   function ktoPatrzy() {                         // na telefonie parapetu nie widać: mała kaczka siada na dole drzwi balkonowych, a wielka, która z góry wygląda jak pagórek, schodzi z widoku
     const d = gdzie === 'naprzeciwko' && W0 < H0; siatki.patrzy.forEach(function (m) { if (d !== m.position.x > 0) { m.position.set(d ? .26 : 0, d ? -.225 : 0, d ? -.1 : 0); renderer.shadowMap.needsUpdate = true; } });
@@ -937,15 +945,15 @@
     if (!blok || przy && (blok.dla !== dla || blok.warstwy !== N.warstwy())) {
       const k = kadr('naprzeciwko', W0 / H0), w = cel.width, h = cel.height, f = h / 2 / Math.tan(k.fov * PI / 360), X = function (x, z) { return w / 2 + (x - k.p[0]) / (k.p[2] - z) * f; },
         szyby = [[.975, 1.605, .935], [1.755, 2.385, .935], [2.535, 3.225, .62]].map(function (o) { return { a: Math.max(X(o[0], -.03), X(o[0], .02)), b: Math.min(X(o[1], -.03), X(o[1], .02)), d: h / 2 + (k.y0 - o[2]) / (k.p[2] + .03) * f }; });      // gdzie na ekranie kończy się szkło
-      if (blok) blok.m.forEach(function (m) { scena.remove(m); m.material.uniforms.t.value.dispose(); m.material.dispose(); m.geometry.dispose(); }); const L = N.plotno(w, h, piks, szyby, latka);
+      if (blok) blok.m.forEach(function (m) { scena.remove(m); m.material.uniforms.t.value.dispose(); m.material.dispose(); m.geometry.dispose(); }); let zPokoju = 0; const metr = (k.p[2] + 6) / f, L = N.plotno(w, h, piks, szyby, latka, function (y) { return zPokoju = Math.max(-40, Math.min(140, Math.round(((W0 < H0 ? 2.15 : 2.26) - k.y0) / metr + y - h / 2))); });      // kot ma z pokoju tę samą wysokość na każdym ekranie (metry nad podłogą, takie jak na nieruchomych kadrach). Bez tego blok skakał o 20-60 pikseli, gdy po drzwiach kadr zamieniał się w żywy salon
       blok = { dla: dla, warstwy: L, w: w, h: h, f: f, przy: true, m: L.map(function (l) {
         const t = new T.CanvasTexture(l.c), s = (k.p[2] - l.z) / f; t.magFilter = T.NearestFilter; t.minFilter = T.LinearMipmapLinearFilter;
         const m = new T.Mesh(new T.PlaneGeometry(l.c.width * s, l.c.height * s), new T.ShaderMaterial({ uniforms: { t: { value: t }, z: { value: 1 } }, vertexShader: 'varying vec2 u; void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
           fragmentShader: 'varying vec2 u; uniform sampler2D t; uniform float z; void main(){ vec4 k=texture2D(t,u); if(k.a<.5) discard; vec3 y=pow(k.rgb/k.a,vec3(2.2)), a=1.-.62*y; gl_FragColor=vec4((sqrt(a*a+.48*y)-a)/.24,z); }' }));      // odwrotność krzywej z FRAG: na ekranie wychodzą dokładnie te kolory, które są na płótnie
         m.frustumCulled = false; m.userData.l = l; scena.add(m); return m;
-      }), x: 0, s: 0 }; const q = N.kot(), c = kadr('wejscie', W0 / H0).p, o = W0 < H0 ? 2.07 : 2.88, s = (k.p[2] + 6) / f; blok.bok = q ? c[0] + (o - c[0]) * (c[2] + 6) / c[2] - k.p[0] - (q[0] + q[2] / 2 - w / 2) * s : 0; przesunBlok(0, pochyl);
+      }), x: 0, s: 0 }; const q = N.kot(), c = kadr('wejscie', W0 / H0).p, o = W0 < H0 ? 2.07 : 2.88, s = metr; blok.zPokoju = zPokoju; blok.bok = q ? c[0] + (o - c[0]) * (c[2] + 6) / c[2] - k.p[0] - (q[0] + q[2] / 2 - w / 2) * s : 0; przesunBlok(0, pochyl);
     }
-    if (!ruch) ulozWarstwy(przy ? 0 : blok.bok, przy ? N.s : 0); blok.m[3].visible = przy; if (blok.przy !== przy) { blok.przy = przy; const t = blok.m[1].material.uniforms.t.value; t.generateMipmaps = !przy; if (!przy) t.needsUpdate = true; }      // śnieg pada tylko przy szybie; pomniejszenia bloku są potrzebne tylko z daleka
+    if (!ruch) ulozWarstwy(przy ? 0 : blok.bok, przy ? N.s : blok.zPokoju); blok.m[3].visible = przy; if (blok.przy !== przy) { blok.przy = przy; const t = blok.m[1].material.uniforms.t.value; t.generateMipmaps = !przy; if (!przy) t.needsUpdate = true; }      // śnieg pada tylko przy szybie; pomniejszenia bloku są potrzebne tylko z daleka
     BRYLY.naprzeciwko = [.97, .9, -.1, 3.23, 2.37, -.05];      // z pokoju klik w okno prowadzi prosto do bloku
   }
   function przesunBlok(wx, n) {                   // wx: głowa w bok (metry), n: o ile pikseli unosi się nasza rama, gdy patrzysz w dół. O ile jedzie każda warstwa, mówi naprzeciwko.js, a tu trafia co do piksela. Zwraca przesunięcie bloku w bok
@@ -979,7 +987,7 @@
     o = o || {}; if (!gotowe) { gdzie = id; return Promise.resolve(); }
     const prosto = id === 'wierzba' || gdzie === 'wierzba'; if (id === 'wierzba' && chodzenie) { const c = Math.cos(poza.pitch), p = poza.p.toArray(); miejsce = { p: p, l: [p[0] - Math.sin(poza.yaw) * c, p[1] + Math.sin(poza.pitch), p[2] - Math.cos(poza.yaw) * c], fov: poza.fov }; } else if (id !== 'wejscie') miejsce = null;
     chodzenie = false; gdzie = id; postawBukiet(); poza.p.x += wychyl; wychyl = 0; const k = kadr(id, W0 / H0), zLupy = lupa; if (lupa) przybliz(0, 0, 1);      // z przybliżonego okna wchodzi się od razu, bez drogi przez pokój
-    if (o.skok || spokoj || zLupy) { ruch = null; ustawPoze(k); widoczne(); swiatlo(); powiadom(); return Promise.resolve(); }
+    if (o.skok || spokoj || zLupy) { const dojazd = ruch; ruch = null; if (dojazd) dojazd.ok(); ustawPoze(k); widoczne(); swiatlo(); powiadom(); return Promise.resolve(); }
     const a = katy(k.p, k.l), p0 = poza.p.clone(), p1 = new T.Vector3(k.p[0], k.p[1], k.p[2]);
     let dy = a.yaw - poza.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
     const odl = p0.distanceTo(p1), dl = Math.min(1500, 620 + odl * 190 + Math.abs(dy) * 130), sr = p0.clone().add(p1).multiplyScalar(.5);
@@ -1019,20 +1027,21 @@
 
   const ZYWE = ['wejscie', 'gazetka', 'prog', 'glosnik'];      // gdzie widać nuty; w pozostałych salach obraz stoi
   const klaw = {}; let ostatni = 0, klatki = [], wolno = 0;
+  let koniec = false;                            // gdy urządzenie nie nadąża i strona przeszła na nieruchome kadry, salon przestaje się rysować. Inaczej w ukryciu dalej zajmowałby procesor
   function petla(t) {
-    requestAnimationFrame(petla);
+    if (koniec) return; requestAnimationFrame(petla);
     if (document.hidden || utrata) return;
     const dt = Math.min(.06, (t - ostatni) / 1000);
     if (ruch) {
       let f = Math.min(1, (t - ruch.t0) / ruch.dl); const e = f < .5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2, i = 1 - e;
       poza.p.set(i * i * ruch.p0.x + 2 * i * e * ruch.sr.x + e * e * ruch.p1.x, i * i * ruch.p0.y + 2 * i * e * ruch.sr.y + e * e * ruch.p1.y, i * i * ruch.p0.z + 2 * i * e * ruch.sr.z + e * e * ruch.p1.z);
-      poza.yaw = ruch.y0 + ruch.dy * e; poza.pitch = ruch.x0 + (ruch.x1 - ruch.x0) * e; poza.fov = ruch.f0 + (ruch.f1 - ruch.f0) * e; doRys = true; const g = ruch.g0 + (przySzybie() - ruch.g0) * Math.min(3, Math.floor(f * 4)) / 3; if (g !== przygas) { przygas = g; natezenia(); } if (blok) { const tam = gdzie === 'naprzeciwko' ? [0, window.Naprzeciwko.s] : [blok.bok, 0], b = ruch.b0 || tam; ulozWarstwy(b[0] + (tam[0] - b[0]) * e, b[1] + (tam[1] - b[1]) * e); }
+      poza.yaw = ruch.y0 + ruch.dy * e; poza.pitch = ruch.x0 + (ruch.x1 - ruch.x0) * e; poza.fov = ruch.f0 + (ruch.f1 - ruch.f0) * e; doRys = true; const g = ruch.g0 + (przySzybie() - ruch.g0) * Math.min(3, Math.floor(f * 4)) / 3; if (g !== przygas) { przygas = g; natezenia(); } if (blok) { const tam = gdzie === 'naprzeciwko' ? [0, window.Naprzeciwko.s] : [blok.bok, blok.zPokoju], b = ruch.b0 || tam; ulozWarstwy(b[0] + (tam[0] - b[0]) * e, b[1] + (tam[1] - b[1]) * e); }
       if (f >= 1) { const ok = ruch.ok; ruch = null; ustawPoze(kadr(gdzie, W0 / H0)); widoczne(); powiadom(); ok(); }
     } else if (chodzenie) idzKlawiszami(dt);
     const zywe = (ZYWE.indexOf(gdzie) >= 0 || chodzenie || ruch) && !spokoj;
     if (zywe && t - zegarT > 110) { zegarT = t; ruszNuty(t); doRys = true; }
     if (!doRys) { ostatni = t; return; }
-    if (ruch || chodzenie) { klatki.push(t - ostatni); if (klatki.length > 24) { klatki.sort(function (a, b) { return a - b; }); if (klatki[12] > 58 && wolno >= 2 && naWolno) { const w = naWolno; naWolno = null; w(); } if (klatki[12] > 58 && wolno < 2 && !wiersze) { wolno++; wiersze = Math.max(120, Math.round(H0 / piks * .72)); zmierz(); wiersze = 0; } klatki = []; } }
+    if (ruch || chodzenie) { klatki.push(t - ostatni); if (klatki.length > 24) { klatki.sort(function (a, b) { return a - b; }); if (klatki[12] > 58 && wolno >= 2 && naWolno) { const w = naWolno; naWolno = null; koniec = true; if (ruch) { const ok = ruch.ok; ruch = null; ok(); } w(); return; } if (klatki[12] > 58 && wolno < 2 && !wiersze) { wolno++; wiersze = Math.max(120, Math.round(H0 / piks * .72)); zmierz(); wiersze = 0; } klatki = []; } }
     ostatni = t; doRys = false; rysuj();
   }
   function rysuj() {

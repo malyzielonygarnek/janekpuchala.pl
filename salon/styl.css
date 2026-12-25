@@ -1,13 +1,7 @@
-/* Plik składany przez narzedzia/zbuduj.py. Zmieniaj w nowa/sale/<sala>/sala.css, nie tutaj. */
-
-/* Krój strony: Antykwa Półtawskiego (Poltawski Nowy, licencja OFL w fonty/OFL.txt). Leży u nas, żeby nic nie szło do Google. */
 @font-face { font-family: 'Poltawski Nowy'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonty/poltawski-nowy-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Poltawski Nowy'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonty/poltawski-nowy-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Poltawski Nowy'; font-style: italic; font-weight: 400 700; font-display: swap; src: url(fonty/poltawski-nowy-kursywa-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: 'Poltawski Nowy'; font-style: italic; font-weight: 400 700; font-display: swap; src: url(fonty/poltawski-nowy-kursywa-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-
-/* Wspólne: kolory, krój, taśmy, nagłówki sal, wytłaczarka. Zmiana tutaj dotyka każdej sali. */
-/* janekpuchala.pl Salon jest w pikselach, a ostre jest tylko to, co można przeczytać albo wziąć do ręki. Jeden krój: Antykwa Półtawskiego (Poltawski Nowy). Kolory to ta sama paleta, z której składa się salon. --px  rozmiar piksela salonu, ustawia strona.js --m   ile pikseli ma jeden metr na ścianie, --x/--y środek ściany (też strona.js) */
 :root { --noc: #161f19; --butelka: #21322a; --ziel: #2c4636; --mech: #3d5e48; --krem: #f6e6c4; --papier: #fdf6e2; --ciemne: #28180f; --drewno: #734624; --rdza: #a03d1b; --sztruks: #c65a28; --mosiadz: #d9aa38; --stary-mosiadz: #a87a22; --rekawiczka: #2b569c; --zolta: #f7d65f; --rozowa: #f0a5b4; --blekitna: #8fd0e0; --px: 3px; --kroj: "Poltawski Nowy", "Antykwa Poltawskiego", "Palatino Linotype", Palatino, Georgia, serif; --wyjscie: cubic-bezier(.2, .8, .25, 1); --o: 10px; }
 *, *::before, *::after { box-sizing: border-box; --siatka: conic-gradient(var(--c, rgb(12 17 14 / .62)) 25%, transparent 0 50%, var(--c, rgb(12 17 14 / .62)) 0 75%, transparent 0) 0 0 / calc(var(--px) * 2) calc(var(--px) * 2); --rog: polygon(calc(100% - var(--o)) 0, 100% 0, 100% 100%, 0 100%, 0 calc(100% - var(--o)), calc(100% - var(--o)) calc(100% - var(--o))); }
 html { background: var(--noc); -webkit-text-size-adjust: 100%; scrollbar-color: var(--mech) var(--noc); }
@@ -18,6 +12,7 @@ h1, h2, h3 { font-weight: 600; line-height: 1.12; text-wrap: balance; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a, button { touch-action: manipulation; }
 :focus-visible { outline: 3px solid var(--rekawiczka); outline-offset: 3px; border-radius: 2px; }
 .salon #co-u-mnie :focus-visible, .salon #teksty :focus-visible, .salon #warsztat :focus-visible { outline-color: var(--zolta); box-shadow: 0 0 0 3px var(--noc), 0 0 0 9px var(--noc); }
 h2:focus-visible, h2:focus { outline: none; }
@@ -41,19 +36,18 @@ h2:focus-visible, h2:focus { outline: none; }
 .salon .sala.tu { display: block; opacity: 1; transition: opacity .18s linear; }
 @starting-style { .salon .sala.tu { opacity: 0; } }
 .salon main { position: relative; }
-/* taśma: jedyny sposób powrotu */
-.tasma { display: inline-block; padding: .42em 1.1em .46em; background: var(--krem); color: var(--ciemne); font-weight: 600; font-size: 17px; line-height: 1.2; text-decoration: none; transform: rotate(-1.6deg); clip-path: polygon(0 0, 2.5% 12%, 0 25%, 2.5% 38%, 0 50%, 2.5% 63%, 0 75%, 2.5% 88%, 0 100%, 100% 100%, 97.5% 88%, 100% 75%, 97.5% 63%, 100% 50%, 97.5% 38%, 100% 25%, 97.5% 12%, 100% 0); }
-.tasma:hover { background: var(--mosiadz); }
-.tasma:focus-visible { outline: none; background: var(--rekawiczka); color: var(--papier); }
+.tasma { position: relative; display: inline-block; padding: .42em 1.1em .46em; color: var(--ciemne); font-weight: 600; font-size: 17px; line-height: 1.2; text-decoration: none; transform: rotate(-1.6deg); }
+.tasma::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--krem); clip-path: polygon(0 0, 2.5% 12%, 0 25%, 2.5% 38%, 0 50%, 2.5% 63%, 0 75%, 2.5% 88%, 0 100%, 100% 100%, 97.5% 88%, 100% 75%, 97.5% 63%, 100% 50%, 97.5% 38%, 100% 25%, 97.5% 12%, 100% 0); }
+.tasma::after { content: ""; position: absolute; inset: -5px -4px; }
+.tasma:hover::before { background: var(--mosiadz); }
+.tasma:focus-visible { outline: none; box-shadow: none !important; color: var(--papier); }
+.tasma:focus-visible::before { background: var(--rekawiczka); }
 .salon .sala > header { display: flex; justify-content: center; align-items: flex-start; padding: 24px 24px 0; position: relative; z-index: 3; min-height: 92px; }
 .salon .sala > header .wroc { position: fixed; left: 22px; top: 24px; z-index: 5; }
 .salon .sala > header h2 { padding: .2em .85em .28em; background: var(--ziel); color: var(--papier); border-radius: 999px; font-size: 34px; box-shadow: 0 0 0 3px var(--noc); }
 .sala > header h2 .dymo { line-height: inherit; }
 .sala > header h2 .dymo svg { display: none; }
 .sala > header h2 .tylko-czytnik { position: static; width: auto; height: auto; clip-path: none; overflow: visible; }
-/* stos */
-/* rozłożone */
-/* czytanie: otwarty zin */
 .guzik { display: inline-block; padding: .45em 1em .55em; background: var(--ziel); color: var(--papier); text-decoration: none; font-weight: 600; font-size: 20px; line-height: 1.2; }
 .guzik:hover { background: var(--rdza); }
 .drobne { font-size: 14.5px; line-height: 1.35; color: #734624; }
@@ -61,10 +55,9 @@ h2:focus-visible, h2:focus { outline: none; }
 .dalej-sale.jest { display: block; }
 .dalej-sale { transition: opacity .2s steps(4); }
 .dalej-sale.czeka:not(:focus-within) { opacity: 0; pointer-events: none; }
-
 @media (max-width: 860px) {
   .salon .sala > header { justify-content: flex-end; padding: 16px 16px 0; min-height: 76px; }
-  .salon .sala > header .wroc { left: 12px; top: 18px; font-size: 16px; }
+  .salon .sala > header .wroc { left: 12px; top: 18px; font-size: 16px; filter: drop-shadow(1px 0 0 var(--noc)) drop-shadow(-1px 0 0 var(--noc)) drop-shadow(0 1px 0 var(--noc)) drop-shadow(0 -1px 0 var(--noc)); }
   .salon .sala > header h2 { font-size: 26px; }
   .dl { display: none; }
   .salon .sala > header { padding-right: 52px; }
@@ -72,23 +65,19 @@ h2:focus-visible, h2:focus { outline: none; }
   .dalej-sale { right: 12px; bottom: 14px; }
   .dalej-sale .tasma { font-size: 15.5px; }
 }
+@media (max-width: 345px) { .salon .sala > header h2 { font-size: 21px; } }
 .zwykla { background: var(--papier); }
 .zwykla body { max-width: 760px; margin: 0 auto; padding: 56px 24px 60px; }
 .zwykla .wroc.tasma, .zwykla #scena { display: none; }
 .zwykla .sala { margin-top: 74px; }
 .zwykla .sala > header h2 { font-size: 40px; color: var(--ziel); padding-bottom: 8px; border-bottom: 3px solid var(--ziel); margin-bottom: 22px; }
 .zwykla footer.tylko-zwykla { margin-top: 70px; }
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
-
 @media print {
   #scena, .tasma { display: none !important; }
 }
-/* zwykła wersja: nowe rzeczy jako zwykłe akapity */
-
-/* Rzecz wzięta do ręki: odbitka albo rama w powiększeniu. */
 #powiekszenie { border: 0; padding: 0; margin: auto; background: none; max-width: none; max-height: none; color: var(--krem); overflow: visible; --px: 2px; }
 #powiekszenie::backdrop { background: rgb(12 17 14 / .86); }
 .w-rekach { position: relative; width: fit-content; margin: 0 auto; perspective: 1600px; }
@@ -101,9 +90,10 @@ h2:focus-visible, h2:focus { outline: none; }
 .foto .awers figcaption .dymo { font-size: 17px; margin: -26px 0 0; rotate: -1deg; }
 .awers figcaption b { font-size: 20px; }
 .awers .rewers { display: none; }
-.awers .otworz { font-size: 17px; padding: .3em .9em .42em; margin: 2px 0 2px 10px; vertical-align: middle; }
+.awers .otworz { position: relative; font-size: 17px; padding: .3em .9em .42em; margin: 2px 0 2px 10px; vertical-align: middle; }
+.awers .otworz::after { content: ""; position: absolute; inset: -6px -4px; }
 .awers:has(.otworz) img { cursor: pointer; }
-.r-lewa :is(.stan, .otworz) { display: none; }      /* z tyłu stan i adres są już w zdaniu „stan: ...” */
+.r-lewa :is(.stan, .otworz) { display: none; }
 .odwrocona .awers { visibility: hidden; }
 .kartka > .rewers:not([hidden]) { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; background: #f6e6c4; padding: 22px 0; }
 #powiekszenie:not(.foto) .rewers { grid-template-columns: 1fr; }
@@ -126,32 +116,29 @@ h2:focus-visible, h2:focus { outline: none; }
 #powiekszenie form :focus-visible { outline-color: var(--mosiadz); }
 dialog::backdrop { z-index: 50; }
 .jedno :is(.poprz, .nast, .licz) { display: none; }
-/* spacer z wierzbą: to samo co na ścianie, tylko bliżej. Skromna ramka, jasne passe-partout, data na karteczce. Najnowszy ma swoją złotą ramę.
-   --h to wysokość zdjęcia: w każdej ramie taka sama i w tym samym miejscu, więc przy strzałkach drzewo stoi, a zmienia się tylko pora roku. --szer to szerokość ramki, --podpis miejsce na datę i na słowa (--wiersze), też zawsze takie samo */
 .w-ramce { --t: clamp(1.5px, min(.34svh, .42vw), 5px); --tz: calc(clamp(1.5px, min(.34svh, .42vw), 5px) * .66); --mat: min(4.2svh, 4vw, 42px); --wiersze: 0; --podpis: calc(54px + 21px * var(--wiersze)); --form: 54px; --oddech: 54px;
   --h: min(100svh - var(--podpis) - var(--form) - var(--oddech) - 24 * var(--t) - 2.3 * var(--mat), (100vw - 28px - 24 * var(--t) - 2 * var(--mat)) * 7 / 6, 1120px); --rzad: calc(var(--h) + 24 * var(--t) + 2.3 * var(--mat)); --szer: calc(var(--h) * 6 / 7 + 24 * var(--t) + 2 * var(--mat)); }
 :root:has(#wierzba :is(.slowa, .ustaw)) .w-ramce { --wiersze: 2; }
-#powiekszenie.w-ramce { margin-top: max(8px, calc((100svh - var(--rzad) - var(--podpis) - var(--form)) / 2)); }      /* dłuższy podpis rośnie tylko w dół */
+#powiekszenie.w-ramce { margin-top: max(8px, calc((100svh - var(--rzad) - var(--podpis) - var(--form)) / 2)); }
 #powiekszenie.w-ramce::backdrop { background: rgb(12 17 14 / .9); }
-:root:has(#powiekszenie.w-ramce[open]) #wierzba :is(.zlota figcaption, .przy-ramie, .spacery time, .ustaw) { visibility: hidden; }      /* słowa ze ściany nie prześwitują obok strzałek */
-.w-ramce, .w-ramce::backdrop { touch-action: pinch-zoom; }      /* palec przechodzi między spacerami albo odkłada ramkę, a ściana pod spodem stoi */
+:root:has(#powiekszenie.w-ramce[open]) #wierzba :is(.zlota figcaption, .przy-ramie, .spacery time, .ustaw) { visibility: hidden; }
+.w-ramce, .w-ramce::backdrop { touch-action: pinch-zoom; }
 .w-ramce .kartka { width: var(--szer); background: none; }
 .w-ramce .awers { display: grid; grid-template-rows: var(--rzad) auto; place-items: center; align-content: start; min-height: calc(var(--rzad) + var(--podpis)); padding: 0; }
 .w-ramce .oprawa { padding: calc(var(--t) * 12); background: #28180f; box-shadow: none; }
 .w-ramce .oprawa.w-ramie { background: none; }
 .w-ramce .awers img { --m: var(--mat); box-sizing: content-box; width: calc(var(--h) * 6 / 7); height: var(--h); max-width: none; max-height: none; padding: var(--m) var(--m) calc(var(--m) + .3 * var(--mat)); background: linear-gradient(#cdb990 0 0) 50% calc(var(--m) - 1px) / calc(100% - 2 * var(--m) + 2px) calc(var(--h) + 2px) no-repeat #f3e8cd; box-shadow: 0 0 0 2px #f3e8cd; touch-action: none; }
-.w-ramce [data-rama="czarna"] img { --m: calc(var(--mat) - 4 * var(--t)); box-shadow: 0 0 0 calc(var(--t) * 5) #f3e8cd; }      /* okrągłe rogi: papier wchodzi pod ramkę */
+.w-ramce [data-rama="czarna"] img { --m: calc(var(--mat) - 4 * var(--t)); box-shadow: 0 0 0 calc(var(--t) * 5) #f3e8cd; }
 .w-ramce [data-rama="liscie"] { --t: var(--tz); margin-bottom: calc(.3 * var(--mat)); }
 .w-ramce [data-rama="liscie"] img { padding: 0; background: none; box-shadow: none; }
 .w-ramce .awers figcaption { min-height: 0; max-width: 100%; margin-top: 14px; padding: 2px 16px 5px; background: #f6ecd2; font-size: 19px; line-height: 1.32; text-align: center; text-wrap: balance; max-height: calc(var(--podpis) + 8px); overflow: auto; touch-action: pan-y pinch-zoom; }
-.w-ramce figcaption b { display: none; }      /* „Wierzba” zostaje na mosiężnej tabliczce */
+.w-ramce figcaption b { display: none; }
 .w-ramce :is(.slowa, .ustaw) { display: block; font-size: 16px; font-style: italic; }
 #powiekszenie.w-ramce form { padding: 10px 0 0; gap: 36px; }
 .w-ramce .odwroc-kartke { display: none; }
-.w-ramce:not(.jedno) .zamknij { position: absolute; right: 0; }      /* strzałki stoją równo pod datą */
+.w-ramce:not(.jedno) .zamknij { position: absolute; right: 0; }
 .w-ramce .licz { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 860px) { :root:has(#wierzba :is(.slowa, .ustaw)) .w-ramce { --wiersze: 3; } }
-/* telefon trzymany poziomo: ramka na całą wysokość, a data, słowa i strzałki obok niej */
 @media (max-height: 500px) and (min-width: 600px) {
   .w-ramce { --mat: 3svh; --podpis: 0px; --form: 0px; --oddech: 26px; --bok: 236px; }
   .w-ramce .kartka { width: calc(var(--szer) + var(--bok)); }
@@ -159,7 +146,17 @@ dialog::backdrop { z-index: 50; }
   .w-ramce .awers figcaption { justify-self: start; margin: 0 0 46px 26px; max-width: calc(var(--bok) - 26px); max-height: 60svh; font-size: 17px; }
   #powiekszenie.w-ramce form { position: absolute; right: 0; bottom: 6px; width: calc(var(--bok) - 26px); padding: 0; gap: 4px; }
 }
-
+@media (max-height: 500px) and (min-width: 560px) {
+  #powiekszenie:not(.w-ramce, .foto) .awers { display: grid; grid-template-columns: auto minmax(0, 270px); align-items: start; padding: 12px 0 12px 12px; }
+  #powiekszenie:not(.w-ramce, .foto) .awers img { max-width: calc(100vw - 330px); max-height: calc(100svh - 84px); }
+  #powiekszenie:not(.w-ramce, .foto) .awers figcaption { padding: 2px 16px 0; }
+  #powiekszenie:not(.w-ramce, .foto) form { padding-top: 6px; }
+}
+@media (max-height: 500px) and (max-width: 559px) {
+  #powiekszenie:not(.w-ramce, .foto) { max-height: 100svh; overflow: auto; }
+  #powiekszenie:not(.w-ramce, .foto) .awers img { max-height: none; }
+  #powiekszenie:not(.w-ramce, .foto) form { padding-block: 6px; }
+}
 @media (max-width: 860px) {
   .awers img { max-width: calc(100vw - 56px); }
   .awers figcaption { padding-inline: 34px; }
@@ -174,9 +171,6 @@ dialog::backdrop { z-index: 50; }
   #powiekszenie :is(.zamknij, .odwroc-kartke) { font-size: 16px !important; }
 }
 .zwykla :is(.papier.tylem, .wieko, .haft.znak, #lancuszek, #polmrok, .zakladka, .znaczek, .ster-stosu, .jak-zin, .dalej-sale) { display: none; }
-
-/* Kartka: wejście i nawigacja (D-119). Rozłożona na pół, meble zamiast ikon, na górnej krawędzi tekturowa kaczka na nicie wodzi dziobem za myszką.
-   --uj = 1 px projektu (1440 x 900, telefon 390 x 770), --us = bok piksela rysunku. Składanie, dopasowanie i kaczka: publikacja/kartka.js. Skąd się wzięła: warianty/ulotki/. */
 @property --uj { syntax: "<length>"; inherits: true; initial-value: 1px; }
 @property --us { syntax: "<length>"; inherits: true; initial-value: 2px; }
 .salon #gazetka { --uj: min(100vw / 1440, 100svh / 900); --us: calc(var(--uj) * 2); --srodek: 495; position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; pointer-events: none; visibility: hidden; }
@@ -217,7 +211,6 @@ dialog::backdrop { z-index: 50; }
 @keyframes u-wte { 0% { --k: 2; } 30% { --k: 3; } 60% { --k: 2; } 85%, 100% { --k: 1; } }
 @keyframes u-mrug { 0% { --k: 2; } 9% { --k: 1; } 16% { --k: 2; } 24%, 100% { --k: 1; } }
 @keyframes u-jedna { 0%, 100% { --k: 2; } }
-
 @media (prefers-reduced-motion: no-preference) {
   .salon .u-spis a:is(:hover, :focus-visible, .u-na) i { animation: var(--ruch, u-dwie) var(--ile, .26s) step-end both; }
 }
@@ -246,7 +239,6 @@ dialog::backdrop { z-index: 50; }
 .salon .u-stolek { --x: 706; --y: 524; --bx: 36; --by: 108; }
 .salon .u-drzwi { --x: 854; --y: 450; --bx: 58; --by: -42; }
 .salon .u-spis .u-drzwi b { --tx: -50%; }
-/* złożona kartka: mała, przyklejona do prawego dolnego rogu. --u: jednostka kartki (cała ma 220 x 290), --k: kaczka, zawsze tej samej wielkości co na rozłożonej, --kan: kanapa w całych pikselach ekranu. --uj i --kan liczy kartka.js */
 .salon #mala { --uj: min(100vw / 1440, 100svh / 900); --k: calc(274.3 * var(--uj)); --u: max(.62px, .75 * var(--uj)); --kan: calc(120 * var(--u)); width: calc(220 * var(--u)); height: calc(290 * var(--u)); right: calc(-10 * var(--u)); bottom: calc(-2 * var(--u)); text-align: left; transform-origin: 0 0; -webkit-tap-highlight-color: transparent; }
 .salon #mala > span { position: absolute; inset: 0; }
 .salon #mala .u-cien-malej { background: var(--siatka); clip-path: polygon(10% 92%, 84% 97.5%, 92% 86%, 112% 88%, 108% 95%, 88% 101%, 60% 100%, 12% 95.5%); }
@@ -272,7 +264,6 @@ dialog::backdrop { z-index: 50; }
 .salon #gazetka.u-uchylona .kaczka { visibility: hidden; }
 .salon #gazetka.u-uchylona .u-kartka { clip-path: inset(-10% -10% -10% 50%); }
 .salon #gazetka.u-uchylona .u-kartka.u-skrzydlo { position: absolute; clip-path: inset(-10% 50% -10% -10%); transform: perspective(calc(3200 * var(--uj))) rotateY(64deg); }
-
 @media (max-width: 860px) and (orientation: portrait) {
   .salon #gazetka { --uj: min(100vw / 390, 100svh / 770); --us: var(--uj); --srodek: 183; }
   .salon .u-kartka { width: calc(366 * var(--uj)); height: calc(654 * var(--uj)); top: calc(20 * var(--uj)); }
@@ -303,7 +294,6 @@ dialog::backdrop { z-index: 50; }
   .salon .u-stolek { --x: 196; --y: 563; --bx: 18; --by: 55; }
   .salon .u-drzwi { --x: 292; --y: 536; --bx: 27; --by: -26; }
 }
-
 @media (max-aspect-ratio: 1/1) {
   .salon #mala { --u: max(.72px, 1.3 * var(--uj)); width: calc(228 * var(--u)); height: calc(198 * var(--u)); right: 0; bottom: calc(-6 * var(--u)); }
   .salon #mala svg.u-d, .salon #mala br.u-d { display: none; }
@@ -313,7 +303,6 @@ dialog::backdrop { z-index: 50; }
   .salon #mala .u-kanapka { left: calc(20 * var(--u)); top: calc(98 * var(--u)); }
   .salon #mala .u-wez { left: calc(134 * var(--u)); top: calc(156 * var(--u)); font-size: max(17px, 21 * var(--u)); rotate: 1.5deg; }
 }
-
 @media (max-width: 860px) and (orientation: portrait) {
   .salon #gazetka.u-uchylona .u-kartka { clip-path: inset(50% -10% -10% -10%); }
   .salon #gazetka.u-uchylona .u-kartka.u-skrzydlo { clip-path: inset(-10% -10% 50% -10%); transform: perspective(calc(2000 * var(--uj))) rotateX(-60deg); }
@@ -325,162 +314,55 @@ dialog::backdrop { z-index: 50; }
 .salon .u-ogonek { position: absolute; left: calc(-58 * var(--uj)); top: calc(224 * var(--uj)); width: calc(84 * var(--uj)); height: calc(236 * var(--uj)); rotate: 9deg; padding: calc(9 * var(--uj)) 0; display: grid; align-content: space-between; justify-items: center; pointer-events: none; transition: translate .16s steps(2, end); background: repeating-linear-gradient(transparent 0 calc(5 * var(--uj)), var(--drewno) calc(5 * var(--uj)) calc(12 * var(--uj)), transparent calc(12 * var(--uj)) calc(17 * var(--uj))) calc(5 * var(--uj)) 0 / calc(7 * var(--uj)) auto no-repeat, repeating-linear-gradient(transparent 0 calc(5 * var(--uj)), var(--drewno) calc(5 * var(--uj)) calc(12 * var(--uj)), transparent calc(12 * var(--uj)) calc(17 * var(--uj))) calc(100% - 5 * var(--uj)) 0 / calc(7 * var(--uj)) auto no-repeat, #0c110e; }
 .salon .u-ogonek img { width: calc(52 * var(--uj)); height: calc(68 * var(--uj)); object-fit: cover; image-rendering: pixelated; filter: sepia(.35) saturate(1.2); }
 .salon .u-kartka:has(.u-lawa:is(:hover, :focus-visible, .u-na)) .u-ogonek { translate: calc(-16 * var(--uj)) calc(3 * var(--uj)); }
-.salon #mala .u-drzemie { position: absolute; z-index: 2; left: calc(210 * var(--u) - .375 * var(--k)); top: calc(29 * var(--u) - .263 * var(--k)); width: 0; height: 0; }      /* nogi stoją na brzegu kartki, a ogon mieści się w ekranie */
+.salon #mala .u-drzemie { position: absolute; z-index: 2; left: calc(210 * var(--u) - .375 * var(--k)); top: calc(29 * var(--u) - .263 * var(--k)); width: 0; height: 0; }
 .salon #mala .u-drzemie svg { position: absolute; inset: auto; width: var(--k); height: var(--k); left: calc(var(--k) / -2); top: calc(var(--k) / -2); }
 .salon #mala .u-drzemie svg path { stroke-width: inherit; }
-
 @media (max-width: 860px) and (orientation: portrait) {
   .salon .u-ptak { left: calc(222 * var(--uj)); top: calc(1 * var(--uj)); }
   .salon .u-ptak svg { width: calc(137.15 * var(--uj)); height: calc(137.15 * var(--uj)); left: calc(-68.6 * var(--uj)); top: calc(-68.6 * var(--uj)); }
   .salon .u-ogonek { display: none; }
 }
-
 @media (max-aspect-ratio: 1/1) {
   .salon #mala .u-drzemie { left: calc(225 * var(--u) - .375 * var(--k)); top: calc(10 * var(--u) - .263 * var(--k)); }
 }
 @media (max-width: 860px) and (orientation: portrait) { .salon #mala { --uj: min(100vw / 390, 100svh / 770); --k: calc(137.15 * var(--uj)); --u: max(.75px, .75 * var(--uj)); } }
-/* mało sal (najwyżej sześć pozycji): mniejsza kartka z tymi samymi rysunkami. Klasę daje zbuduj.py */
 .salon .u-mniejszy, .salon .u-malo .u-arkusz:not(.u-mniejszy) { display: none; }
 .salon .u-malo .u-mniejszy.u-d { display: block; }
-.salon .u-kartka.u-malo { --srodek: 450; width: calc(900 * var(--uj)); height: calc(566 * var(--uj)); top: calc(26 * var(--uj)); }
+.salon .u-kartka.u-malo { --srodek: 450; --os: 557; --sl: 628; --skala: 1.3334; width: calc(900 * var(--uj)); height: calc(566 * var(--uj)); top: calc(26 * var(--uj)); }
 .salon .u-malo .u-zgiecie { left: calc(446 * var(--uj) - 26 * var(--us)); clip-path: inset(0 0 17.4% 0); } .salon .u-malo .u-ptak { left: calc(450 * var(--uj)); }
-.salon .u-malo .u-portret { --x: 268; --y: 30; } .salon .u-malo .u-regal { --x: 38; --y: 292; --by: 14; } .salon .u-malo .u-kanapa { --x: 312; --y: 370; --bx: 144; --by: 138; } .salon .u-malo .u-spis .u-salon b { --tx: -50%; text-align: center; } .salon .u-malo .u-kanapa b br { display: none; }
-.salon .u-malo .u-okno { --x: 542; --y: 78; --by: 146; } .salon .u-malo .u-okno b { font-size: calc(33 * var(--uj)); } .salon .u-malo .u-cv { --x: 730; --y: 82; } .salon .u-malo .u-drzwi { --x: 736; --y: 318; }
+.salon .u-malo h1 { left: calc(46 * var(--uj)); top: calc(92 * var(--uj)); font-size: calc(82 * var(--uj)); }
+.salon .u-malo .u-spis a:not(.u-salon) { --us: calc(var(--uj) * var(--skala)); --wys: var(--utnij, calc(var(--h) - 18)); left: calc(var(--os) * var(--uj) - (var(--w) - 12) * var(--us) / 2); top: calc((var(--rz) - (var(--os) - var(--srodek)) * .0122) * var(--uj) - var(--wys) * var(--us) / 2); height: calc(var(--wys) * var(--us)); }
+@supports (left: round(1px, 1px)) { .salon .u-malo .u-spis a:not(.u-salon) { --us: round(calc(var(--uj) * var(--skala)), calc(1px / var(--dpr, 1))); } }
+.salon .u-malo .u-spis a:not(.u-salon) i { clip-path: inset(0 0 calc((var(--h) - 12 - var(--utnij, 999)) * var(--us)) 0); }
+.salon .u-malo .u-spis a:not(.u-salon) b { --tx: 0; left: calc((var(--sl) - var(--os)) * var(--uj) + (var(--w) - 12) * var(--us) / 2); top: calc(var(--wys) * var(--us) / 2 - .56em); font-size: calc(var(--slowo, 38) * var(--uj)); letter-spacing: -.015em; text-align: left; }
+.salon .u-malo .u-spis a:not(.u-salon) b::before { left: -1.1em; }
+.salon .u-malo .u-portret { --rz: 146; } .salon .u-malo .u-regal { --rz: 235; --utnij: 62; } .salon .u-malo .u-okno { --rz: 326; } .salon .u-malo .u-cv { --rz: 415; } .salon .u-malo .u-drzwi { --rz: 503; --utnij: 64; }
+.salon .u-malo .u-kanapa { --x: 50; --y: 372; --bx: 137; --by: 136; } .salon .u-malo .u-spis .u-salon b { --tx: -50%; text-align: center; } .salon .u-malo .u-kanapa b br { display: none; }
 @media (max-width: 860px) and (orientation: portrait) {
   .salon .u-malo .u-mniejszy.u-d { display: none; } .salon .u-malo .u-mniejszy.u-m { display: block; }
-  .salon .u-kartka.u-malo { --srodek: 183; width: calc(366 * var(--uj)); height: calc(572 * var(--uj)); top: calc(14 * var(--uj)); }
+  .salon .u-kartka.u-malo { --srodek: 183; --os: 66; --sl: 124; --skala: 1; --slowo: 30; width: calc(366 * var(--uj)); height: calc(572 * var(--uj)); top: calc(14 * var(--uj)); }
   .salon .u-malo .u-zgiecie { left: calc(1 * var(--uj)); top: calc(283 * var(--uj) - 18 * var(--us)); clip-path: none; } .salon .u-malo .u-ptak { left: calc(222 * var(--uj)); }
-  .salon .u-malo .u-portret { --x: 271; --y: 54; } .salon .u-malo .u-okno { --x: 72; --y: 190; --by: 67; } .salon .u-malo .u-okno b { font-size: calc(24 * var(--uj)); } .salon .u-malo .u-cv { --x: 270; --y: 198; --by: 54; }
-  .salon .u-malo .u-kanapa { --x: 28; --y: 306; --bx: 153; --by: 13; } .salon .u-malo .u-spis .u-salon b { --tx: 0; text-align: left; } .salon .u-malo .u-kanapa b br { display: inline; }
-  .salon .u-malo .u-regal { --x: 22; --y: 424; --bx: 96; --by: 30; } .salon .u-malo .u-drzwi { --x: 270; --y: 446; }
+  .salon .u-malo h1 { left: calc(18 * var(--uj)); top: calc(14 * var(--uj)); font-size: calc(41 * var(--uj)); }
+  .salon .u-malo .u-portret { --rz: 179; } .salon .u-malo .u-regal { --rz: 249; } .salon .u-malo .u-okno { --rz: 321; } .salon .u-malo .u-cv { --rz: 389; } .salon .u-malo .u-drzwi { --rz: 456; }
+  .salon .u-malo .u-kanapa { --x: 22; --y: 500; --bx: 150; --by: 14; } .salon .u-malo .u-spis .u-salon b { --tx: 0; text-align: left; } .salon .u-malo .u-kanapa b br { display: inline; }
 }
 .salon #gazetka.u-jest { visibility: visible; } .salon #gazetka .u-kartka { pointer-events: auto; }
 .salon #mala { position: fixed; z-index: 11; display: none; text-decoration: none; color: inherit; } .salon #mala.u-jest { display: block; }
 .salon #mala:focus-visible { outline: none; }
 .salon .u-rog-strony { position: fixed; z-index: 10; left: 20px; bottom: 14px; display: flex; gap: 4px 16px; pointer-events: auto; font-size: 14.5px; color: var(--krem); }
-.salon .u-rog-strony > * { min-height: 40px; display: inline-flex; align-items: center; padding: 0 8px; background: rgb(22 31 25 / .78); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } .salon .u-rog-strony > :hover { color: var(--zolta); } .salon .u-rog-strony > :focus-visible { outline-color: var(--zolta); }
+.salon .u-rog-strony > *::after { content: ""; position: absolute; inset: -3px 0; }
+.salon .u-rog-strony > * { position: relative; min-height: 40px; display: inline-flex; align-items: center; padding: 0 8px; background: rgb(22 31 25 / .78); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; } .salon .u-rog-strony > :hover { color: var(--zolta); } .salon .u-rog-strony > :focus-visible { outline-color: var(--zolta); }
 @media (max-width: 860px) { .salon .u-rog-strony { left: 10px; right: 10px; bottom: 4px; justify-content: center; font-size: 13.5px; } }
-/* telefon poziomo: mało miejsca, więc przyciski stoją jeden nad drugim obok kartki */
-@media (max-height: 520px) and (orientation: landscape) { .salon .u-rog-strony { right: auto; flex-direction: column; align-items: flex-start; } }
-
-/* zwykła wersja: powitanie i spis jako zwykły tekst */
+@media (max-height: 520px) and (orientation: landscape) { .salon .u-rog-strony { right: auto; flex-direction: column; align-items: flex-start; } .salon .u-zloz b { font-size: max(13px, calc(22 * var(--uj))); } .salon .u-spis .u-salon b { font-size: max(min(13px, calc(34 * var(--uj))), calc(25 * var(--uj))); } }
+@media (pointer: coarse) { .salon .u-malo .u-spis a:not(.u-salon)::after { content: ""; position: absolute; left: -.4em; top: calc(50% - var(--wiersz, 42) * var(--uj)); width: calc((var(--dokad, 870) - var(--os)) * var(--uj) + (var(--w) - 12) * var(--us) / 2); height: calc(var(--wiersz, 42) * 2 * var(--uj)); } }
+@media (pointer: coarse) and (max-width: 860px) and (orientation: portrait) { .salon .u-malo { --wiersz: 33; --dokad: 350; } }
 .zwykla #gazetka :is(svg, img, .u-spis i, .u-ptak, .u-ogonek, .u-zloz, .u-cien-kartki), .zwykla #mala { display: none; }
 .zwykla #gazetka h1 { font-size: clamp(40px, 8vw, 62px); line-height: 1.02; letter-spacing: -.015em; color: var(--ziel); } .zwykla #gazetka h1 br { display: none; }
 .zwykla #gazetka { display: flex; flex-direction: column; } .zwykla .u-kartka { display: contents; } .zwykla .u-zwykle { order: 1; } .zwykla .u-spis { order: 2; } .zwykla .u-rog-strony { order: 3; }
 .zwykla .u-zwykle { margin-top: 10px; display: grid; gap: 8px; } .zwykla .u-zwykle .zdanie { font-style: italic; color: #55321b; }
 .zwykla .u-spis { margin-top: 26px; border-top: 3px solid var(--ziel); display: grid; } .zwykla .u-spis a { min-height: 52px; display: flex; align-items: center; text-decoration: none; border-bottom: 1px solid rgb(115 70 36 / .35); } .zwykla .u-spis b { font-size: 27px; font-weight: 600; } .zwykla .u-spis b br { display: none; } .zwykla .u-spis a:hover b { color: var(--rdza); } .zwykla .u-spis .u-salon { display: none; }
-.zwykla .u-rog-strony { margin-top: 18px; } .zwykla .u-rog-strony button { text-decoration: underline; text-underline-offset: 4px; }
+.zwykla .u-rog-strony { margin-top: 18px; } .zwykla .u-rog-strony button { text-decoration: underline; text-underline-offset: 4px; padding-block: 8px; margin-block: -8px; }
 @media print { .salon #mala, .salon .u-ptak, .salon .u-ogonek, .u-rog-strony { display: none !important; } }
-
-/* PRÓBA (24.12): pięć układów kartki startowej z tych samych napisów i obrazków. Wybiera je kartka.js: index.html?kartka=1 … 5 albo Kartka.uklad(n). Bez wyboru zostaje układ z sala.css.
-   Miary jak w sala.css: --x i --y to lewy górny róg rysunku na kartce 900 x 566 (telefon 366 x 572), --bx i --by to miejsce napisu względem rysunku, --wyr: -50% środkuje napis.
-   --f to pismo, --sk zmniejsza rysunek (piksele zostają całe), --utnij pokazuje tyle rzędów pikseli od góry: w spisie i w zdaniu regał i drzwi są ucięte, żeby wszystkie obrazki miały podobny rozmiar. */
-.salon .u-kartka[class*="u-uklad"] .u-spis a { --us: round(calc(var(--uj) * 2 * var(--sk, 1)), calc(1px / var(--dpr, 1))); }
-.salon .u-kartka[class*="u-uklad"] .u-spis a b { --tx: var(--wyr, 0); text-align: var(--rowno, left); font-size: calc(var(--f, 28) * var(--uj)); }
-.salon .u-kartka[class*="u-uklad"] .u-spis a.u-kanapa b br { display: var(--lam, none); }
-.salon :is(.u-uklad-2, .u-uklad-4) .u-spis :is(.u-regal, .u-drzwi) i { clip-path: inset(0 0 calc((var(--h) - 12 - var(--utnij)) * var(--us)) 0); }
-.salon :is(.u-uklad-2, .u-uklad-4) .u-spis .u-regal { --utnij: 62; } .salon :is(.u-uklad-2, .u-uklad-4) .u-spis .u-drzwi { --utnij: 64; }
-
-/* 1. pokój: na dole meble na jednej podłodze, nad nimi trzy rzeczy na ścianie */
-.salon .u-uklad-1 h1 { left: calc(46 * var(--uj)); top: calc(34 * var(--uj)); }
-.salon .u-uklad-1 :where(.u-spis a) { --wyr: -50%; --rowno: center; }
-.salon .u-uklad-1 .u-portret { --x: 256; --y: 172; --bx: 50; --by: 134; }
-.salon .u-uklad-1 .u-okno { --x: 426; --y: 169; --bx: 54; --by: 140; }
-.salon .u-uklad-1 .u-cv { --x: 612; --y: 188; --bx: 36; --by: 122; }
-.salon .u-uklad-1 .u-regal { --x: 46; --y: 222; --bx: 84; --by: 284; }
-.salon .u-uklad-1 .u-kanapa { --x: 343; --y: 372; --bx: 137; --by: 137; --f: 25; }
-.salon .u-uklad-1 .u-drzwi { --x: 744; --y: 264; --bx: 54; --by: 244; }
-
-/* 2. spis: z lewej powitanie i kanapa, z prawej pięć dużych słów, każde z małym obrazkiem */
-.salon .u-uklad-2 h1 { left: calc(46 * var(--uj)); top: calc(92 * var(--uj)); font-size: calc(82 * var(--uj)); }
-.salon .u-uklad-2 :where(.u-spis a) { --f: 38; --sk: .6667; }
-.salon .u-uklad-2 .u-portret { --x: 524; --y: 104; --bx: 104; --by: 23; }
-.salon .u-uklad-2 .u-regal { --x: 501; --y: 194; --bx: 127; --by: 30; }
-.salon .u-uklad-2 .u-okno { --x: 521; --y: 285; --bx: 107; --by: 25; }
-.salon .u-uklad-2 .u-cv { --x: 533; --y: 384; --bx: 95; --by: 14; }
-.salon .u-uklad-2 .u-drzwi { --x: 521; --y: 460; --bx: 107; --by: 25; }
-.salon .u-uklad-2 .u-kanapa { --x: 50; --y: 372; --bx: 137; --by: 136; --f: 25; --sk: 1; --wyr: -50%; }
-
-/* 3. litery jak półki: powitanie wielkie, a rzeczy stoją na literach. Drzwi stoją obok nich, jak ostatnia litera */
-.salon .u-uklad-3 h1 { left: calc(38 * var(--uj)); top: calc(188 * var(--uj)); font-size: calc(112 * var(--uj)); line-height: 1.92; letter-spacing: -.03em; }
-.salon .u-uklad-3 :where(.u-spis a) { --f: 26; }
-.salon .u-uklad-3 .u-portret { --x: 56; --y: 112; --bx: 112; --by: 50; }
-.salon .u-uklad-3 .u-cv { --x: 274; --y: 138; --bx: 84; --by: 38; }
-.salon .u-uklad-3 .u-kanapa { --x: 56; --y: 330; --bx: 288; --by: 48; --f: 25; --lam: inline; }
-.salon .u-uklad-3 .u-okno { --x: 503; --y: 322; --bx: 54; --by: -34; --wyr: -50%; }
-.salon .u-uklad-3 .u-regal { --x: 642; --y: 272; --bx: 56; --by: -36; --sk: .6667; --wyr: -50%; }
-.salon .u-uklad-3 .u-drzwi { --x: 768; --y: 310; --bx: 54; --by: -36; --wyr: -50%; }
-
-/* 4. jedno zdanie: obrazki stoją między słowami */
-.salon .u-uklad-4 h1 { left: calc(46 * var(--uj)); top: calc(150 * var(--uj)); font-size: calc(50 * var(--uj)); } .salon .u-uklad-4 h1 br { display: none; }
-.salon .u-uklad-4 :where(.u-spis a) { --f: 50; --sk: .6667; }
-.salon .u-uklad-4 .u-portret { --x: 596; --y: 132; --bx: 80; --by: 18; }
-.salon .u-uklad-4 .u-regal { --x: 48; --y: 234; --bx: 126; --by: 20; }
-.salon .u-uklad-4 .u-okno { --x: 338; --y: 230; --bx: 86; --by: 20; }
-.salon .u-uklad-4 .u-cv { --x: 48; --y: 342; --bx: 62; --by: 10; }
-.salon .u-uklad-4 .u-drzwi { --x: 214; --y: 332; --bx: 86; --by: 18; }
-.salon .u-uklad-4 .u-kanapa { --x: 48; --y: 434; --bx: 198; --by: 18; }
-
-/* 5. kaczka w środku, jak wskazówka zegara, a wszystko dookoła niej */
-.salon .u-uklad-5 .u-ptak { left: calc(450 * var(--uj)); top: calc(284 * var(--uj)); }
-.salon .u-uklad-5 h1 { left: calc(46 * var(--uj)); top: calc(34 * var(--uj)); }
-.salon .u-uklad-5 .u-portret { --x: 276; --y: 24; --bx: 112; --by: 44; }
-.salon .u-uklad-5 .u-okno { --x: 540; --y: 22; --bx: 122; --by: 52; }
-.salon .u-uklad-5 .u-cv { --x: 716; --y: 144; --bx: 86; --by: 34; }
-.salon .u-uklad-5 .u-drzwi { --x: 746; --y: 316; --bx: 54; --by: -36; --wyr: -50%; }
-.salon .u-uklad-5 .u-kanapa { --x: 298; --y: 424; --bx: 288; --by: 56; --f: 25; --lam: inline; }
-.salon .u-uklad-5 .u-regal { --x: 48; --y: 272; --bx: 84; --by: -36; --wyr: -50%; }
-
-@media (max-width: 860px) and (orientation: portrait) {
-  .salon .u-kartka[class*="u-uklad"] .u-spis a { --us: round(calc(var(--uj) * var(--sk, 1)), calc(1px / var(--dpr, 1))); }
-  .salon .u-kartka[class*="u-uklad"] :where(.u-spis a) { --f: 21; --sk: 1; }
-
-  .salon .u-uklad-1 h1 { left: calc(18 * var(--uj)); top: calc(14 * var(--uj)); }
-  .salon .u-uklad-1 .u-portret { --x: 36; --y: 170; --bx: 25; --by: 70; }
-  .salon .u-uklad-1 .u-okno { --x: 156; --y: 168; --bx: 27; --by: 73; }
-  .salon .u-uklad-1 .u-cv { --x: 290; --y: 182; --bx: 18; --by: 58; }
-  .salon .u-uklad-1 .u-regal { --x: 20; --y: 384; --bx: 42; --by: 146; }
-  .salon .u-uklad-1 .u-kanapa { --x: 124; --y: 458; --bx: 68; --by: -52; --f: 20; --lam: inline; }
-  .salon .u-uklad-1 .u-drzwi { --x: 292; --y: 404; --bx: 27; --by: 126; }
-
-  .salon .u-uklad-2 h1 { left: calc(18 * var(--uj)); top: calc(14 * var(--uj)); font-size: calc(41 * var(--uj)); }
-  .salon .u-uklad-2 :where(.u-spis a) { --f: 31; }
-  .salon .u-uklad-2 .u-portret { --x: 40; --y: 148; --bx: 82; --by: 16; --sk: 1; }
-  .salon .u-uklad-2 .u-regal { --x: 22; --y: 220; --bx: 100; --by: 20; --sk: 1; }
-  .salon .u-uklad-2 .u-okno { --x: 38; --y: 292; --bx: 84; --by: 18; --sk: 1; }
-  .salon .u-uklad-2 .u-cv { --x: 47; --y: 368; --bx: 75; --by: 10; --sk: 1; }
-  .salon .u-uklad-2 .u-drzwi { --x: 38; --y: 426; --bx: 84; --by: 18; --sk: 1; }
-  .salon .u-uklad-2 .u-kanapa { --x: 22; --y: 500; --bx: 150; --by: 14; --f: 20; --wyr: 0; --lam: inline; }
-
-  .salon .u-uklad-3 h1 { left: calc(14 * var(--uj)); top: calc(28 * var(--uj)); font-size: calc(88 * var(--uj)); line-height: 2.23; }
-  .salon .u-uklad-3 .u-cv { --x: 24; --y: 46; --bx: 44; --by: 14; }
-  .salon .u-uklad-3 .u-portret { --x: 22; --y: 229; --bx: 58; --by: 24; }
-  .salon .u-uklad-3 .u-okno { --x: 176; --y: 226; --bx: 27; --by: -27; }
-  .salon .u-uklad-3 .u-drzwi { --x: 286; --y: 176; --bx: 27; --by: -27; }
-  .salon .u-uklad-3 .u-regal { --x: 262; --y: 352; --bx: -74; --by: 84; --sk: 1; --wyr: 0; }
-  .salon .u-uklad-3 .u-kanapa { --x: 22; --y: 426; --bx: 2; --by: -46; --f: 20; --lam: inline; }
-
-  .salon .u-uklad-4 h1 { left: calc(18 * var(--uj)); top: calc(40 * var(--uj)); font-size: calc(36 * var(--uj)); line-height: 1.5; } .salon .u-uklad-4 h1 br:first-of-type { display: inline; }
-  .salon .u-uklad-4 :where(.u-spis a) { --f: 27; }
-  .salon .u-uklad-4 .u-portret { --x: 20; --y: 170; --bx: 58; --by: 18; --sk: 1; }
-  .salon .u-uklad-4 .u-regal { --x: 180; --y: 174; --bx: 92; --by: 18; --sk: 1; }
-  .salon .u-uklad-4 .u-okno { --x: 20; --y: 266; --bx: 62; --by: 19; --sk: 1; }
-  .salon .u-uklad-4 .u-cv { --x: 270; --y: 274; --bx: 44; --by: 11; --sk: 1; }
-  .salon .u-uklad-4 .u-drzwi { --x: 20; --y: 364; --bx: 62; --by: 20; --sk: 1; }
-  .salon .u-uklad-4 .u-kanapa { --x: 198; --y: 368; --bx: -178; --by: 92; --f: 29; --sk: 1; }
-
-  .salon .u-uklad-5 .u-ptak { left: calc(183 * var(--uj)); top: calc(290 * var(--uj)); }
-  .salon .u-uklad-5 h1 { left: calc(18 * var(--uj)); top: calc(14 * var(--uj)); }
-  .salon .u-uklad-5 :where(.u-spis a) { --wyr: -50%; --rowno: center; }
-  .salon .u-uklad-5 .u-portret { --x: 282; --y: 74; --bx: 25; --by: 70; --wyr: -50%; }
-  .salon .u-uklad-5 .u-okno { --x: 46; --y: 158; --bx: 27; --by: 72; --wyr: -50%; --f: 19; }
-  .salon .u-uklad-5 .u-cv { --x: 289; --y: 226; --bx: 18; --by: 57; --wyr: -50%; }
-  .salon .u-uklad-5 .u-regal { --x: 20; --y: 392; --bx: 42; --by: 142; }
-  .salon .u-uklad-5 .u-drzwi { --x: 290; --y: 412; --bx: 27; --by: 122; }
-  .salon .u-uklad-5 .u-kanapa { --x: 122; --y: 420; --bx: 68; --by: 72; --f: 20; --wyr: -50%; }
-}
-
-/* Co u mnie: stos odbitek, zeszyt, koperta. */
 .kiedy { font-size: 18px; }
 .salon .kiedy { color: var(--papier); background: var(--ciemne); width: fit-content; max-width: calc(100% - 32px); margin: -6px auto 0; padding: 2px 14px 5px; position: relative; z-index: 2; text-align: center; }
 .kiedy b { font-weight: 600; margin-right: .5em; }
@@ -542,7 +424,6 @@ dialog::backdrop { z-index: 50; }
 .salon .rozlozone { padding-bottom: 110px; }
 .salon .rozlozone .zeszyt, .salon .rozlozone .koperta { width: min(330px, 100% - 40px); margin: 40px auto 0; }
 .stos ~ .x {  }
-
 @media (max-width: 860px) {
   .rozlozone .odbitki { grid-template-columns: 1fr 1fr; gap: 24px 16px; padding: 0 16px; }
   .salon .kiedy { font-size: 15.5px; margin-top: 2px; }
@@ -568,8 +449,6 @@ dialog::backdrop { z-index: 50; }
 .zwykla .odbitka { padding: 0; background: none; }
 .zwykla .stopka .dymo { display: block; }
 .zwykla :is(.zeszyt, .koperta) { margin-top: 24px; }
-
-/* ------------------------------------------------------------ klisza (D-117): światło gaśnie, zdjęcie staje na ścianie. Skrypt: publikacja/klisza.js. „Zapal światło” pokazuje ławę z odbitkami */
 @property --uj { syntax: "<length>"; inherits: true; initial-value: 1px; }
 #klisza { --uj: min(100vw / 1440, 100svh / 900); position: fixed; inset: 0; z-index: 2; overflow: hidden; color: var(--krem); user-select: none; -webkit-user-select: none; display: none; }
 .film #klisza { display: block; }
@@ -577,7 +456,6 @@ dialog::backdrop { z-index: 50; }
 #klisza[data-k="1"] .f-mrok { background: var(--siatka); } #klisza[data-k="2"] .f-mrok { background: var(--siatka), rgb(12 17 14 / .45); }
 #klisza:is([data-k="1"], [data-k="2"], [data-k="3"]) :is(.f-rzut, .f-snop, .f-kiedy, .f-strz) { visibility: hidden; }
 #klisza[data-k="1"] .f-film { translate: 0 120%; } #klisza[data-k="2"] .f-film { translate: 0 55%; }
-
 #klisza .f-film { position: absolute; left: 0; bottom: calc(76 * var(--uj)); height: calc(136 * var(--uj)); width: 100%; }
 #klisza .f-film ul { position: absolute; left: 50%; top: 0; height: 100%; display: flex; --p: calc(96 * var(--uj)); transform: translateX(calc((var(--i) + .5) * var(--p) * -1)); transition: transform .2s steps(4, end); }
 #klisza .f-film ul::before { content: ""; position: absolute; inset: 0 -100vw; background: repeating-linear-gradient(90deg, transparent 0 calc(7 * var(--uj)), var(--dziury, #5a3a20) calc(7 * var(--uj)) calc(17 * var(--uj)), transparent calc(17 * var(--uj)) calc(24 * var(--uj))) 0 calc(6 * var(--uj)) / auto calc(9 * var(--uj)) repeat-x, repeating-linear-gradient(90deg, transparent 0 calc(7 * var(--uj)), var(--dziury, #5a3a20) calc(7 * var(--uj)) calc(17 * var(--uj)), transparent calc(17 * var(--uj)) calc(24 * var(--uj))) 0 calc(100% - 6 * var(--uj)) / auto calc(9 * var(--uj)) repeat-x, #0c110e; box-shadow: 0 0 0 1px #28180f; }
@@ -587,7 +465,6 @@ dialog::backdrop { z-index: 50; }
 #klisza .f-film button:hover img { filter: brightness(.9); } #klisza .f-film [aria-current="true"] img { filter: brightness(1.12); outline: calc(3 * var(--uj)) solid var(--zolta); }
 #klisza .f-film button:focus-visible { outline: 3px solid var(--zolta); outline-offset: 4px; }
 #klisza .f-film .f-brzeg { position: absolute; top: calc(50% - .7em); font-size: calc(26 * var(--uj)); font-style: italic; color: var(--mosiadz); white-space: nowrap; } #klisza .f-film .f-brzeg.p { right: calc(100% + 34 * var(--uj)); } #klisza .f-film .f-brzeg.k { left: calc(100% + 34 * var(--uj)); }
-
 #klisza .f-snop { position: absolute; left: calc(50% - 330 * var(--uj)); width: calc(660 * var(--uj)); top: calc(590 * var(--uj)); bottom: calc(194 * var(--uj)); --px: 3px; --c: rgb(247 214 95 / .5); background: var(--siatka), rgb(217 170 56 / .16); clip-path: polygon(18% 0, 82% 0, 56% 100%, 44% 100%); }
 #klisza .f-rzut { position: absolute; left: 50%; top: calc(102 * var(--uj)); width: calc(381 * var(--uj)); height: calc(508 * var(--uj)); translate: -50% 0; rotate: -1deg; cursor: pointer; touch-action: pan-y; }
 #klisza .f-rzut.f-lezy { width: calc(677 * var(--uj)); height: calc(508 * var(--uj)); }
@@ -613,8 +490,6 @@ dialog::backdrop { z-index: 50; }
 .film .lawa { visibility: hidden; }
 @media (max-width: 860px) { .salon #klisza .f-swiatlo { left: 12px; bottom: 14px; font-size: 15.5px; } #klisza .f-podpis { max-width: 17em; margin-top: .3em; font-size: max(13px, .7em); } }
 @media print { #klisza { display: none !important; } .film .lawa { visibility: visible; } }
-
-/* Teksty: półka z zinami i czytanie jak książeczki. */
 .z1 { --tusz: #2c4636; }
 .z2 { --tusz: #a03d1b; }
 .z3 { --tusz: #1d3157; }
@@ -645,11 +520,11 @@ dialog::backdrop { z-index: 50; }
 .esej ol li::before { content: counter(p); color: var(--tusz); font-weight: 700; }
 .esej .strona-zina > p.podpis { font-size: 27px; font-style: italic; color: var(--tusz); }
 .esej footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; width: min(660px, 100% - 60px); margin: 44px auto 0; padding-top: 18px; border-top: 2px solid var(--tusz); color: var(--tusz); font-weight: 600; }
-.esej footer a { text-underline-offset: 4px; }
+.esej footer a { text-underline-offset: 4px; padding-block: 8px; margin-block: -8px; }
 .w-ksiazce > .strona-zina { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .w-ksiazce > .strona-zina * { visibility: visible; }
 .ksiazka { --pap: #fdf6e2; height: 100svh; display: grid; align-content: center; justify-items: center; gap: 16px; padding-top: 34px; perspective: 2200px; }
-.bryla { position: relative; width: calc(var(--W) * 2); height: var(--H); transition: translate .4s steps(8, end); cursor: pointer; }
+.bryla { position: relative; width: calc(var(--W) * 2); height: var(--H); transition: translate .4s steps(8, end); cursor: pointer; touch-action: pan-y pinch-zoom; }
 .zamknieta .bryla { translate: calc(var(--W) / -2) 0; }
 .jedna .bryla { width: var(--W); }
 .jedna.zamknieta .bryla { translate: 0; }
@@ -702,17 +577,19 @@ dialog::backdrop { z-index: 50; }
 .strona:is([data-typ="wewn"], [data-typ="koniec"]) .inne { background: var(--tusz); color: var(--papier); padding: 54px 46px; display: flex; flex-direction: column; gap: 14px; font-size: 18px; }
 .strona .tyt { font-size: 38px; font-weight: 700; line-height: 1.02; }
 .strona .stopa { margin-top: auto; font-size: 15.5px; }
-.strona .inne :is(.dalej, .wroc, .list-o-zinie) { font-weight: 600; font-size: 19px; text-underline-offset: 5px; }
+.strona .inne :is(.dalej, .wroc, .list-o-zinie) { font-weight: 600; font-size: 19px; text-underline-offset: 5px; padding-block: 7px; margin-block: -7px; }
 .strona[data-typ="koniec"] .uwaga { order: 5; margin-top: auto; }
 .strona[data-typ="pusta"] .inne { background: repeating-linear-gradient(transparent 0 30px, rgb(115 70 36 / .22) 30px 31px); inset: 60px 46px; }
 .ster { display: flex; align-items: center; justify-content: center; gap: 8px 16px; color: var(--krem); font-size: 17px; }
 .ster button { min-height: 44px; min-width: 44px; }
 .ster :is(.wstecz, .naprzod) { font-size: 24px; }
-.ster button:disabled { opacity: .3; }
 .ster button:hover { color: var(--zolta); }
+.ster button[aria-disabled="true"] { opacity: .3; cursor: default; }
 .ktora { min-width: 5.4em; text-align: center; }
 .ciagiem { font-size: 15.5px; text-decoration: underline; text-underline-offset: 4px; }
+:is(.ster, .strona .inne, .salon .esej header) :focus-visible { outline-color: var(--zolta); }
 .jak-zin { margin-top: 14px; font-size: 16px; text-decoration: underline; text-underline-offset: 4px; min-height: 40px; }
+@media (max-height: 519px) { .jak-zin { display: none; } }
 .w-drodze { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .w-drodze li { background: var(--zolta); color: var(--ciemne); padding: 9px 13px 12px; font-size: 14.5px; line-height: 1.3; width: 208px; }
 .w-drodze li:nth-child(even) { rotate: 1.4deg; background: var(--rozowa); }
@@ -723,7 +600,10 @@ dialog::backdrop { z-index: 50; }
 .salon .plynie .ziny { position: absolute; left: 0; right: 0; top: calc(var(--y) - var(--zh)); display: flex; align-items: flex-end; gap: 18px; padding: 0 28px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; --zh: min(56svh, 104vw * .92); }
 .plynie .zin { flex: none; width: calc(var(--zh) * .7); height: var(--zh); scroll-snap-align: center; font-size: calc(var(--zh) * .7 * .062); }
 .plynie .zin b { font-size: 2.42em; }
-
+@media (hover: hover) and (min-width: 700px) {
+  .salon .plynie .ziny { --zh: min(56svh, (100vw - 110px) / 2.8); }
+}
+.salon .plynie .zin span { font-size: max(12px, 1em); }
 @media (max-width: 860px) {
   .ksiazka { gap: 6px; padding-top: 52px; align-content: start; }
   .ster { font-size: 16px; }
@@ -746,8 +626,6 @@ dialog::backdrop { z-index: 50; }
 .zwykla .esej header { padding: 26px; }
 .zwykla .esej .strona-zina > p, .zwykla .esej .strona-zina > ol, .zwykla .esej .strona-zina > h3, .zwykla .esej footer { width: 100%; }
 .zwykla .bryla { display: none; }
-
-/* Warsztat: ramy z projektami. */
 .rama figure { background: var(--ramka, #55321b); }
 .r2 { --ramka: #a87a22; }
 .r3 { --ramka: #28180f; }
@@ -790,8 +668,6 @@ dialog::backdrop { z-index: 50; }
 .zwykla .rama a[href="#pokoj"] { pointer-events: none; }
 .bez-salonu a[href="#pokoj"]:not(.rama a, .wroc) { display: none; }
 .zwykla .rama .rewers { display: block; font-size: 15px; }
-
-/* Praca: teczka i poufne kartki. */
 .salon .teczka { position: relative; width: min(610px, 100% - 40px); margin: clamp(44px, 9vh, 100px) auto 80px; padding: 14px 14px 16px; rotate: -1.2deg; background: #b17d45; box-shadow: 0 0 0 2px var(--ciemne); }
 .arkusz { background: var(--papier); padding: 32px 40px 28px; }
 .salon .arkusz { rotate: .7deg; }
@@ -808,7 +684,6 @@ dialog::backdrop { z-index: 50; }
 .poufne li { background: var(--papier); padding: 16px 18px 18px; position: relative; display: grid; gap: 8px; font-size: 15px; line-height: 1.3; }
 .poufne i { display: block; height: 13px; width: var(--w); background: #161f19; }
 .stempel { justify-self: start; color: var(--rdza); border: 2.5px solid; padding: 1px 9px 3px; font-size: 16px; letter-spacing: .12em; text-transform: uppercase; rotate: -4deg; }
-
 @media (min-width: 1100px) {
   .salon .poufne { position: absolute; left: calc(50% + 326px); top: clamp(150px, 24vh, 250px); width: 226px; }
   .poufne li + li { margin-top: -34px; }
@@ -817,7 +692,6 @@ dialog::backdrop { z-index: 50; }
   .poufne li:nth-child(3) { rotate: 2deg; translate: 6px 0; }
   .poufne li { box-shadow: 0 0 0 1.5px rgb(40 24 15 / .5); }
 }
-
 @media (max-width: 1099px) {
   .salon .poufne { width: min(520px, 100% - 60px); margin: -40px auto 90px; display: grid; gap: 14px; }
 }
@@ -825,34 +699,29 @@ dialog::backdrop { z-index: 50; }
 .spinki { display: flex; gap: 14px; margin-top: 18px; }
 .spinki li { background: var(--zolta); padding: 12px 14px; font-weight: 600; font-size: 17px; line-height: 1.15; width: 132px; min-height: 74px; display: grid; place-items: center; text-align: center; rotate: -2deg; }
 .spinki li + li { rotate: 2deg; }
-
 @media (max-width: 860px) {
   .salon .poufne { width: calc(100% - 50px); }
   .arkusz { padding: 24px 22px 22px; }
 }
 .zwykla .arkusz { background: none; padding: 0; }
 .zwykla .spinki { margin-top: 14px; }
-
-/* O mnie: portret i list w prawdziwych ramach ze zdjęć (składa je ramy.js), w liście hafty krzyżykami, pod spodem tabliczki jak w muzeum. --t to piksel ramy, --k jeden krzyżyk, --kk krzyżyk kaczki (dwa razy większy). */
-@property --t { syntax: "<length>"; inherits: true; initial-value: 3px; }      /* dzięki temu ramy.js czyta z niej gotowe piksele */
+@property --t { syntax: "<length>"; inherits: true; initial-value: 3px; }
 #o-mnie { --t: 2px; }
-#o-mnie.kotwica { --t: calc(var(--m) * .0049); }      /* rama rośnie i maleje razem ze ścianą */
-@media (max-width: 960px) { #o-mnie.kotwica { --t: 1px; } }      /* w wąskim oknie cieńsza rama, żeby litery w liście nie były drobne */
-.salon #o-mnie.tu.kotwica { transition: none; }      /* na ścianie ostry portret i list wskakują dokładnie w miejsce pikselowych, bez przenikania: inaczej na chwilę widać pustą ścianę */
-[data-rama] { position: relative; padding: calc(var(--t) * 26); background: #a87a22; box-shadow: inset 0 0 0 3px #28180f, inset 0 0 0 9px #d9aa38, inset 0 0 0 12px #5c3b12; }      /* prosta złota rama, dopóki ramy.js nie narysuje prawdziwej */
+#o-mnie.kotwica { --t: calc(var(--m) * .0049); }
+@media (max-width: 960px) { #o-mnie.kotwica { --t: 1px; } }
+.salon #o-mnie.tu.kotwica { transition: none; }
+[data-rama] { position: relative; padding: calc(var(--t) * 26); background: #a87a22; box-shadow: inset 0 0 0 3px #28180f, inset 0 0 0 9px #d9aa38, inset 0 0 0 12px #5c3b12; }
 .w-ramie { background: none; box-shadow: none; }
 .rama-px, .cien-ramy { position: absolute; max-width: none; image-rendering: pixelated; pointer-events: none; }
 .cien-ramy { z-index: -1; }
 .portret img { width: 100%; height: 100%; object-fit: cover; }
-/* kanwa: oczka w płótnie, hafty i wiersze tekstu trzymają się tej samej siatki. Na ścianie wszystko liczy się od szerokości płótna (cqw), więc list łamie się tak samo w każdym oknie i w każdej ramie. haft.js podaje dokładne wartości: --k, --kk i --oczko w całych pikselach ekranu, --wiersz (wysokość wiersza w krzyżykach) i --pismo, które zmniejsza, gdy tekstu przybędzie */
 .list { container-type: inline-size; }
 .kanwa { --k: 3px; --kk: calc(var(--k) * 2); position: relative; height: 100%; display: grid; grid-template-columns: 1fr auto; grid-auto-flow: dense; align-content: space-between; gap: calc(var(--k) * 2) calc(var(--k) * 4); line-height: calc(var(--k) * var(--wiersz, 11)); background: conic-gradient(from 270deg at var(--oczko, 1px) var(--oczko, 1px), rgb(150 98 48 / .55) 90deg, transparent 0) 0 0 / var(--kk) var(--kk) #f3e3bf; }
 .kanwa p { grid-column: 1 / -1; text-wrap: pretty; }
 .kanwa p:nth-last-of-type(-n+2) { grid-column: 1; }
 .kanwa .podpis { font-style: italic; font-weight: 600; color: var(--rdza); }
-.salon .kanwa .podpis { background: repeating-linear-gradient(62deg, #8a3015 0 .045em, #a03d1b .045em .07em, #c06038 .07em .09em); -webkit-background-clip: text; background-clip: text; color: transparent; }      /* podpis haftem płaskim: nitka obok nitki */
+.salon .kanwa .podpis { background: repeating-linear-gradient(62deg, #8a3015 0 .045em, #a03d1b .045em .07em, #c06038 .07em .09em); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media print { .salon .kanwa .podpis { background: none; color: var(--rdza); } }
-/* nitka od podpisu do igły w dziobie i małe igły, które wyszywają: miary w krzyżykach, rysuje je haft.js */
 .igla { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .kanwa :is(.igla, .igielka) path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .kanwa .cien { opacity: .2; }
@@ -866,20 +735,18 @@ dialog::backdrop { z-index: 50; }
 .szyje .igla { visibility: hidden; }
 .uszyte .igla { animation: nitka .3s steps(5, start) both; }
 @keyframes nitka { from { clip-path: inset(0 80% 0 0); } to { clip-path: inset(0); } }
-/* hafty krzyżykami: rysunki w hafty.txt */
 .haft { display: block; position: relative; width: calc(var(--k) * var(--w)); height: calc(var(--k) * var(--h)); overflow: visible; }
 .haft path { shape-rendering: crispEdges; }
 .haft .igielka path { shape-rendering: auto; }
 .nadruk { opacity: .26; }
 .wzory { position: absolute; }
 @keyframes mrugniecie { 0% { fill: #c65a28; } 4%, 100% { fill: #28180f; } }
-@media (prefers-reduced-motion: no-preference) { .haft .n-e { animation: mrugniecie 4.7s step-end 2.4s infinite; } }      /* haftowany kot mruga w tym samym tempie, co ten na parapecie */
+@media (prefers-reduced-motion: no-preference) { .haft .n-e { animation: mrugniecie 4.7s step-end 2.4s infinite; } }
 .z-haftem { white-space: nowrap; }
 .z-haftem .haft { display: inline-block; vertical-align: middle; margin: calc(.5em - var(--k) * var(--h) / 2) calc(.1em + var(--k) / 2) calc(.5em - var(--k) * var(--h) / 2) calc(.24em + var(--k)); }
-.haft-kaczka { grid-column: 2; grid-row: span 2; align-self: end; position: relative; margin-top: calc(var(--kk) * -2); }      /* stoi przed igłą, więc trzyma ją w dziobie; głową wchodzi trochę między akapity */
+.haft-kaczka { grid-column: 2; grid-row: span 2; align-self: end; position: relative; margin-top: calc(var(--kk) * -2); }
 .haft-kaczka .haft { width: calc(var(--kk) * var(--w)); height: calc(var(--kk) * var(--h)); }
 .makatka { display: none; }
-/* drugi układ do porównania: list jak makatka, z bordiurą i większymi haftami pod tekstem. Włącza go klasa haft-makatka na #o-mnie albo ?makatka w adresie */
 @property --dookola { syntax: "<angle>"; inherits: false; initial-value: 360deg; }
 .haft-makatka :is(.z-haftem .haft, .igla, .haft-kaczka) { display: none; }
 .haft-makatka .kanwa { line-height: 1.42; }
@@ -889,8 +756,6 @@ dialog::backdrop { z-index: 50; }
 .haft-makatka .szyje::before { --dookola: 0deg; }
 .haft-makatka .rusza::before { animation: dookola 1.5s steps(24); --dookola: 360deg; }
 @keyframes dookola { from { --dookola: 0deg; } }
-
-/* na ścianie salonu */
 .kotwica .dwie-ramy { position: absolute; left: var(--x); top: var(--y); }
 .kotwica .portret, .kotwica .list { position: absolute; height: calc(var(--m) * 1.07); top: calc(var(--m) * -.6); }
 .kotwica .portret { width: calc(var(--m) * .89); left: calc(var(--m) * -1.09); }
@@ -898,22 +763,20 @@ dialog::backdrop { z-index: 50; }
 .kotwica .kanwa { --k: .595cqw; padding: 3.5cqw 5cqw 4.2cqw; font-size: calc(3.79cqw * var(--pismo, 1)); row-gap: calc(var(--k) * 4); }
 .kotwica.haft-makatka .kanwa { padding: calc(var(--k) * 9.5) calc(var(--k) * 10.5) calc(var(--k) * 9); font-size: calc(3.6cqw * var(--pismo, 1)); row-gap: 0; }
 .kotwica .kanwa .podpis { font-size: 1.7em; line-height: 1.1; }
-/* mosiężna tabliczka przykręcona do ramy portretu */
 .metryczka { position: absolute; z-index: 1; left: 50%; bottom: calc(var(--t) * 4.4); translate: -50% 0; width: max-content; max-width: 78%; padding: .38em 1.46em .54em; font-size: 13px; line-height: 1.2; text-align: center; color: #28180f; background: radial-gradient(circle at 9px 50%, #5c3b12 0 2.5px, transparent 3px), radial-gradient(circle at calc(100% - 9px) 50%, #5c3b12 0 2.5px, transparent 3px), linear-gradient(#f0cf74, #d9aa38 45%, #b98a2e); box-shadow: 0 0 0 2px #28180f, inset 0 0 0 2px #e8c04c, 4px 4px 0 2px rgb(12 8 4 / .4); }
 .metryczka b { display: block; font-size: 1.15em; font-weight: 600; line-height: 1.15; }
+.zgaszone #o-mnie .metryczka { filter: brightness(1.2); } .zgaszone #o-mnie .muzealne i { color: var(--ciemne); }
 .metryczka.uwaga-portret { bottom: auto; top: calc(var(--t) * 30); background: none; box-shadow: none; }
-
-/* tabliczki: karta w ramce z ciemnego drewna, układ jak w muzeum: kto, co i kiedy, z czego, skąd */
 .muzealne { display: grid; gap: 16px; }
 .muzealne li { --t: 2px; padding: calc(var(--t) * 15); color: var(--ciemne); font-size: 16px; line-height: 1.25; }
 .muzealne li > div { height: 100%; padding: 9px 13px 11px; background: #f6ecd2; }
 .muzealne b { display: block; font-size: 1.15em; font-weight: 600; line-height: 1.15; margin-bottom: 3px; }
 .muzealne i { display: block; font-size: .82em; line-height: 1.25; color: #734624; margin-top: 5px; }
 .kotwica .muzealne { position: absolute; left: calc(var(--m) * -1.09); top: calc(var(--m) * .535); width: calc(var(--m) * 2.21); display: flex; align-items: flex-start; gap: 18px; }
-.kotwica .muzealne:not(:has(li:nth-child(3))) { display: grid; grid-template-columns: calc(var(--m) * .99) auto; justify-items: start; gap: 0; }      /* dwie: każda równo pod swoją ramą */
-.kotwica .muzealne li { font-size: clamp(13px, calc(var(--m) * .0286), 17px); }      /* zawsze mniejsze pismo niż w liście */
+.kotwica .muzealne:not(:has(li:nth-child(3))) { display: grid; grid-template-columns: calc(var(--m) * .99) auto; justify-items: start; gap: 0; }
+.kotwica .muzealne li { font-size: clamp(13px, calc(var(--m) * .0286), 17px); }
 .kotwica .metryczka { font-size: clamp(11.5px, calc(var(--m) * .0235), 15px); }
-@media (max-height: 860px) {      /* laptop: tabliczki w dwóch wierszach zamiast trzech, żeby ramy mogły być większe. Miejsce na nie zostawia kadr „o-mnie” w salon.js */
+@media (max-height: 860px) {
   .kotwica .muzealne { gap: 12px; top: calc(var(--m) * .52); }
   .kotwica .muzealne li { --t: 1.34px; }
   .kotwica .muzealne li > div { padding: 7px 13px 9px; }
@@ -922,8 +785,6 @@ dialog::backdrop { z-index: 50; }
 .kotwica .muzealne:has(li:nth-child(5)) { gap: 10px; }
 .kotwica .muzealne:has(li:nth-child(5)) li { --t: 1px; flex: 1 1 0; font-size: 14px; }
 @media (max-height: 860px) { .kotwica .muzealne:has(li:nth-child(5)) { top: calc(var(--m) * .505); } .kotwica .muzealne:has(li:nth-child(5)) li { font-size: 12.5px; line-height: 1.2; } .kotwica .muzealne:has(li:nth-child(5)) li > div { padding: 4px 10px 6px; } }
-
-/* bez sceny: telefon i przeglądarka bez WebGL */
 .salon .plynie .dwie-ramy { width: min(440px, 100% - 44px); margin: 24px auto 90px; display: grid; gap: 40px; }
 .plynie .portret { aspect-ratio: 4 / 4.7; }
 .plynie .kanwa { padding: 16px 20px 22px; font-size: 18px; row-gap: calc(var(--k) * 8); }
@@ -932,7 +793,7 @@ dialog::backdrop { z-index: 50; }
 @media (min-width: 861px) {
   .salon .plynie .dwie-ramy { width: min(940px, 100% - 90px); grid-template-columns: 2fr 3fr; align-items: start; gap: 50px; margin-top: 60px; }
   .plynie .kanwa { padding: 26px 28px 30px; font-size: 20px; }
-  .plynie .makatka { --k: 2.5px; }      /* cztery hafty w jednym rzędzie także bez salonu */
+  .plynie .makatka { --k: 2.5px; }
   .salon .plynie .muzealne { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 }
 @media (max-width: 860px) {
@@ -943,7 +804,6 @@ dialog::backdrop { z-index: 50; }
   .kanwa .haft-kaczka { grid-row: auto; }
   .plynie.haft-makatka .kanwa .podpis { grid-column: 1 / -1; }
 }
-
 .zwykla .dwie-ramy { display: grid; grid-template-columns: 220px 1fr; gap: 30px; align-items: start; }
 .zwykla [data-rama] { padding: 0; background: none; box-shadow: none; }
 .zwykla .kanwa { background: none; font-size: 20px; row-gap: calc(var(--k) * 8); }
@@ -955,8 +815,6 @@ dialog::backdrop { z-index: 50; }
   .zwykla .dwie-ramy { grid-template-columns: 1fr; }
   .zwykla .portret { width: 200px; }
 }
-
-/* Słownik: otwierany tom. */
 .tom { background: var(--papier); }
 .salon .tom { display: grid; grid-template-columns: 1fr 1fr; position: relative; width: min(1180px, 100% - 60px); margin: 12px auto 70px; box-shadow: 0 0 0 10px #762814, 0 0 0 12px var(--noc); }
 .salon .tom::before { content: ""; position: absolute; --o: 24px; inset: var(--o) calc(var(--o) * -1) calc(var(--o) * -1) var(--o); clip-path: var(--rog); background: var(--siatka); z-index: -1; }
@@ -994,7 +852,6 @@ a.zrodlo:hover { color: var(--rdza); }
 .wskazane { background: rgb(247 214 95 / .55); }
 .salon .tom { width: min(1064px, 100% - 120px); }
 .wzor { display: grid; width: fit-content; }
-
 @media (max-width: 860px) {
   .oklad b { font-size: 46px; }
   .otwiera .wieko { display: none; }
@@ -1009,8 +866,6 @@ a.zrodlo:hover { color: var(--rdza); }
 .zwykla .pagina { display: none; }
 .zwykla .karta { padding: 0; }
 .zwykla .haslo { font-size: 18px; }
-
-/* Księga gości. */
 .ksiega { background: var(--papier); }
 .salon .ksiega { display: grid; grid-template-columns: 1fr 1fr; width: min(900px, 100% - 60px); margin: clamp(20px, 7vh, 80px) auto 120px; position: relative; box-shadow: 0 0 0 9px var(--rekawiczka), 0 0 0 11px var(--noc); rotate: -.8deg; }
 .salon .ksiega::before { content: ""; position: absolute; --o: 22px; inset: var(--o) calc(var(--o) * -1) calc(var(--o) * -1) var(--o); clip-path: var(--rog); background: var(--siatka); z-index: -1; }
@@ -1024,7 +879,6 @@ a.zrodlo:hover { color: var(--rdza); }
 .ks-prawa input::placeholder { color: #a5835c; }
 .ks-prawa .guzik { justify-self: start; margin-top: 8px; }
 .wpisy { margin-top: 18px; min-height: 90px; background: repeating-linear-gradient(transparent 0 29px, rgb(115 70 36 / .3) 29px 30px); font-size: 15px; line-height: 30px; }
-
 @media (max-width: 860px) {
   .salon .ksiega { grid-template-columns: 1fr; width: calc(100% - 50px); margin-top: 22px; }
   .salon .ksiega::after { display: none; }
@@ -1035,14 +889,11 @@ a.zrodlo:hover { color: var(--rdza); }
 }
 .zwykla .ksiega { display: grid; gap: 10px; }
 .zwykla :is(.ks-lewa, .ks-prawa) { padding: 0; min-height: 0; }
-
-/* Kontakt: na drzwiach wisi ogłoszenie z paskami do oderwania i karteczki. Papier, rwanie i lot paska rysuje publikacja/ogloszenie.js, tu jest układ.
-   --j = 1 px projektu: kartka ma 432 px szerokości, a na ścianie 0,652 m (tyle samo co jej pikselowa bliźniaczka w salon.js).
-   Wysokość kartki, długość i liczbę pasków, także na telefonie, zna też salon.js (stała OG): zmieniaj w obu miejscach, bo bliźniaczka ma leżeć dokładnie pod ostrą. */
 @property --j { syntax: "<length>"; inherits: true; initial-value: 1px; }
-.salon #kontakt.tu { transition: none; }      /* ostra kartka wskakuje w tej samej klatce, w której znika pikselowa: przenikanie robiło z niej szarego ducha */
+.salon #kontakt.tu { transition: none; }
 .ogloszenie { --krzywo: -1.1deg; position: relative; width: calc(432 * var(--j)); }
-.kotwica .ogloszenie { --j: calc(var(--m) / 662.58); position: absolute; left: calc(var(--x) - 275 * var(--j)); left: round(calc(var(--x) - 275 * var(--j)), 1px); top: max(92px, calc(var(--y) - 340 * var(--j))); top: round(max(92px, calc(var(--y) - 340 * var(--j))), 1px); }
+.kotwica .ogloszenie { --j: calc(var(--m) / 662.58); position: absolute; left: calc(var(--x) - 275 * var(--j)); top: max(92px, calc(var(--y) - 340 * var(--j))); }
+@supports (left: round(1px, 1px)) { .kotwica .ogloszenie { left: round(calc(var(--x) - 275 * var(--j)), 1px); top: round(max(92px, calc(var(--y) - 340 * var(--j))), 1px); } }
 .plynie .ogloszenie { --j: min(1px, calc((100vw - 32px) / 432)); margin: 14px auto 0; }
 .og-kartka { position: relative; z-index: 1; }
 .og-poprzednia { position: absolute; left: 0; right: 0; top: 0; }
@@ -1055,8 +906,6 @@ a.zrodlo:hover { color: var(--rdza); }
 .og-oderwij { display: flex; align-items: flex-start; gap: calc(5 * var(--j)); width: fit-content; margin-left: auto; padding: calc(10 * var(--j)) calc(28 * var(--j)) calc(20 * var(--j)); font-size: max(15px, calc(21 * var(--j))); font-style: italic; font-weight: 500; line-height: 1; color: var(--rdza); rotate: var(--krzywo); transform-origin: calc(100% - 216 * var(--j)) 50%; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 .og-oderwij:hover svg { translate: 2px 4px; }
 .og-oderwij svg { width: 1.05em; height: 1.05em; margin-top: .3em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-
-/* paski: w HTML-u zwykłe linki. Gdy papier jest narysowany, link jest niewidzialnym miejscem do złapania */
 .salon .paski { position: relative; z-index: 2; display: flex; }
 .salon .paski li { flex: 1 1 0; min-width: 0; }
 .salon .paski a { display: block; width: 100%; height: calc(10.82em + 34 * var(--j) + var(--rys, 32px)); padding: calc(12 * var(--j)) 0; font-size: max(14.5px, calc(17 * var(--j))); font-weight: 600; line-height: 1; white-space: nowrap; writing-mode: vertical-rl; transform-origin: 50% 0; text-decoration: none; cursor: grab; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
@@ -1066,20 +915,17 @@ a.zrodlo:hover { color: var(--rdza); }
 .og-gotowe .paski .nie-ma { visibility: hidden; }
 .og-ciagnie, .og-ciagnie .paski a { cursor: grabbing; }
 .og-bez-schowka .og-oderwij { visibility: hidden; } .og-bez-schowka .paski a { cursor: pointer; }
-
-.og-rys text, .og-lot text { fill: var(--ciemne); font-family: var(--kroj); font-weight: 600; }
+.og-rys text, .og-lot text { fill: var(--ciemne); font-family: var(--kroj); font-weight: 600; text-rendering: geometricPrecision; }
 .og-papier { fill: var(--papier); }
 .tyl .og-papier { fill: #ecd2a2; }
 .og-stara { fill: var(--krem); stroke: var(--ciemne); stroke-linejoin: round; }
 .og-wlokna { fill: var(--krem); stroke: rgb(115 70 36 / .38); stroke-width: 1; }
 .og-kontur { fill: none; stroke: var(--ciemne); stroke-linejoin: round; stroke-linecap: round; }
-.w-fokusie .og-papier { fill: var(--zolta); }      /* z klawiatury: pasek żółknie, jak napisy na kartce */
+.w-fokusie .og-papier { fill: var(--zolta); }
 .w-fokusie .og-kontur { stroke: var(--rekawiczka); stroke-width: 3.5px; }
 .og-zagiecia, .og-rysunek { image-rendering: pixelated; shape-rendering: crispEdges; }
 .og-tasma { fill: rgb(236 210 162 / .86); }
 .og-polysk { fill: rgb(253 246 226 / .55); }
-
-/* „w ręce”: oderwany pasek leży pod kartką, na nim stempel, obok list w kopercie, czyli zwykły link do poczty. Pasek rysuje się w .og-lot, na środku .og-miejsce; klik w niego kopiuje adres jeszcze raz */
 .og-reka { position: absolute; z-index: 8; left: 50%; top: calc(100% + 32 * var(--j)); translate: -50% 0; display: flex; align-items: center; gap: calc(16 * var(--j)); pointer-events: none; }
 .og-miejsce { display: block; flex: none; width: calc(328 * var(--j)); height: calc(72 * var(--j)); visibility: hidden; outline: none; }
 .og-reka .guzik { --k: max(.85px, var(--j)); position: relative; flex: none; visibility: hidden; width: calc(122 * var(--k)); height: calc(66 * var(--k)); padding: calc(8.5 * var(--k)) 0 0; background: none; color: var(--rdza); font-size: calc(20 * var(--k)); line-height: 1; text-align: center; rotate: -1.5deg; -webkit-tap-highlight-color: transparent; }
@@ -1092,15 +938,13 @@ a.zrodlo:hover { color: var(--rdza); }
 .og-koperta .zgiecia { fill: none; stroke: #b17d45; stroke-width: 1.5; stroke-linecap: round; }
 .og-slowo { position: relative; display: inline-block; font-size: 1.12em; font-style: italic; }
 .og-reka :is(.list, .og-slowo) { transition: translate .14s steps(2, end); }
-.og-reka .guzik:is(:hover, :focus-visible) :is(.list, .og-slowo) { translate: 0 -6px; }      /* list wysuwa się z koperty */
+.og-reka .guzik:is(:hover, :focus-visible) :is(.list, .og-slowo) { translate: 0 -6px; }
 .og-reka .guzik:focus-visible { outline: none; }
 .og-reka .guzik:focus-visible .list { fill: var(--zolta); stroke: var(--rekawiczka); stroke-width: 3.5; }
 .og-stan { position: absolute; left: calc(26 * var(--j)); bottom: -15px; }
 .og-stan b { display: block; padding: 1px 9px 3px; background: var(--papier); color: var(--rdza); border: 2.5px solid; font-size: 14.5px; font-weight: 700; letter-spacing: .12em; line-height: 1.2; text-transform: uppercase; rotate: -3.5deg; animation: og-stempel .28s step-end both; }
 @keyframes og-stempel { 0% { scale: 1.7; opacity: 0; } 1% { opacity: 1; scale: 1.7; } 30% { scale: 1.25; } 60% { scale: .93; } 90%, 100% { scale: 1; } }
 @media (prefers-reduced-motion: reduce) { .og-stan b { animation: none; } }
-
-/* karteczki */
 .karteczki a { display: grid; align-content: center; gap: .1em; text-decoration: none; line-height: 1.2; }
 .rozowa a { background: var(--rozowa); }
 .blekitna a { background: var(--blekitna); }
@@ -1116,9 +960,9 @@ a.zrodlo:hover { color: var(--rdza); }
 .salon .karteczki li::before { content: ""; position: absolute; --o: 7px; inset: var(--o) calc(var(--o) * -1) calc(var(--o) * -1) var(--o); clip-path: var(--rog); background: var(--siatka); --c: rgb(40 24 15 / .45); }
 .blekitna { --kx: .195; --ky: -.42; --w: .25; --h: .18; --r: 2.2deg; }
 .kotwica .blekitna a { padding: 0 3% 0 29%; }
-.salon .kotwica .blekitna { width: max(calc(var(--m) * var(--w)), 140px); }      /* drzwi maleją razem z oknem, a litery nie */
+.salon .kotwica .blekitna { width: max(calc(var(--m) * var(--w)), 140px); }
 .kotwica .blekitna { transition: translate .16s steps(2, end); }
-.kotwica .blekitna:is(:hover, :focus-within) { translate: 9px 1px; }      /* wysuwa się spod ogłoszenia */
+.kotwica .blekitna:is(:hover, :focus-within) { translate: 9px 1px; }
 .rozowa { --kx: .2; --ky: .45; --w: .3; --h: .22; --r: -1deg; }
 .karteczki .mala { background: #9fc08a; padding: 10px 12px 13px; line-height: 1.25; }
 .karteczki .mala:is(.m2, .m4) { background: var(--blekitna); }
@@ -1134,27 +978,25 @@ a.zrodlo:hover { color: var(--rdza); }
 .plynie .zawieszka { justify-self: center; }
 .plynie .karteczki .mala { min-height: 0; }
 .salon .plynie .karteczki { width: min(432px, 100% - 44px); margin: 34px auto 90px; display: grid; gap: 22px; }
-.salon .plynie .ogloszenie:has(.og-reka.jest) + .karteczki { margin-bottom: 150px; }      /* pasek w ręce nie zasłania ostatniej karteczki */
+.salon .plynie .ogloszenie:has(.og-reka.jest) + .karteczki { margin-bottom: 150px; }
 .plynie .karteczki a { padding: 18px 22px 22px; }
 .plynie .karteczki li:nth-child(odd) { rotate: 1.2deg; width: 78%; justify-self: end; }
 .plynie .karteczki li:nth-child(even) { rotate: -1.4deg; }
-.plynie .karteczki li.blekitna { width: 182px; margin-right: 14px; rotate: 2.2deg; }      /* karteczka, a nie szeroki baner */
+.plynie .karteczki li.blekitna { width: 182px; margin-right: 14px; rotate: 2.2deg; }
 .plynie .blekitna a { padding: 26px 22px 30px; }
-
 @media (max-width: 860px) {
   .ogloszenie { --krzywo: -.6deg; }
   .plynie .ogloszenie { margin-top: 8px; }
   .salon .ogloszenie h3 { padding-top: calc(31 * var(--j)); }
   .og-oderwij { padding: calc(6 * var(--j)) calc(28 * var(--j)) calc(15 * var(--j)); }
   .salon .paski a { font-size: 17px; }
-  .salon .paski li:nth-child(8) { display: none; }      /* na telefonie mniej pasków, za to każdy ma co najmniej 44 px */
+  .salon .paski li:nth-child(8) { display: none; }
 }
 @media (max-width: 339px) { .salon .paski li:nth-child(7) { display: none; } }
 .plynie .og-reka { position: fixed; top: auto; bottom: 66px; gap: 12px; }
 .plynie .og-miejsce { width: min(250px, 100vw - 132px); height: 54px; }
 @media (min-width: 640px) { .plynie .og-reka { bottom: 16px; } }
 @media (min-width: 861px) { .plynie .og-reka { bottom: 26px; } .plynie .og-miejsce { width: 328px; height: 72px; } }
-
 .zwykla .ogloszenie { width: auto; }
 .zwykla .ogloszenie :is(h3, .og-zacheta) { padding: 0; rotate: none; font-size: 24px; line-height: 1.3; }
 .zwykla .ogloszenie em { display: inline; margin: 0; font-size: 1em; letter-spacing: 0; }
@@ -1162,10 +1004,7 @@ a.zrodlo:hover { color: var(--rdza); }
 .zwykla .paski a { display: inline-block; margin: 10px 0 24px; font-size: 27px; font-weight: 600; line-height: 1.2; text-underline-offset: 5px; text-decoration-thickness: 2px; overflow-wrap: anywhere; }
 .zwykla .karteczki { display: grid; gap: 12px; }
 .zwykla .karteczki a { padding: 16px 20px 20px; }
-
 @media print { .og-lot, .og-reka { display: none !important; } }
-
-/* Na warsztacie: projekty jako karteczki na szybie. Zwykłe karteczki „w głowie” (archiwum) używają tych samych kolorów. */
 .szyba li { padding: 14px 14px 12px; font-size: 19px; line-height: 1.18; font-weight: 600; color: var(--ciemne); display: flex; flex-direction: column; justify-content: space-between; position: relative; }
 .szyba a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .szyba i { font-size: 13px; font-weight: 400; margin-top: 8px; }
@@ -1180,13 +1019,11 @@ a.zrodlo:hover { color: var(--rdza); }
 .szyba li:nth-child(3n+1) { rotate: -2.4deg; }
 .szyba li:nth-child(3n+2) { rotate: 1.6deg; }
 .szyba li:nth-child(3n) { rotate: -.7deg; }
-
 @media (max-width: 860px) {
   .salon .plynie .szyba { width: calc(100% - 40px); margin: 42svh auto 110px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .salon .plynie .szyba li { width: auto; min-height: 128px; font-size: 17.5px; }
 }
 .zwykla .szyba { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
-
 .szyba .projekt { padding: 10px 10px 12px; font-size: 14.5px; font-weight: 400; line-height: 1.3; cursor: zoom-in; }
 .projekt figure { display: flex; flex-direction: column; flex: 1; }
 .projekt a { display: block; cursor: inherit; }
@@ -1204,38 +1041,30 @@ a.zrodlo:hover { color: var(--rdza); }
 .salon .plynie .szyba .projekt { width: 226px; }
 .zwykla .szyba:has(.projekt) { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 .zwykla .projekt { rotate: none !important; }
-.zwykla .projekt a[href="#pokoj"] { visibility: hidden; } .zwykla .projekt a[href="#pokoj"] img { visibility: visible; } .zwykla .projekt:has(a[href="#pokoj"]) .stan { display: none; }      /* bez salonu nie ma dokąd wejść */
+.zwykla .projekt a[href="#pokoj"] { visibility: hidden; } .zwykla .projekt a[href="#pokoj"] img { visibility: visible; } .zwykla .projekt:has(a[href="#pokoj"]) .stan { display: none; }
 @media (max-width: 860px) {
   .salon .plynie .szyba:has(.projekt) { margin-top: 27svh; gap: 14px; }
   .salon .plynie .szyba .projekt { width: auto; font-size: 14px; }
   .projekt b { font-size: 18px; }
 }
-
-/* Na warsztacie: nocny blok za szybą, każdy projekt to zapalone okno. Blok rysuje i przewija publikacja/naprzeciwko.js, a tutaj jest tylko to, co ostre:
-   mosiężna tabliczka pod oknem i karteczka przyklejona od naszej strony szyby. Gdy okna się nie mieszczą, zostają karteczki jak w sali „okno”.
-   .za-szyba ucina wszystko na brzegach ekranu i sama się nie przewija, .z-blokiem jedzie razem z obrazem o całe piksele salonu. */
 #naprzeciwko .szyldzik { display: none; }
-#naprzeciwko.kotwica { height: 100svh; touch-action: pan-x pinch-zoom; }      /* ruch palca w dół należy do bloku, w bok do przeglądarki: gest powrotu działa */
+#naprzeciwko.kotwica { height: 100dvh; touch-action: pan-x pinch-zoom; }
 #naprzeciwko.kotwica .za-szyba { position: absolute; inset: 0; overflow: clip; }
 #naprzeciwko.kotwica .z-blokiem { position: absolute; inset: 0; will-change: translate; }
 #naprzeciwko.kotwica .szyba { position: absolute; inset: 0; width: auto; translate: none; display: block; }
-#naprzeciwko.kotwica .miejsce-znaku { position: absolute; inset: 0; pointer-events: none; }      /* tu znaki przewijania wkładają swoje ostre rzeczy */
+#naprzeciwko.kotwica .miejsce-znaku { position: absolute; inset: 0; pointer-events: none; }
 #naprzeciwko.kotwica .projekt { position: absolute; left: var(--ox); top: var(--oy); width: calc(var(--px) * 44); height: calc(var(--px) * 36); min-height: 0; padding: 0; rotate: none; transform: none; transition: none; background: none; display: block; z-index: 1; }
 #naprzeciwko.kotwica .projekt.wskazany { z-index: 3; }
 #naprzeciwko.kotwica .pusty { cursor: default; }
 #naprzeciwko.kotwica figure, #naprzeciwko.kotwica figure > a { position: static; display: block; }
 #naprzeciwko.kotwica figure > a::after { content: ""; position: absolute; inset: calc(var(--px) * -2) var(--bok) calc(var(--px) * -13); }
 #naprzeciwko.kotwica .projekt img { display: none; }
-
-/* tabliczka jak na drzwiach mieszkania: mosiądz i dwie śrubki */
 #naprzeciwko.kotwica .szyldzik { display: block; position: absolute; left: calc(50% + var(--dx, 0px)); top: calc(var(--px) * 38.4); translate: -50% 0; padding: .1em .86em .22em; font-size: clamp(14.5px, calc(var(--px) * 5.1), 22px); font-weight: 600; line-height: 1.22; letter-spacing: -.005em; white-space: nowrap; color: var(--ciemne); --srubka: #6b4a16 .085em, transparent .12em; background: radial-gradient(circle at .42em 50%, var(--srubka)), radial-gradient(circle at calc(100% - .42em) 50%, var(--srubka)), var(--blacha, linear-gradient(170deg, #f0cf74, #d9aa38 45%, #b98a2e)); box-shadow: 0 0 0 1.5px var(--ciemne); visibility: hidden; }
 #naprzeciwko.kotwica .swieci .szyldzik { visibility: visible; animation: szyldzik .18s step-end; }
 @keyframes szyldzik { 0% { translate: -50% -7px; } 50% { translate: -50% 3px; } 100% { translate: -50% 0; } }
 #naprzeciwko.kotwica .wskazany .szyldzik { --blacha: linear-gradient(var(--zolta), var(--zolta)); }
 #naprzeciwko.kotwica figure > a:focus-visible { outline: none; }
 #naprzeciwko.kotwica figure > a:focus-visible::after { outline: 3px solid var(--zolta); box-shadow: 0 0 0 7px var(--noc); }
-
-/* karteczka po naszej stronie szyby: widać ją tylko nad wskazanym oknem */
 #naprzeciwko.kotwica figcaption { position: absolute; left: var(--nx); top: var(--ny); width: 14.3em; padding: .95em 1em .85em; background: var(--kolor); color: var(--ciemne); font-size: clamp(15.5px, calc(var(--px) * 4.6), 21px); line-height: 1.32; rotate: -1.6deg; opacity: 0; pointer-events: none; }
 #naprzeciwko .kl-rozowa { --kolor: var(--rozowa); }
 #naprzeciwko .kl-zolta { --kolor: var(--zolta); }
@@ -1244,7 +1073,6 @@ a.zrodlo:hover { color: var(--rdza); }
 #naprzeciwko.kotwica .projekt:nth-child(even) figcaption { rotate: 1.4deg; }
 #naprzeciwko.kotwica figcaption b { font-size: 1.35em; margin-bottom: .3em; }
 #naprzeciwko.kotwica figcaption .stan { margin-top: 0; padding-top: .75em; font-size: .94em; }
-/* „otwórz”: tylko projekt, który ma swój adres. Szerszy, niewidoczny brzeg karteczki pozwala dojechać do niego myszką z okna */
 #naprzeciwko .projekt .otworz { position: relative; z-index: 1; align-self: flex-start; margin-top: .7em; padding: .3em .85em .42em; font-size: 1.02em; cursor: pointer; }
 #naprzeciwko .projekt .otworz::after { content: none; }
 #naprzeciwko .projekt .otworz .brak { color: inherit; }
@@ -1256,9 +1084,7 @@ a.zrodlo:hover { color: var(--rdza); }
 #naprzeciwko.kotwica figcaption::before { content: ""; position: absolute; --o: 8px; inset: var(--o) calc(var(--o) * -1) calc(var(--o) * -1) var(--o); clip-path: var(--rog); background: var(--siatka); }
 #naprzeciwko.kotwica:not(.blisko) .wskazany figcaption { opacity: 1; pointer-events: auto; animation: przyklej .2s step-end; }
 @keyframes przyklej { 0% { translate: 14px -20px; rotate: 7deg; } 45% { translate: 3px -5px; rotate: 1deg; } }
-@media (hover: none) { #naprzeciwko.kotwica .projekt:not(:has(:focus-visible)) figcaption { opacity: 0 !important; pointer-events: none !important; } }      /* palec wchodzi prosto w okno */
-
-/* kot naprzeciwko: ta sama tabliczka co w salonie */
+@media (hover: none) { #naprzeciwko.kotwica .projekt:not(:has(:focus-visible)) figcaption { opacity: 0 !important; pointer-events: none !important; } }
 .szyba .kotek { display: none; }
 #naprzeciwko.kotwica .kotek { display: contents; }
 #naprzeciwko.kotwica .okno-kota:not([hidden]) { display: block; position: absolute; z-index: 1; width: calc(var(--px) * 44); height: calc(var(--px) * 36); }
@@ -1266,62 +1092,42 @@ a.zrodlo:hover { color: var(--rdza); }
 .salon:has(#naprzeciwko.tu.kotwica) .chmurka.jest { translate: 0 0; }
 @media (max-width: 860px) { .salon:has(#naprzeciwko.tu.kotwica) .chmurka { padding: 5px 16px 7px; font-size: 15px; line-height: 1.26; } }
 #naprzeciwko.kotwica .okno-kota:focus-visible { outline: 3px solid var(--zolta); outline-offset: 5px; box-shadow: 0 0 0 9px var(--noc); }
-
-/* wersja robocza: projekt bez nazwy to ciemne okno z pytaniem na szybie, drugie pytanie widać po najechaniu */
 #naprzeciwko.kotwica .projekt.pusty:nth-child(n) figcaption { left: calc(var(--px) * 2); top: calc(var(--px) * 2); width: calc(var(--px) * 40); min-height: calc(var(--px) * 32); padding: 6px; background: none; rotate: none; opacity: 1; pointer-events: auto; animation: none; font-size: 13px; line-height: 1.3; }
 #naprzeciwko.kotwica .projekt.pusty figcaption::before { display: none; }
 #naprzeciwko.kotwica .projekt.pusty figcaption b { font-size: 13px; margin: 0; }
 #naprzeciwko.kotwica .projekt.pusty:not(:hover, :focus-within) figcaption > :not(b) { display: none; }
 @media (hover: none) { #naprzeciwko.kotwica .projekt.pusty figcaption { opacity: 1 !important; pointer-events: auto !important; } }
-
-/* zgaszone światło: ciemno robi się w naszym pokoju, blok świeci dalej */
 .zgaszone:has(#naprzeciwko.tu.kotwica) #polmrok { opacity: 0; }
-
-/* przybliżenie: zostaje sama scena */
 #naprzeciwko.blisko :is(.za-szyba, header), .salon:has(#naprzeciwko.blisko) :is(.dalej-sale, #lancuszek) { opacity: 0; pointer-events: none; }
-.salon:has(#naprzeciwko.blisko) #powiekszenie::backdrop { background: rgb(12 17 14 / .76); }      /* za wziętą do ręki rzeczą widać okno, z którego jest */
-.salon:has(#naprzeciwko.tu) #powiekszenie .awers figcaption { width: 0; min-width: 100%; }      /* podpis nie rozpycha kartki szerzej niż zrzut */
+.salon:has(#naprzeciwko.blisko) #powiekszenie::backdrop { background: rgb(12 17 14 / .76); }
+@media (min-height: 501px), (max-width: 559px) { .salon:has(#naprzeciwko.tu) #powiekszenie .awers figcaption { width: 0; min-width: 100%; } }
 .szklo { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
-
 @media print { #naprzeciwko .z-blokiem { translate: none !important; } }
 @media (prefers-reduced-motion: reduce) { #naprzeciwko.kotwica .szyldzik, #naprzeciwko.kotwica figcaption { animation: none !important; } }
-/* zwykła wersja: gdyby wróciła sala „okno”, spis byłby drugi raz */
 .zwykla #okno ~ #naprzeciwko { display: none; }
 .zwykla #naprzeciwko .szyldzik { display: none; }
-
-/* Wyróżnienie wskazanego okna: ulica przygasa, a okno dostaje kółko flamastrem albo lupę. Kiedy i gdzie, liczy publikacja/wyroznienie.js */
 #naprzeciwko :is(.przygas, .kolko, .lupa) { display: none; }
 #naprzeciwko.kotwica .przygas.jest { display: block; position: absolute; z-index: 2; left: -10vw; width: 120vw; height: 124svh; pointer-events: none; --c: rgb(12 17 14 / .7); background: var(--siatka), rgb(12 17 14 / .3); -webkit-mask: radial-gradient(ellipse var(--rx) var(--ry) at var(--dx) var(--dy), transparent 99%, #000 100%); mask: radial-gradient(ellipse var(--rx) var(--ry) at var(--dx) var(--dy), transparent 99%, #000 100%); animation: przygas .21s steps(3, jump-start); }
 @keyframes przygas { from { opacity: 0; } to { opacity: 1; } }
-
-/* flamaster na szybie */
 #naprzeciwko.kotwica .zaznaczony .kolko { display: block; position: absolute; z-index: 1; left: 0; top: 0; width: calc(var(--px) * 44); height: calc(var(--px) * 36); overflow: visible; pointer-events: none; fill: none; stroke: var(--zolta); stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 calc(var(--px) * .5) 0 rgb(12 17 14 / .7)); }
 #naprzeciwko .kolko path { stroke-dasharray: 1 1; animation: zakresl .32s steps(8, jump-start) both; }
 #naprzeciwko .kolko .kreska { animation-duration: .1s; animation-timing-function: steps(3, jump-start); animation-delay: .3s; }
 @keyframes zakresl { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-
-/* lupa */
 #naprzeciwko.kotwica .zaznaczony .lupa { display: block; position: absolute; z-index: 1; left: calc(var(--px) * -42); top: calc(var(--px) * (var(--w-dol, 0) - 46)); width: calc(var(--px) * 128); height: calc(var(--px) * 128); image-rendering: pixelated; pointer-events: none; filter: drop-shadow(calc(var(--px) * 2) calc(var(--px) * 3) 0 rgb(12 17 14 / .5)); animation: lupa .2s step-end; }
 @keyframes lupa { 0% { translate: 34px 44px; rotate: 9deg; } 40% { translate: 10px 14px; rotate: 3deg; } 75% { translate: -2px -3px; } }
 #naprzeciwko.kotwica.znaczy-lupa .zaznaczony .szyldzik { visibility: hidden; } #naprzeciwko.kotwica.znaczy-lupa .zaznaczony .kolko { display: none; }
-
-/* karteczka: pod opisem miejsce na kontekst, czyli jaki problem to rozwiązało */
 #naprzeciwko.kotwica figure figcaption { z-index: 2; }
 #naprzeciwko.kotwica .projekt:not(.pusty) figcaption { font-size: clamp(16.5px, calc(var(--px) * 5), 21px); }
 #naprzeciwko.kotwica .projekt:not(.pusty):has(.kontekst) figcaption { width: 18.5em; }
 #naprzeciwko.kotwica .projekt:not(.pusty) figcaption .kontekst, .salon #powiekszenie .kontekst { display: block; margin-top: .65em; padding-top: .6em; border-top: 2px solid rgb(40 24 15 / .3); line-height: 1.4; }
-/* od okna do karteczki jest teraz dalej, więc jej niewidoczny brzeg sięga aż do okna: myszka dojedzie do „otwórz” */
 #naprzeciwko.kotwica:not(.blisko) .zaznaczony { --most: calc(var(--px) * -17 - 18px); } #naprzeciwko.kotwica.znaczy-lupa:not(.blisko) .zaznaczony { --most: calc(var(--px) * -34 - 18px); }
 #naprzeciwko.kotwica:not(.blisko) .zaznaczony[data-karteczka="prawo"] figcaption::after { left: var(--most); }
 #naprzeciwko.kotwica:not(.blisko) .zaznaczony[data-karteczka="lewo"] figcaption::after { right: var(--most); }
 #naprzeciwko.kotwica:not(.blisko) .zaznaczony[data-karteczka="dol"] figcaption::after { top: var(--most); }
 #naprzeciwko.kotwica:not(.blisko) .zaznaczony[data-karteczka="gora"] figcaption::after { bottom: var(--most); }
 .salon #powiekszenie .kontekst { margin-bottom: .5em; }
-.salon #powiekszenie.bez-tylu .odwroc-kartke { display: none; }      /* projekt nie ma już tyłu: kontekst stoi z przodu */
+.salon #powiekszenie.bez-tylu .odwroc-kartke { display: none; }
 @media (prefers-reduced-motion: reduce) { #naprzeciwko :is(.przygas, .kolko path, .lupa) { animation: none !important; } }
-
-/* Znak przewijania „winda”: mosiężna kaseta z naszej strony, przykręcona do ramy okna. Blachę, śrubki i bakelit maluje publikacja/znak-winda.js, a ostre są numer piętra i strzałki.
-   data-swieci mówi, pod którą strzałką pali się żarówka: g w górę, d w dół, puste to chwila ciemności, gdy mruga. Blacha ma trzy odbitki, więc razem ze strzałką rozjaśnia się mosiądz wokół niej */
 .winda { display: none; }
 #naprzeciwko.kotwica .winda { display: block; position: absolute; pointer-events: auto; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .winda::before { content: ""; position: absolute; --o: 8px; inset: var(--o) calc(var(--o) * -1) calc(var(--o) * -1) var(--o); background: var(--siatka); clip-path: var(--rog); }
@@ -1329,13 +1135,10 @@ a.zrodlo:hover { color: var(--rdza); }
 .winda .beben { image-rendering: auto; }
 .winda > canvas:nth-of-type(n + 2):not(.beben) { visibility: hidden; }
 .winda[data-swieci="g"] > canvas:nth-of-type(2), .winda[data-swieci="d"] > canvas:nth-of-type(3) { visibility: visible; }
-.zgaszone .winda > canvas:nth-of-type(4), .zgaszone .winda[data-swieci="g"] > canvas:nth-of-type(5), .zgaszone .winda[data-swieci="d"] > canvas:nth-of-type(6) { visibility: visible; }      /* w ciemnym pokoju mosiądz widać tylko tam, gdzie świeci strzałka */
-
+.zgaszone .winda > canvas:nth-of-type(4), .zgaszone .winda[data-swieci="g"] > canvas:nth-of-type(5), .zgaszone .winda[data-swieci="d"] > canvas:nth-of-type(6) { visibility: visible; }
 #naprzeciwko.blisko .winda { pointer-events: none; }
-
-/* guziki: wciśnięty chowa się w oprawce i traci odblask */
 .winda .guzik-windy { position: absolute; border-radius: 50%; }
-.winda .guzik-windy::after { content: ""; position: absolute; inset: -10% -18%; }      /* palec trafia też obok kopułki, na całą szerokość blachy */
+.winda .guzik-windy::after { content: ""; position: absolute; inset: -10% -18%; }
 .winda .guzik-windy canvas + canvas { visibility: hidden; }
 .winda .guzik-windy svg { position: absolute; left: 25%; top: 23%; width: 50%; height: 54%; overflow: visible; }
 .winda .guzik-windy.g svg { rotate: 180deg; }
@@ -1346,11 +1149,7 @@ a.zrodlo:hover { color: var(--rdza); }
 .winda .wcisniety { scale: .92; }
 .winda .wcisniety canvas { filter: brightness(.62); }
 .winda .guzik-windy:focus-visible { outline: 3px solid var(--papier); outline-offset: 3px; box-shadow: 0 0 0 9px var(--noc); }
-
 @media print { .winda { display: none !important; } }
-
-/* Wierzba: ściana z jednym drzewem. Najnowszy spacer zawsze w złotej ramie, starsze niżej w skromnych. Zdjęcie wzięte do ręki ma style w w-reku/sala.css. Mur, lampkę, ławkę i układ rzędów robi publikacja/wierzba.js, ramy składa ramy.js.
-   --px piksel ściany (taki jak w salonie), --t piksel złotej ramy, --ts piksel małych ramek, --mat szerokość jasnego passe-partout */
 .salon #wierzba { background: var(--noc); overflow: clip; }
 .salon #wierzba.tu { transition: none; }
 .salon #wierzba :focus-visible { outline-color: var(--zolta); box-shadow: 0 0 0 3px var(--noc), 0 0 0 9px var(--noc); }
@@ -1358,20 +1157,14 @@ a.zrodlo:hover { color: var(--rdza); }
 .salon .zlota { position: absolute; }
 .salon .zlota .obraz { display: block; width: max-content; }
 .salon .zlota img { width: var(--w); height: var(--h); }
-
-/* mosiężna tabliczka przykręcona do złotej ramy, ta sama co pod portretem w „o mnie”: tylko nazwa i data. Sięga najwyżej do zdjęcia, a gdy listwa jest wąska, wystaje dołem */
 .salon .zlota figcaption { position: absolute; z-index: 2; left: 50%; top: calc(100% - var(--t) * 25.5 + 2px); translate: -50% 0; width: max-content; min-width: 12.6em; padding: .22em 1.7em .42em; font-size: clamp(15.5px, calc(var(--t) * 6), 20px); line-height: 1.2; text-align: center; color: var(--ciemne); background: radial-gradient(circle at 9px 50%, #5c3b12 0 2.5px, transparent 3px), radial-gradient(circle at calc(100% - 9px) 50%, #5c3b12 0 2.5px, transparent 3px), linear-gradient(#f0cf74, #d9aa38 45%, #b98a2e); box-shadow: 0 0 0 2px var(--ciemne), inset 0 0 0 2px #e8c04c, 4px 4px 0 2px rgb(12 8 4 / .4); }
 .zlota figcaption b { display: block; font-size: 1.28em; font-weight: 600; line-height: 1.1; }
 .salon .zlota figcaption .slowa { display: none; }
 .zlota a:is(:hover, :focus-visible) + figcaption { filter: brightness(1.12); }
-.salon #wierzba .zlota a:focus-visible { outline-width: 3px; outline-offset: calc(var(--t) * 9 + 5px); box-shadow: none; }      /* żółta obwódka poza ornamentem, bo na złocie jej nie widać */
-
-/* karteczka obok ramy: słowa Janka. Najpierw te na stałe (linia „na ścianie”), potem z ostatniego spaceru */
+.salon #wierzba .zlota a:focus-visible { outline-width: 3px; outline-offset: calc(var(--t) * 9 + 5px); box-shadow: none; }
 .salon .przy-ramie { position: absolute; width: max-content; padding: 9px 16px 12px; background: #f6ecd2; color: var(--ciemne); font-size: clamp(17px, 1vw, 20px); line-height: 1.4; text-wrap: pretty; box-shadow: 2px 2px 0 rgb(12 17 14 / .55); }
 .przy-ramie .slowa { font-style: italic; }
 .przy-ramie p + p { margin-top: .5em; padding-top: .5em; border-top: 1.5px solid rgb(40 24 15 / .3); }
-
-/* lampka i kaczka */
 .lampka { position: absolute; z-index: 2; image-rendering: pixelated; pointer-events: none; }
 .ptak { position: absolute; z-index: 1; image-rendering: pixelated; cursor: pointer; }
 #wierzba.wchodzi { background: none; }
@@ -1379,58 +1172,48 @@ a.zrodlo:hover { color: var(--rdza); }
 #wierzba.ciemna .zlota > .obraz { filter: brightness(.36) saturate(.7); }
 #wierzba.ciemna :is(.zlota > figcaption, .lampka) { filter: brightness(.42) saturate(.7); }
 #wierzba.ciemna :is(.przy-ramie, .spacery, .ptak) { filter: brightness(.42) saturate(.8); }
-
-/* zgaszone światło: lampka nad obrazem gaśnie, świeci już tylko papierowy lampion przy ławce */
 .zgaszone:has(#wierzba.tu) #polmrok { opacity: 0; }
 .zgaszone #wierzba:not(.ciemna) :is(.obraz, .lampka) { filter: brightness(.5) saturate(.85); }
-.zgaszone #wierzba:not(.ciemna) :is(.zlota > figcaption, .przy-ramie, .spacery li) { filter: brightness(.55) saturate(.9); }
+.zgaszone #wierzba:not(.ciemna) :is(.przy-ramie, .spacery li) { filter: brightness(.55) saturate(.9); }
+.zgaszone #wierzba:not(.ciemna) .zlota > figcaption { filter: brightness(.81) saturate(.85); }
 .zgaszone #wierzba .ptak { filter: brightness(.8); }
-
-/* starsze spacery: skromna ramka, jasne passe-partout, data na karteczce jak w muzeum */
 .salon .spacery { position: absolute; left: 0; top: 0; width: 100%; }
 .salon .spacery li { position: absolute; }
 .salon .ramka { position: relative; --t: var(--ts, 1.34px); display: block; margin-top: var(--gora, 0); padding: calc(var(--t) * 12); background: #28180f; }
 .salon .ramka[data-ramka="czarna"] { padding: calc(var(--t) * 14); }
 .salon .ramka[data-ramka="listewka"] { padding: calc(var(--t) * 10); }
 .salon .ramka.w-ramie { background: none; }
-.spacery a { transition: translate .1s steps(2); scroll-margin-bottom: 64px; }      /* z klawiatury widać też datę pod ramką */
+.spacery a { transition: translate .1s steps(2); scroll-margin-bottom: 64px; }
 .spacery li:has(a:is(:hover, :focus-visible)) { z-index: 1; }
 .spacery a:is(:hover, :focus-visible) { translate: 0 -4px; }
 .spacery a:is(:hover, :focus-visible) + figcaption time { background: var(--zolta); }
 .passe { display: block; }
 .salon .passe { padding: var(--mat, 12px) var(--mat, 12px) var(--dol, 14px); background: #f3e8cd; }
-.salon [data-ramka="czarna"] .passe { box-shadow: 0 0 0 calc(var(--t) * 4.2) #f3e8cd; }      /* okrągłe rogi: papier wchodzi pod ramkę */
+.salon [data-ramka="czarna"] .passe { box-shadow: 0 0 0 calc(var(--t) * 4.2) #f3e8cd; }
 .passe img { width: 100%; }
 .salon .passe img { box-shadow: 0 0 0 1px #cdb990; }
 .salon .spacery time { position: absolute; left: 50%; top: calc(var(--wys) + 9px); translate: -50% 0; padding: 0 9px 2px; background: #f6ecd2; color: var(--ciemne); font-size: 14px; line-height: 1.32; white-space: nowrap; box-shadow: 2px 2px 0 rgb(12 17 14 / .55); }
 .salon .spacery .slowa { display: none; }
-.salon .spacery .ustaw { position: absolute; left: 50%; top: calc(var(--wys) * .72); translate: -50% 0; font-size: 16px; white-space: nowrap; box-shadow: 3px 3px 0 rgb(12 17 14 / .4); }      /* tylko w roboczej: kadru nikt jeszcze nie potwierdził, więc gości to zdjęcie omija */
-.brak-zdjecia { display: grid; place-items: center; aspect-ratio: 6 / 7; padding: 8%; background: #ecdcae; color: #5c3b12; font-size: 16px; font-style: italic; line-height: 1.3; text-align: center; text-wrap: balance; outline: 1.5px dashed #a87a22; outline-offset: -7px; }      /* tylko w roboczej: tu brakuje zdjęcia z tego miesiąca */
-@media (max-height: 500px) { .salon .zlota figcaption { font-size: 13px; } }      /* telefon trzymany poziomo */
+.salon .spacery .ustaw { position: absolute; left: 50%; top: calc(var(--wys) * .72); translate: -50% 0; font-size: 16px; white-space: nowrap; box-shadow: 3px 3px 0 rgb(12 17 14 / .4); }
+.brak-zdjecia { display: grid; place-items: center; aspect-ratio: 6 / 7; padding: 8%; background: #ecdcae; color: #5c3b12; font-size: 16px; font-style: italic; line-height: 1.3; text-align: center; text-wrap: balance; outline: 1.5px dashed #a87a22; outline-offset: -7px; }
+@media (max-height: 500px) { .salon .zlota figcaption { font-size: 13px; } }
 @media (max-width: 860px) { .salon .spacery time { font-size: 13px; padding: 0 7px 1px; } .brak-zdjecia { font-size: 14px; } }
-
-/* zwykła wersja: ta sama treść jako siatka zdjęć */
 .zwykla .zlota { max-width: 460px; }
 .zwykla .zlota :is(.obraz, img) { width: 100%; }
 .zwykla .zlota figcaption { margin-top: 10px; }
 .zwykla .przy-ramie { max-width: 62ch; margin-top: 14px; }
-.zwykla .przy-ramie .slowa { display: none; }      /* tu stoją pod zdjęciem, przy dacie */
+.zwykla .przy-ramie .slowa { display: none; }
 .zwykla .spacery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 16px; margin-top: 34px; }
 .zwykla #h-wierzba { position: static; width: auto; height: auto; clip-path: none; overflow: visible; }
 .zwykla .spacery time { display: block; margin-top: 6px; font-size: 15px; }
-
-/* Ostatnio słuchałem. */
 .metka { background: var(--papier); padding: 20px 26px 22px; font-size: 22px; line-height: 1.3; font-weight: 600; }
 .metka .drobne, .metka .link { font-weight: 400; font-size: 15.5px; margin-top: 8px; }
 .salon .metka { position: absolute; left: 54%; top: 50%; width: min(390px, 42vw); rotate: 1.4deg; }
 .salon .metka::before { content: ""; position: absolute; --o: 11px; inset: var(--o) calc(var(--o) * -1) calc(var(--o) * -1) var(--o); clip-path: var(--rog); background: var(--siatka); z-index: -1; }
-
 @media (max-width: 860px) {
   .salon .metka { left: 50%; top: auto; bottom: 120px; translate: -50% 0; width: calc(100% - 56px); font-size: 19px; }
 }
 .zwykla .metka { padding: 0; }
-
-/* Chodzenie po salonie: znaki, łańcuszek, tabliczki przy rzeczach. */
 .salon #rozgladanie :focus-visible { outline-color: var(--zolta); box-shadow: 0 0 0 3px var(--noc), 0 0 0 9px var(--noc); }
 #rozgladanie { position: fixed; inset: 0; z-index: 8; visibility: hidden; opacity: 0; touch-action: none; cursor: grab; }
 #rozgladanie:active { cursor: grabbing; }
@@ -1438,7 +1221,6 @@ a.zrodlo:hover { color: var(--rdza); }
 #rozgladanie > .tasma { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; font-size: 19px; }
 #rozgladanie .podpowiedz { position: absolute; left: 0; right: 0; top: 20px; margin: 0 auto; width: fit-content; max-width: calc(100% - 32px); padding: 4px 14px 6px; background: var(--noc); color: var(--krem); font-size: 15.5px; text-align: center; }
 .palec { display: none; }
-
 @media (pointer: coarse) {
   .palec { display: inline; }
   .mysza { display: none; }
@@ -1450,10 +1232,8 @@ a.zrodlo:hover { color: var(--rdza); }
 .salon .znaki .dymo .cien path { stroke: rgb(127 123 116 / .8); }
 .znaki a.w-lewo::before { content: "← "; }
 .znaki a.w-prawo::after { content: " →"; }
-/* rzeczy z klawiatury: mała mosiężna tabliczka pojawia się przy przedmiocie dopiero wtedy, gdy stoi na nim fokus. Przy złotej ramie także pod myszką, bo to wejście na ścianę z wierzbą */
 .znaki .rzecz { position: absolute; left: 0; top: 0; min-height: 40px; padding: 4px 14px 7px; background: linear-gradient(#f0cf74, #d9aa38 45%, #b98a2e); color: var(--ciemne); font-size: 17px; font-style: italic; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; }
 .znaki .rzecz:is(:focus-visible, .jest) { opacity: 1; }
-/* złożona kartka łapie palec i myszkę tylko tam, gdzie jest papier albo kaczka: obok widać złotą ramę i da się ją kliknąć */
 .salon #mala { pointer-events: none; }
 .salon #mala:not(.u-rusza) svg :is(path, image, circle) { pointer-events: auto; }
 #lancuszek { position: fixed; z-index: 40; right: 26px; top: -8px; width: 44px; height: 118px; padding: 0; transition: translate .12s steps(3); }
@@ -1461,26 +1241,27 @@ a.zrodlo:hover { color: var(--rdza); }
 #lancuszek::after { content: ""; position: absolute; left: 14px; top: 90px; width: 16px; height: 20px; background: var(--mosiadz); clip-path: polygon(35% 0, 65% 0, 100% 78%, 82% 100%, 18% 100%, 0 78%); }
 #lancuszek b { position: absolute; right: 40px; top: 84px; font-size: 14px; font-weight: 400; color: var(--krem); background: var(--noc); padding: 1px 8px 3px; opacity: 0; }
 #lancuszek:is(:hover, :focus-visible) b { opacity: 1; }
+#lancuszek:focus-visible { outline-color: var(--zolta); box-shadow: 0 0 0 3px var(--noc), 0 0 0 9px var(--noc); }
 #lancuszek:active, #lancuszek.szarpniety { animation: szarp .34s steps(6); }
 @keyframes szarp { 40% { translate: 0 22px; } }
 #polmrok { position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0; mix-blend-mode: multiply; background: radial-gradient(ellipse 58vmax 46vmax at 50% 42%, #fff1cf 0, #f3dcae 28%, #a9c2a4 60%, #6f9078 96%); transition: opacity .2s steps(4); }
 .zgaszone #polmrok { opacity: 1; }
-.zgaszone.rozglada #polmrok { opacity: .3; background: radial-gradient(ellipse 58vmax 46vmax at 50% 42%, #fff1cf 0, #f3dcae 28%, #cdb48c 60%, #9c8260 96%); }      /* tu ciemno robi sam salon, a zapalone lampiony mają zostać ciepłe */
+.zgaszone.rozglada #polmrok { opacity: .3; background: radial-gradient(ellipse 58vmax 46vmax at 50% 42%, #fff1cf 0, #f3dcae 28%, #cdb48c 60%, #9c8260 96%); }
 .chmurka { position: fixed; left: 50%; bottom: 96px; translate: -50% 16px; z-index: 35; width: max-content; max-width: min(460px, 100vw - 40px); background: radial-gradient(circle at 9px 9px, #5c3b12 0 2px, transparent 2.6px), radial-gradient(circle at calc(100% - 9px) 9px, #5c3b12 0 2px, transparent 2.6px), radial-gradient(circle at 9px calc(100% - 9px), #5c3b12 0 2px, transparent 2.6px), radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #5c3b12 0 2px, transparent 2.6px), linear-gradient(#f0cf74, #d9aa38 45%, #c4953a); box-shadow: 0 0 0 2px var(--ciemne), inset 0 0 0 2px #e8c04c, 6px 6px 0 2px rgb(12 8 4 / .4); color: var(--ciemne); padding: 10px 24px 14px; font-size: 17px; line-height: 1.35; text-align: center; text-wrap: balance; opacity: 0; pointer-events: none; transition: opacity .15s steps(3), translate .15s steps(3); }
 .chmurka.jest { opacity: 1; translate: -50% 0; }
 .chmurka b { display: block; font-size: 14.5px; font-style: italic; font-weight: 600; }
 .chmurka i { display: block; font-size: 13.5px; margin-top: 3px; }
-:is(.z-gazetka, .rozglada) .chmurka { bottom: auto; top: 26px; }      /* u góry nie zasłania złożonej kartki */
-.chmurka.przy { max-width: none; padding: 9px 17px 13px; translate: 0 16px; }      /* na starcie stoi przy swojej rzeczy, obok kartki: miejsce liczy strona.js */
+:is(.z-gazetka, .rozglada) .chmurka { bottom: auto; top: 26px; }
+.chmurka.przy { max-width: none; padding: 9px 17px 13px; translate: 0 16px; }
 .chmurka.przy.jest { translate: 0 0; }
 .wzrost { position: absolute; left: 22px; bottom: 26px; display: flex; gap: 12px; margin: 0; }
 .wzrost[hidden] { display: none; }
 .wzrost button { background: var(--zolta); color: var(--ciemne); font-weight: 600; padding: 6px 14px 8px; min-height: 42px; }
 .wzrost button[hidden] { display: none; }
 .umie .podpowiedz { display: none; }
-
 @media (max-width: 860px) {
   #lancuszek { right: 2px; top: -46px; }
+  .salon:has(.esej.tu:not(.w-ksiazce)) #lancuszek { position: absolute; }
   .chmurka { bottom: 150px; font-size: 16px; }
   .wzrost { left: 12px; right: auto; bottom: 62px; flex-direction: column; }
   .wzrost button { font-size: 15.5px; padding: 6px 10px 8px; }
@@ -1489,29 +1270,25 @@ a.zrodlo:hover { color: var(--rdza); }
 }
 .zwykla #rozgladanie { display: none; }
 .bez-salonu .podpowiedz { display: none; }
-
 @media print {
   #rozgladanie { display: none !important; }
 }
-
-/* Drzwi: wejście na stronę. Otwierają się od razu z gotowych klatek (img/drzwi, robi je narzedzia/drzwi.js), a salon wczytuje się w tym czasie. Ok. dwóch sekund, raz na wizytę. */
 #drzwi { position: fixed; inset: 0; z-index: 20; display: none; overflow: hidden; background: #140c07; cursor: pointer; }
 .przed-drzwiami #drzwi { display: block; }
-.przed-drzwiami body > :not(#drzwi) { visibility: hidden !important; }      /* pod drzwiami nic się nie maluje, więc pierwsza klatka jest od razu */
-/* scenka ma zawsze wysokość okna, tak jak kamera w salonie: na szerszym ekranie widać więcej na boki */
+.przed-drzwiami body > :not(#drzwi) { visibility: hidden !important; }
 .scenka { position: absolute; left: 50%; top: 0; height: 100%; aspect-ratio: 2100 / 900; translate: -50% 0; transform-origin: 50% 46%; background: url(img/drzwi/poziom-tlo.png) 0 0 / 100% 100%; image-rendering: pixelated; }
 .pas { position: absolute; left: var(--pl); top: var(--pt); width: var(--pw); height: var(--ph); background: url(img/drzwi/poziom-pas.png) 0 0 / calc(var(--n) * 100%) 100%; image-rendering: pixelated; }
+.za-oknem { position: absolute; background-size: calc(var(--n) * 100%) 100%; image-rendering: pixelated; }
 .szyld { --dm: 42.9svh; position: absolute; left: 0; top: 0; width: calc(var(--dm) * .512); height: calc(var(--dm) * .168); transform-origin: 0 0; visibility: hidden; display: grid; place-items: center; background: linear-gradient(170deg, #f0cf74, #d9aa38 45%, #b98a2e); color: #28180f; box-shadow: 0 0 0 2px #28180f, inset 0 0 0 3px #d9aa38, inset 0 0 0 4.5px #8a6420; }
 .szyld b { font-size: calc(var(--dm) * .068); font-weight: 600; line-height: 1; letter-spacing: -.005em; white-space: nowrap; padding-bottom: .12em; }
 .szyld i { position: absolute; left: 50%; bottom: 100%; width: calc(var(--dm) * .3); height: calc(var(--dm) * .1); translate: -50% 0; background: linear-gradient(to top left, transparent calc(50% - 1.2px), #28180f calc(50% - 1.2px) calc(50% + 1.2px), transparent calc(50% + 1.2px)) 0 0 / 50% 100% no-repeat, linear-gradient(to top right, transparent calc(50% - 1.2px), #28180f calc(50% - 1.2px) calc(50% + 1.2px), transparent calc(50% + 1.2px)) 100% 0 / 50% 100% no-repeat; }
-/* przenikanie do salonu: drzwi znikają skokami, jak obraz w starej grze */
 .po-drzwiach #drzwi { display: block; pointer-events: none; background: none; animation: do-salonu .34s steps(6) forwards; }
 @keyframes do-salonu { to { opacity: 0; visibility: hidden; } }
-/* chwila po wejściu, zanim salon ożyje: ten sam widok jako nieruchomy kadr. W węższym oknie bukiet stoi inaczej, więc strona.js podaje tam swój kadr (--po-drzwiach) */
+.przed-drzwiami:not(.sa-drzwi) #drzwi > * { visibility: hidden !important; }
 .po-drzwiach.z-gazetka #scena { background: #161f19 var(--po-drzwiach, url(img/drzwi/salon-poziom.png)) 50% 0 / auto 100% no-repeat !important; }
 @media (max-aspect-ratio: 1/1) {
   .scenka { aspect-ratio: 642 / 846; background-image: url(img/drzwi/pion-tlo.png); }
   .pas { left: var(--ql); top: var(--qt); width: var(--qw); height: var(--qh); background-image: url(img/drzwi/pion-pas.png); }
   .szyld { --dm: 39.8svh; }
-  .po-drzwiach.z-gazetka #scena { background-image: url(img/drzwi/salon-pion.png) !important; }
+  .po-drzwiach.z-gazetka #scena { background-image: var(--po-drzwiach, url(img/drzwi/salon-pion.png)) !important; }
 }

@@ -3,8 +3,8 @@
   'use strict';
   const H = document.documentElement, $ = function (s, k) { return (k || document).querySelector(s); }, $$ = function (s, k) { return Array.from((k || document).querySelectorAll(s)); };
   const spij = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-  const spokoj = matchMedia('(prefers-reduced-motion: reduce)'), BAZA = new URL('.', document.currentScript.src).href;     // pliki leżą obok tego skryptu
-  const pamiec = { czytaj: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, zapisz: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { /* tryb prywatny */ } } };
+  const spokoj = matchMedia('(prefers-reduced-motion: reduce)'), BAZA = new URL('.', document.currentScript.src).href, WERSJA = new URL(document.currentScript.src).search;     // pliki leżą obok tego skryptu. Wersję (?v=...) dopisuje do adresów narzedzia/paczka.py
+  const zapas = {}, pamiec = { czytaj: function (k) { let v = null; try { v = localStorage.getItem(k); } catch (e) { /* zablokowana */ } return v === null && k in zapas ? zapas[k] : v; }, zapisz: function (k, v) { zapas[k] = String(v); try { localStorage.setItem(k, v); } catch (e) { /* tryb prywatny */ } } };      // gdy przeglądarka blokuje zapis, wybór działa do zamknięcia karty
   H.classList.add('js');
 
   // ------------------------------------------------------------ przełącznik wersji
@@ -29,7 +29,7 @@
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || !okno.showModal) return; e.preventDefault(); if (a.dataset.niesiona || stos.niesiona) return;
       if (stos.ma && ODB.indexOf(a) >= 0 && e.detail) { zdejmij(ODB.indexOf(a) < stos.n ? -1 : 1); return; }
-      zestaw = ODB.indexOf(a) >= 0 ? ODB : RAM.filter(function (x) { return x.closest('.sala') === a.closest('.sala') && !x.closest('.zlota') === !a.closest('.zlota'); }); wezDoReki(zestaw.indexOf(a));      // złotej ramy się nie przewija (D-152): otwiera się sama, a strzałki chodzą tylko po starszych spacerach
+      zestaw = ODB.indexOf(a) >= 0 ? ODB : RAM.filter(function (x) { return x.closest('.sala') === a.closest('.sala') && !x.closest('.zlota') === !a.closest('.zlota'); }); wezDoReki(zestaw.indexOf(a));      // złotej ramy się nie przewija: otwiera się sama, a strzałki chodzą tylko po starszych spacerach
     });
     a.addEventListener('dragstart', function (e) { e.preventDefault(); });
   });
@@ -87,31 +87,40 @@
   const NAZWY = { '': 'Janek Puchała' }; $$('.sala').forEach(function (s) { NAZWY[s.id] = $('h2', s).textContent.trim() + ' · Janek Puchała'; });
   let zeton = 0, tu = null, stacja = 'gazetka', skad = '', mamSalon = false, klik = false; const przewiniete = new Map();
   const S = function () { return window.Salon; };
-  const kadrStaly = function () { $('#scena').style.backgroundImage = 'url(' + BAZA + 'img/kadry/' + (stacja === 'wierzba' ? 'wejscie' : stacja) + (innerWidth < innerHeight ? '-pion' : '') + '.png)'; };
+  // nieruchome obrazy, na których widać okno, mają wersję na każdą porę roku: gazetka-lato.png, salon-pion-lato.png. Dopisek podaje pora.js, a zbuduj.py wpisuje, które wersje są na dysku. W święta, i gdy wersji pory nie ma, zostaje obraz bez dopisku
+  const KLATKI = JSON.parse(($('#klatki') || { textContent: '{}' }).textContent), PORA = window.Pora && (KLATKI.pory || []).indexOf(window.Pora.obraz) >= 0 ? window.Pora.obraz : '';
+  const kadrStaly = function () { const st = stacja === 'wierzba' ? 'wejscie' : stacja; $('#scena').style.backgroundImage = 'url(' + BAZA + 'img/kadry/' + st + (/^(gazetka|wejscie|naprzeciwko)$/.test(st) ? PORA : '') + (innerWidth < innerHeight ? '-pion' : '') + '.png)'; };
 
   function ustaw(s, st) {                       // przypina ostre rzeczy do ściany; gdy byłyby za małe do czytania, układa je jedna pod drugą
     const p = mamSalon ? S().plan(st) : null, N = st === 'naprzeciwko' && window.Naprzeciwko, kot = N ? N.ustaw(p) : !!p && innerWidth >= 861 && innerHeight >= 600 && innerWidth / innerHeight >= 1.2, esej = s.classList.contains('esej');      // blok naprzeciwko sam sprawdza, czy jego okna się mieszczą, także na telefonie
     s.classList.toggle('kotwica', kot); s.classList.toggle('plynie', !kot);
     s.style.setProperty('--x', (p ? p.x : innerWidth / 2) + 'px'); s.style.setProperty('--y', (p ? p.y : innerHeight * .78) + 'px'); if (p) s.style.setProperty('--m', p.m.toFixed(2) + 'px');
     if (s.id === 'wierzba' && window.Wierzba) window.Wierzba.uloz();
-    H.classList.toggle('stoi', esej ? H.classList.contains('kartkuje') : kot || st === 'teksty');
+    H.classList.toggle('stoi', esej ? H.classList.contains('kartkuje') : kot || st === 'teksty'); dalejCzeka();
   }
 
   let ks = null; const naKsiazke = function () { return !!window.Ksiazka && innerHeight >= 520 && pamiec.czytaj('czytanie') !== 'ciagiem'; };
-  function czytaj(s) {                          // esej otwiera się jak zin; na życzenie i na niskich ekranach jako zwykły, długi tekst
-    if (ks) { ks.zamknij(); ks = null; } H.classList.toggle('kartkuje', false);
-    if (s && s.classList.contains('esej') && naKsiazke()) { H.classList.add('kartkuje', 'stoi'); ks = window.Ksiazka.otworz(s, { spokoj: function () { return spokoj.matches; }, ciagiem: function () { pamiec.zapisz('czytanie', 'ciagiem'); czytaj(s); ustaw(s, stacja); scrollTo(0, 0); $('.jak-zin', s).focus(); } }); }
+  function czytaj(s, miejsce) {                 // esej otwiera się jak zin; na życzenie i na niskich ekranach jako zwykły, długi tekst
+    if (ks) { ks.zamknij(); ks = null; } H.classList.toggle('kartkuje', false); wTekscie = miejsce || 0;
+    if (s && s.classList.contains('esej') && naKsiazke()) { H.classList.add('kartkuje', 'stoi'); ks = window.Ksiazka.otworz(s, { miejsce: miejsce, spokoj: function () { return spokoj.matches; }, ciagiem: function () { pamiec.zapisz('czytanie', 'ciagiem'); czytaj(s); ustaw(s, stacja); scrollTo(0, 0); $('.jak-zin', s).focus(); } }); }
   }
+  // telefon obrócony w trakcie czytania: w poziomie książeczka nie mieści się na ekranie, więc jest długi tekst, a po powrocie do pionu znów książeczka. Zawsze w tym samym miejscu
+  let wTekscie = 0, szer = innerWidth; const tekst = function () { const g = $('.strona-zina > header', tu).getBoundingClientRect().bottom + scrollY; return [g - 24, $('.strona-zina > footer', tu).getBoundingClientRect().top + scrollY - g]; };      // miejsce w długim tekście od 0 do 1; gdzie tekst się zaczyna i ile ma pikseli
+  addEventListener('scroll', function () { if (!tu || ks || innerWidth !== szer || !tu.classList.contains('esej')) return; const q = tekst(); wTekscie = scrollY + innerHeight > document.documentElement.scrollHeight - 4 ? 1 : Math.max(0, Math.min(.999, (scrollY - q[0]) / q[1])); }, { passive: true });
+  function przeloz() { const zKsiazki = !!ks, m = zKsiazki ? ks.miejsce() : wTekscie; czytaj(tu, m); ustaw(tu, stacja); if (zKsiazki) { const q = tekst(); scrollTo(0, m ? q[0] + m * q[1] : 0); } }
+  // półka w tak wąskim oknie, że ziny się na niej nie mieszczą: kółko myszy przesuwa ją o jeden zin
+  const polka = $('#teksty .ziny'); let ostKolko = 0;
+  if (polka) sala('teksty').addEventListener('wheel', function (e) { if (e.ctrlKey || !tu || !tu.classList.contains('plynie') || Math.abs(e.deltaX) >= Math.abs(e.deltaY) || polka.scrollWidth <= polka.clientWidth + 2) return; e.preventDefault(); if (e.timeStamp - ostKolko < 220) return; ostKolko = e.timeStamp; const w = polka.firstElementChild.offsetWidth + 18; polka.scrollBy({ left: e.deltaY > 0 ? w : -w, behavior: spokoj.matches ? 'auto' : 'smooth' }); }, { passive: false });
   $$('.jak-zin').forEach(function (b) { b.addEventListener('click', function () { pamiec.zapisz('czytanie', 'zin'); if (tu) { czytaj(tu); const n = $('.naprzod', tu); if (n) n.focus(); } }); });
   function otworzTom() { const t = $('.tom'), w = $('.wieko', t); if (spokoj.matches || !w || !w.animate) return; t.classList.add('otwiera'); const a = w.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(0deg)', offset: .28 }, { transform: 'rotateY(-180deg)' }], { duration: 1050, easing: 'steps(13, end)', fill: 'both' }); a.onfinish = function () { t.classList.remove('otwiera'); a.cancel(); }; }
 
   const KOLEJ = ['co-u-mnie', 'teksty', 'okno', 'naprzeciwko', 'warsztat', 'praca', 'kontakt', 'o-mnie', 'slownik', 'ksiega', 'glosnik'].filter(sala), dal = $('.dalej-sale a');
-  function dalejCzeka() { const blok = tu && tu.id === 'naprzeciwko' && tu.classList.contains('kotwica'); dal.parentNode.classList.toggle('czeka', innerWidth < 861 && (blok ? window.Naprzeciwko.postep < .97 : document.documentElement.scrollHeight - innerHeight - scrollY > 80)); }      // na telefonie taśma pokazuje się na końcu sali, a nie na tekście; koniec bloku to ulica
+  function dalejCzeka() { const blok = tu && tu.id === 'naprzeciwko' && tu.classList.contains('kotwica'); dal.parentNode.classList.toggle('czeka', (innerWidth < 861 || !!tu && tu.classList.contains('plynie')) && (blok ? window.Naprzeciwko.postep < .97 : document.documentElement.scrollHeight - innerHeight - scrollY > 80)); }      // na telefonie i wszędzie, gdzie sala się przewija, taśma pokazuje się na jej końcu, a nie na tekście; koniec bloku to ulica
   addEventListener('scroll', dalejCzeka, { passive: true }); addEventListener('resize', dalejCzeka); addEventListener('przewija', dalejCzeka);
   function dalej(s) { if (s) dalejCzeka(); const i = s ? KOLEJ.indexOf(s.dataset.sala || s.id) : -1; dal.parentNode.classList.toggle('jest', i >= 0 && !s.classList.contains('esej')); if (i < 0) return; const n = KOLEJ[(i + 1) % KOLEJ.length]; dal.href = '#' + n; dal.textContent = (i === KOLEJ.length - 1 ? 'od początku: ' : 'dalej: ') + $('h2', document.getElementById(n)).textContent.trim() + ' →'; }
 
   async function trasa(o) {
-    const id = cel(), moj = ++zeton, s = sala(id), st = s ? (s.dataset.sala || id) : (id === 'pokoj' ? 'wejscie' : 'gazetka'), pierwsza = o && o.pierwsza, wstecz = !klik && !pierwsza; klik = false;
+    const id = cel(), moj = ++zeton, zin = tu && tu.classList.contains('esej') ? tu.id : '', s = sala(id), st = s ? (s.dataset.sala || id) : (id === 'pokoj' ? 'wejscie' : 'gazetka'), pierwsza = o && o.pierwsza, wstecz = !klik && !pierwsza; klik = false;
     if (!id && location.hash.length > 1) history.replaceState(null, '', location.pathname + location.search);
     if (id === 'wierzba' && !pierwsza) { const w = $('.wroc', s), k = H.classList.contains('z-gazetka'); w.setAttribute('href', k ? '#' : '#pokoj'); $('.dl', w).textContent = k ? ' do kartki' : ' do salonu'; }      // ze ściany z wierzbą wraca się tam, skąd się weszło
     dalej(null); schowajTabliczke(); $$('.rzecz.jest', poleZ).forEach(function (r) { r.classList.remove('jest'); }); document.title = NAZWY[id] || NAZWY['']; if (okno.open) okno.close();
@@ -122,8 +131,8 @@
       if (mamSalon) { const g = S().idz(st, { skok: pierwsza }); if (id !== '') await g; } else kadrStaly();
       if (moj !== zeton) return;
     }
-    if (id === 'pokoj') { wzrost(); if (mamSalon) { S().chodz(true); znaki(); } if (!pierwsza) { wraca = true; (skad === 'wierzba' && $('.rzecz[data-rzecz="rama"]', poleZ) || $('#mala')).focus({ preventScroll: true }); wraca = false; } }
-    else if (s) { s.classList.add('tu'); tu = s; ustaw(s, st); czytaj(s); dalej(s); requestAnimationFrame(dalejCzeka); if (id === 'slownik') { otworzTom(); $$('.haslo.wskazane').forEach(function (h) { h.classList.remove('wskazane'); }); if (haslo) { const h = document.getElementById(haslo); haslo = ''; h.classList.add('wskazane'); h.scrollIntoView({ block: 'center' }); } } if (id === 'co-u-mnie') ulozStos(); scrollTo(0, wstecz && przewiniete.get(id) || 0); if (!pierwsza) $('h2', s).focus({ preventScroll: true }); }
+    if (id === 'pokoj') { if (mamSalon && S().wysokosc() > 1.5) wzrost.kaczka = false; wzrost(); if (mamSalon) { S().chodz(true); znaki(); } if (!pierwsza) { wraca = true; (skad === 'wierzba' && $('.rzecz[data-rzecz="rama"]', poleZ) || $('#mala')).focus({ preventScroll: true }); wraca = false; } }
+    else if (s) { s.classList.add('tu'); tu = s; ustaw(s, st); czytaj(s); dalej(s); requestAnimationFrame(dalejCzeka); if (id === 'slownik') { otworzTom(); $$('.haslo.wskazane').forEach(function (h) { h.classList.remove('wskazane'); }); if (haslo) { const h = document.getElementById(haslo); haslo = ''; h.classList.add('wskazane'); h.scrollIntoView({ block: 'center' }); } } if (id === 'co-u-mnie') ulozStos(); scrollTo(0, wstecz && przewiniete.get(id) || 0); if (!pierwsza) (klawiatura && zin && $('.zin a[href="#' + zin + '"]', s) || $('h2', s)).focus({ preventScroll: true }); }
     else if (!pierwsza && skad) { const a = $('#gazetka .u-spis a[href="#' + skad + '"]'); if (a) a.focus({ preventScroll: true }); }
     if (id) skad = id === 'pokoj' ? id : st;
   }
@@ -137,7 +146,7 @@
       b.addEventListener('focus', function () { if (!wraca && b.matches(':focus-visible')) S().spojrz(k); }); b.addEventListener('click', function () { podejdz(k); }); poleZ.appendChild(b);
     });
     (function krok() {
-      if (!H.classList.contains('rozglada')) return;
+      if (!H.classList.contains('rozglada')) return; const kar = $('#mala').getBoundingClientRect(), nadKartka = kar.width ? kar.top - kar.height * .36 : Infinity;      // gdzie zaczyna się kaczka, która siedzi na złożonej kartce
       const f = $('.rzecz.jest', poleZ) || document.activeElement, r = f && f.dataset.rzecz && S().obrys(f.dataset.rzecz); if (r) f.style.transform = 'translate(' + Math.round(Math.max(12, Math.min(innerWidth - f.offsetWidth - 12, (r[0] + r[2] - f.offsetWidth) / 2))) + 'px,' + Math.round(Math.max(70, Math.min(innerHeight - 150, r[3] + 6))) + 'px)';
       const L = [], P = [];                       // czego nie widać, to czeka przy krawędzi ze strzałką
       zn.forEach(function (z) {
@@ -145,7 +154,7 @@
         z.a.classList.toggle('w-lewo', !ok && k < 0); z.a.classList.toggle('w-prawo', !ok && k >= 0);
         if (ok) z.a.style.transform = 'translate(' + Math.round(e.x) + 'px,' + Math.round(e.y) + 'px) translate(-50%,-50%)'; else (k < 0 ? L : P).push([Math.abs(k), z.a]);
       });
-      [L, P].forEach(function (T, s) { T.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (t, i) { t[1].style.transform = 'translate(' + (s ? innerWidth - 12 : 12) + 'px,' + Math.round(innerHeight * .3 + i * 42) + 'px)' + (s ? ' translate(-100%,0)' : ''); }); });
+      [L, P].forEach(function (T, s) { T.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (t, i) { const y = Math.round(innerHeight * .3 + i * 42); t[1].style.transform = 'translate(' + (!s ? 12 : y + 44 > nadKartka ? Math.round(kar.left) - 6 : innerWidth - 12) + 'px,' + y + 'px)' + (s ? ' translate(-100%,0)' : ''); }); });      // na telefonie trzymanym poziomo kartka sięga wysoko, więc znak staje obok niej, a nie pod spodem
       requestAnimationFrame(krok);
     })();
   }
@@ -181,8 +190,8 @@
   $('#scena').addEventListener('pointermove', function (e) { if (H.classList.contains('z-gazetka') && e.pointerType === 'mouse') wskaz(e, e.currentTarget); });
   $('#scena').addEventListener('click', function (e) { if (H.classList.contains('z-gazetka')) podejdz(wskaz(e, e.currentTarget), e); });
   let ciag = null, start0 = null;
-  pole.addEventListener('pointerdown', function (e) { if (e.target.closest('a, label')) return; ciag = [e.clientX, e.clientY]; start0 = ciag; pole.setPointerCapture(e.pointerId); });
-  pole.addEventListener('pointermove', function (e) { if (!ciag && e.pointerType === 'mouse' && !e.target.closest('a, label')) wskaz(e, pole); if (!ciag || !mamSalon) return; if (start0 && Math.hypot(e.clientX - start0[0], e.clientY - start0[1]) > 60) { H.classList.add('umie'); pamiec.zapisz('umie', '1'); } S().obroc(e.clientX - ciag[0], e.clientY - ciag[1]); ciag = [e.clientX, e.clientY]; });
+  pole.addEventListener('pointerdown', function (e) { if (e.target.closest('a, label, button')) return; ciag = [e.clientX, e.clientY]; start0 = ciag; pole.setPointerCapture(e.pointerId); });
+  pole.addEventListener('pointermove', function (e) { if (!ciag && e.pointerType === 'mouse' && !e.target.closest('a, label, button')) wskaz(e, pole); if (!ciag || !mamSalon) return; if (start0 && Math.hypot(e.clientX - start0[0], e.clientY - start0[1]) > 60) { H.classList.add('umie'); pamiec.zapisz('umie', '1'); } S().obroc(e.clientX - ciag[0], e.clientY - ciag[1]); ciag = [e.clientX, e.clientY]; });
   ['pointerup', 'pointercancel'].forEach(function (n) { pole.addEventListener(n, function (e) { const s0 = start0; ciag = start0 = null; if (n === 'pointerup' && s0 && Math.hypot(e.clientX - s0[0], e.clientY - s0[1]) < 7) podejdz(wskaz(e, pole), e); }); });
   function px() { H.style.setProperty('--px', Math.max(2, Math.min(5, S().piksel())) + 'px'); }
 
@@ -194,6 +203,7 @@
     addEventListener('pointerup', function () { if (!p) return; const n = p[2]; p = null; if (n) { li.style.zIndex = 1; setTimeout(function () { delete a.dataset.niesiona; }, 0); } });
   });
 
+  let klawiatura = false; ['keydown', 'pointerdown'].forEach(function (n) { addEventListener(n, function () { klawiatura = n === 'keydown'; }, true); });      // kto chodzi klawiaturą, po odłożeniu zina stoi na półce przy tym zinie
   addEventListener('hashchange', function () { trasa(); });
   addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href^="#"]')) klik = true; }, true);
   addEventListener('keydown', function (e) {
@@ -201,23 +211,26 @@
     if (e.key !== 'Escape' || okno.open) return; klik = true;
     if (tu) location.hash = $('.wroc', tu).hash; else if (location.hash) location.hash = '';
   });
-  addEventListener('resize', function () { if (tu) { ustaw(tu, stacja); if (ks) ks.uloz(); if (tu.id === 'co-u-mnie') ulozStos(); } if (mamSalon) px(); else if (H.classList.contains('bez-salonu')) kadrStaly(); });
+  let poObrocie = 0;
+  addEventListener('resize', function () { const obrocony = innerWidth !== szer, m = innerWidth + 'x' + innerHeight; szer = innerWidth; clearTimeout(poObrocie); poObrocie = setTimeout(function () { if (innerWidth + 'x' + innerHeight !== m) dispatchEvent(new Event('resize')); }, 450);      // w Chrome i w aplikacjach na iPhonie prawdziwe wymiary przychodzą po cichu, chwilę po zdarzeniu (WebKit 267545)
+    if (tu) { if (obrocony && tu.classList.contains('esej') && !!ks !== naKsiazke()) przeloz(); else { ustaw(tu, stacja); if (ks) ks.uloz(); } if (tu.id === 'co-u-mnie') ulozStos(); } if (mamSalon) px(); else if (H.classList.contains('bez-salonu')) kadrStaly(); });
   spokoj.addEventListener('change', function () { if (mamSalon) S().spokojnie(spokoj.matches); });
   addEventListener('beforeprint', function () { if (tu) { czytaj(null); tu.classList.remove('kotwica'); tu.classList.add('plynie'); H.classList.remove('stoi'); } }); addEventListener('afterprint', function () { if (tu) ustaw(tu, stacja); });
 
-  function skrypt(u) { return new Promise(function (ok, zle) { const s = document.createElement('script'); s.src = BAZA + u; s.async = false; s.onload = ok; s.onerror = function () { zle(new Error('nie wczytano ' + u)); }; document.head.appendChild(s); }); }
+  function skrypt(u) { return new Promise(function (ok, zle) { const s = document.createElement('script'); s.src = BAZA + u + WERSJA; s.async = false; s.onload = ok; s.onerror = function () { zle(new Error('nie wczytano ' + u)); }; document.head.appendChild(s); }); }
+  function bezSalonu() { H.classList.add('bez-salonu'); const k = $('#gazetka .u-salon'), w = sala('wierzba'); if (k && w) { k.setAttribute('href', '#wierzba'); $('b', k).textContent = $('h2', w).textContent.trim().toLowerCase(); } }      // bez 3D po salonie się nie chodzi, więc kanapa na kartce prowadzi do wierzby, która na niej stoi
   async function wlaczSalon(poCzym) {
     const pliki = ['three.min.js', 'tekstury.js', 'miniatury.js', 'salon.js'];
     if (poCzym) {                                // drzwi się otwierają: pliki tylko się pobierają. Uruchomienie salonu blokuje przeglądarkę, więc czeka, aż kartka się rozłoży
-      pliki.forEach(function (u) { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = BAZA + u; document.head.appendChild(l); });
+      pliki.forEach(function (u) { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = BAZA + u + WERSJA; document.head.appendChild(l); });
       await poCzym; await spij(900);
     }
     if (!document.createElement('canvas').getContext('webgl2')) throw new Error('brak WebGL2');
-    await Promise.all(pliki.map(skrypt));
-    await S().start($('#scena canvas'), { spokoj: spokoj.matches, podlane: +pamiec.czytaj('podlane') || 0, bukiet: JSON.parse($('#bukiet').textContent), ciemno: H.classList.contains('zgaszone'), naWolno: function () { mamSalon = false; H.classList.remove('gotowy'); H.classList.add('bez-salonu'); kadrStaly(); if (tu) ustaw(tu, stacja); }, zrzut: /[?&]zrzut/.test(location.search),
+    await Promise.all(pliki.map(skrypt)); const zgaszone = H.classList.contains('zgaszone');
+    await S().start($('#scena canvas'), { spokoj: spokoj.matches, podlane: +pamiec.czytaj('podlane') || 0, bukiet: JSON.parse($('#bukiet').textContent), ciemno: zgaszone, naWolno: function () { mamSalon = false; H.classList.remove('gotowy'); bezSalonu(); kadrStaly(); if (tu) ustaw(tu, stacja); }, zrzut: /[?&]zrzut/.test(location.search),
       naUtrate: function () { mamSalon = false; H.classList.remove('gotowy'); kadrStaly(); if (tu) ustaw(tu, stacja); },
-      naPowrot: function () { mamSalon = true; H.classList.add('gotowy'); S().idz(stacja, { skok: true }); if (tu) ustaw(tu, stacja); } });
-    mamSalon = true; px(); S().naZmiane(function () { if (tu) ustaw(tu, stacja); });
+      naPowrot: function () { mamSalon = true; H.classList.add('gotowy'); S().idz(stacja, { skok: true }); if (stacja === 'wejscie') { S().chodz(true); znaki(); } if (tu) ustaw(tu, stacja); } });
+    mamSalon = true; if (H.classList.contains('zgaszone') !== zgaszone) S().swiatla(zgaszone); px(); S().naZmiane(function () { if (tu) ustaw(tu, stacja); });
   }
   // drzwi: widać je i od razu się otwierają, krok do środka i jest strona. Salon doczytuje się w tym czasie, nic na niego nie czeka
   function naRogi(w, h, r) {                     // przekształcenie, które kładzie prostokąt w x h na cztery rogi (tabliczka jedzie razem ze skrzydłem)
@@ -227,16 +240,17 @@
   }
   async function wejsciePrzezDrzwi() {
     try { sessionStorage.setItem('przez-drzwi', '1'); } catch (e) { /* tryb prywatny */ }
-    const D = $('#drzwi'), sc = $('.scenka', D), pas = $('.pas', D), sz = $('.szyld', D), pion = innerWidth <= innerHeight, n = pion ? 'pion' : 'poziom', R = JSON.parse($('#klatki').textContent)[n], N = R.length;
-    const obraz = function (f) { const i = new Image(); i.src = BAZA + 'img/drzwi/' + f; return i.decode().catch(Boolean); }, a = innerWidth / innerHeight; let koniec = false, przerwij = null; const stop = function (e) { if (e.type === 'keydown' && /^(Shift|Control|Alt|Meta|Tab)$/.test(e.key)) return; koniec = true; if (przerwij) przerwij(); }; const po = 'salon-' + (a > 1.7 || pion ? n : a < 1.46 ? 'waski' : 'sredni') + '.png'; obraz(po).then(function (zle) { if (!zle) H.style.setProperty('--po-drzwiach', 'url("' + BAZA + 'img/drzwi/' + po + '")'); });      // te same progi co postawBukiet() w salon.js: bez tego bukiet przeskoczyłby, gdy salon ożywa
+    const D = $('#drzwi'), sc = $('.scenka', D), pas = $('.pas', D), sz = $('.szyld', D), pion = innerWidth <= innerHeight, n = pion ? 'pion' : 'poziom', R = KLATKI[n], N = R.length, zaOknem = PORA && ((KLATKI.okno || {})[n] || {})[PORA];
+    const obraz = function (f) { const i = new Image(); i.src = BAZA + 'img/drzwi/' + f; return i.decode().catch(Boolean); }, a = innerWidth / innerHeight; let koniec = false, przerwij = null; const stop = function (e) { if (e.type === 'keydown' && /^(Shift|Control|Alt|Meta|Tab)$/.test(e.key)) return; koniec = true; if (przerwij) przerwij(); }; const po = 'salon-' + (a > 1.7 || pion ? n : a < 1.46 ? 'waski' : 'sredni') + PORA + '.png'; obraz(po).then(function (zle) { if (!zle) H.style.setProperty('--po-drzwiach', 'url("' + BAZA + 'img/drzwi/' + po + '")'); });      // te same progi co postawBukiet() w salon.js: bez tego bukiet przeskoczyłby, gdy salon ożywa
+    let widok = null; const okno = zaOknem ? obraz('okno-' + n + PORA + '.png').then(function (zle) { if (zle) return; widok = document.createElement('div'); widok.className = 'za-oknem'; widok.style.cssText = 'left:' + zaOknem[0] + '%;top:' + zaOknem[1] + '%;width:' + zaOknem[2] + '%;height:' + zaOknem[3] + '%;background-image:url("' + BAZA + 'img/drzwi/okno-' + n + PORA + '.png")'; pas.append(widok); }) : null;      // przez otwarte drzwi widać okno w głębi pokoju: poza świętami leży na nim łatka z właściwą porą
     ['click', 'wheel', 'touchmove'].forEach(function (t) { D.addEventListener(t, stop, { passive: true }); }); addEventListener('keydown', stop);
-    await Promise.race([Promise.all([obraz(n + '-tlo.png'), obraz(n + '-pas.png')]), spij(1500)]);
+    await Promise.race([Promise.all([obraz(n + '-tlo.png'), obraz(n + '-pas.png'), okno]), spij(1500)]);
     const HOLD = 100, OTW = 1300, KROK = 1150, start = HOLD + OTW * .62, KL = OTW / N; let w = 0, h = 0;      // tempo wejścia w milisekundach: chwila bez ruchu, otwieranie, krok do środka
     await new Promise(function (ok) {
       setTimeout(ok, 4000);                      // bezpiecznik: nikt nie utknie przed drzwiami, nawet gdy przeglądarka stoi
       przerwij = ok; let t = 0, przed = 0; (function klatka() {      // zegar liczy pokazane klatki: gdy przeglądarka się zatnie, drzwi czekają, zamiast przeskoczyć
         const teraz = performance.now(); t += przed ? Math.min(34, teraz - przed) : 0; przed = teraz; const i = Math.max(0, Math.min(N - 1, Math.floor((t - HOLD) / KL))), f = Math.max(0, Math.min(1, (t - start) / KROK)), z = 1 + Math.pow(f, 2.1) * 3.6;
-        const H1 = innerHeight; w = w || sz.offsetWidth; h = h || sz.offsetHeight; pas.style.backgroundPosition = (i / (N - 1) * 100) + '% 0'; if (f > 0) sc.style.transform = 'scale(' + z.toFixed(3) + ')';
+        const H1 = innerHeight; w = w || sz.offsetWidth; h = h || sz.offsetHeight; pas.style.backgroundPosition = (i / (N - 1) * 100) + '% 0'; if (widok) widok.style.backgroundPosition = pas.style.backgroundPosition; if (f > 0) sc.style.transform = 'scale(' + z.toFixed(3) + ')';
         sz.style.transform = naRogi(w, h, R[i].map(function (p) { return [p[0] * H1 * z + innerWidth / 2, ((p[1] - .46) * z + .46) * H1]; })); sz.style.visibility = 'visible';      // tabliczka jedzie ze skrzydłem do końca
         if (koniec || f >= .8) ok(); if (!koniec && f < 1) requestAnimationFrame(klatka);      // ostatni kawałek kroku widać już przez przenikanie do salonu
       })();
@@ -247,7 +261,7 @@
   (async function () {                            // najpierw treść, salon wyostrza się za nią
     const id = cel(), przezDrzwi = !id && H.classList.contains('przed-drzwiami'); if (!id) { H.classList.add('stoi'); if (!przezDrzwi) H.classList.add('z-gazetka'); if (location.hash.length > 1) history.replaceState(null, '', location.pathname + location.search); }
     const wejscie = przezDrzwi ? wejsciePrzezDrzwi() : null;
-    const salon = wlaczSalon(wejscie).catch(function (e) { console.warn('Salon się nie włączył, zostają nieruchome kadry.', e); H.classList.add('bez-salonu'); });
+    const salon = wlaczSalon(wejscie).catch(function (e) { console.warn('Salon się nie włączył, zostają nieruchome kadry.', e); bezSalonu(); });
     if (id) { await Promise.race([salon, spij(1400)]); await trasa({ pierwsza: true }); }
     if (wejscie) { await wejscie; await salon; H.classList.remove('laduje'); if (!mamSalon) { kadrStaly(); H.classList.remove('po-drzwiach'); return; } S().idz(stacja, { skok: true }); if (stacja === 'wejscie') { S().chodz(true); znaki(); } if (tu) ustaw(tu, stacja); await new Promise(requestAnimationFrame); H.classList.add('gotowy'); H.classList.remove('po-drzwiach'); px(); return; }
     await salon; H.classList.remove('laduje');

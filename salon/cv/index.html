@@ -7,7 +7,12 @@
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAABoCAYAAAAdHLWhAAABvklEQVR42u3aMS8DcRwG4DtEwmKwMDAZGgODxSgSWxMjiYHB1sQHkApmm6QfwOAb9AMYLQaLdK6BxWAhkQij3EXCuf9dr+d5Nkl7mnvz+7359xpFAAAAAEAZ4tAXXG41P/K8/7bTjcXyZcQtEBAC0kGFdY5OMkECQkA6KFTnPHRvEn/PNld0kgkSEALi2w56vdvNdI5Z7TyV+gGdgxAQAqqtsaxvuG5ND7STTBACQkD16aCJxYu4ys+DTBACQkCR50ED6iTfxSEgBKSDfuv9pR+0g0Yn52vVQY2ZqcT96T0+xybIikNAkedBf3K4sZDYqUeb6//6hqY7xgRZcQiIcOegdOcUbWlrb6hu6En7LNPrnYOsOASkg6rTQcPWOVk76afOMUFWHALSQeV1UNbOaTTmS71BvV4/6PW299s6yIpDQERhngcVLWvn7Jy/ZXr95cF4pv8fupNMkBWHgJyDomC/SXAOynfuMUFWHALSQeV10rA//8nbMSbIikNAOqg46U7SOSbIikNAlNVBed2friU6bO74Kq7S9UyQFYeAiGrzm4R0R1TteiYIAQmI+nSQzjFBAkJAAAAAAAAAUEufSYZpin1N3bwAAAAASUVORK5CYII=" type="image/png">
 <title>CV · Janek Puchała</title>
 <meta name="description" content="Janek Puchała, Creative Technologist, Kraków. Product Manager at TrueLoyal, ex UX/UI designer.">
-<!-- Layout after briana.design/cv (D-39, D-40), colours: "zieleń". Content from Janek's LinkedIn, 16.12.2026. Code written from scratch. -->
+<link rel="canonical" href="https://janekpuchala.pl/salon/cv/">
+<meta property="og:title" content="CV · Janek Puchała">
+<meta property="og:description" content="Janek Puchała, Creative Technologist, Kraków. Product Manager at TrueLoyal, ex UX/UI designer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://janekpuchala.pl/salon/cv/">
+<meta property="og:image" content="https://janekpuchala.pl/salon/img/salon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
@@ -30,16 +35,18 @@
   .pasek { max-width: 1180px; margin: 0 auto; padding: 26px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .logo { font: 400 36px/36px var(--serif); letter-spacing: -.025em; text-decoration: none; color: var(--naglowek); }
   nav { display: flex; gap: 28px; }
-  nav a { text-decoration: none; opacity: .7; }
+  nav a { text-decoration: none; opacity: .7; padding: 14px 6px; margin: -14px -6px; }
   nav a:hover { opacity: 1; }
 
   main { max-width: 992px; margin: 0 auto; padding: 72px 24px 0; }
   .glowa { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
   h1 { margin: 0 0 14px; font: 400 60px/1.05 var(--serif); letter-spacing: -.01em; color: var(--naglowek); }
   .podtytul { margin: 0; color: var(--szary); }
-  .pdf { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid color-mix(in srgb, var(--tusz) 40%, transparent); border-radius: 999px; background: none; color: color-mix(in srgb, var(--tusz) 80%, transparent); text-decoration: none; transition: border-color .2s, color .2s; white-space: nowrap; }
+  .podtytul a { padding-block: 12px; }
+  .pdf { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid color-mix(in srgb, var(--tusz) 40%, transparent); border-radius: 999px; background: none; color: color-mix(in srgb, var(--tusz) 80%, transparent); text-decoration: none; transition: border-color .2s, color .2s; white-space: nowrap; }
   .pdf:hover { border-color: color-mix(in srgb, var(--tusz) 70%, transparent); color: var(--tusz); }
   .pdf svg { width: 16px; height: 16px; }
+  .pdf::after { content: ""; position: absolute; inset: -6px 0; }
 
   section { padding-top: 24px; border-top: 1px solid var(--linia); margin-top: 64px; }
   main > section:first-of-type { margin-top: 0; border-top: 0; padding-top: 0; }

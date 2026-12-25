@@ -3,11 +3,12 @@
    Po naszej stronie, na ramie okna, wisi mosiężna kaseta jak w starej windzie: bęben z numerem piętra i dwa guziki ze strzałkami. Świeci ta, w którą stronę jest jeszcze coś do zobaczenia.
    Zanim ktokolwiek przewinie, winda sama rusza o pół piętra w dół i wraca, a strzałka mruga.
    Wybiera go klasa „znak-winda” na #naprzeciwko albo adres index.html?znak=winda#naprzeciwko. Style: sale/naprzeciwko/znak-winda.css, słowa dla czytnika ekranu: tresc/strona.txt, dział [na warsztacie]. Co woła ten plik i kiedy, mówi opis na górze naprzeciwko.js.
+   Kto jedzie, zależy też od pory roku: plik pory dokłada pasażerów polem winda, a ktoś z psem jest w kabinie ubrany tak samo jak na ulicy (pole pieszy; opis na górze pora.js). Choinka jeździ tylko w święta.
    Miara jazdy to piętra liczone od góry: 0 to dziesiąte, 10 to parter, ułamek znaczy, że kabina jest w drodze. */
 (function () {
   'use strict';
   const N = window.Naprzeciwko; if (!N) return;
-  const { p, raster, obrazek, blask, spij, spokoj } = N.pedzel, sala = document.getElementById('naprzeciwko'), tu = () => sala.classList.contains('tu') && sala.classList.contains('kotwica');
+  const { p, raster, obrazek, blask, spij, spokoj } = N.pedzel, C = N.pedzel.K, sala = document.getElementById('naprzeciwko'), tu = () => sala.classList.contains('tu') && sala.classList.contains('kotwica');
   const OW = 44, PIETER = 10, KAB = 27, teraz = () => performance.now(), miedzy = (v, a, b) => Math.max(a, Math.min(b, v)), losowo = (a, b) => a + Math.random() * (b - a), plotno = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }, pedzel = c => c.getContext('2d', { willReadFrequently: true });      // bez karty graficznej, tak jak reszta bloku: inaczej pierwsze zjechanie na dół zacina się na czytaniu z niej
   const ziarno = z => () => (z = (z * 1664525 + 1013904223) >>> 0) / 4294967296;      // ten sam los przy każdym odświeżeniu: blok i blacha nie zmieniają się między wizytami
   let U = null, K = null;                        // układ bloku i klatka w nim: x i w razem z krawędziami, sr środek, gora i dol: gdzie luksfery się kończą, lewo i prawo: ile muru jest do sąsiednich okien
@@ -44,11 +45,11 @@
   let SZYBY = {}; const SZKLO = 'defghijkl';
   function szyby(j, sw) {
     const kl = j + ':' + sw; if (SZYBY[kl]) return SZYBY[kl]; const P = U.pietro, R = Math.floor((P - 3) / 4), D = P - 4 * R, n = (K.w - 2) / 4, c = SZYBY[kl] = plotno(K.w, P), g = pedzel(c), los = ziarno(j * 97 + 5);
-    p(g, sw ? 'd' : '#0b1122', 0, 0, K.w, P); p(g, '#24417a', 0, 0, K.w, 1); p(g, 'w', 0, 1, K.w, D - 2);
+    p(g, sw ? 'd' : '#0b1122', 0, 0, K.w, P); p(g, '#24417a', 0, 0, K.w, 1); p(g, C.w, 0, 1, K.w, D - 2);
     for (let r = 0; r < R; r++) for (let i = 0; i < n; i++) {
       const h = Math.floor(r * 2 / R), f = r * 2 / R - h, schod = Math.abs(i - ((h + j) % 2 ? f : 1 - f) * (n - 1)) < .51, x = 1 + i * 4, y = D + r * 4, q = los();
       if (sw) { const s = miedzy(Math.round((1.08 - Math.hypot((i - (n - 1) / 2) * 4.4, r * 4) / P - (schod ? .4 : 0)) * 8 - (sw === 1 ? 3 : 0) + (q > .88 ? -1 : 0)), 0, 8); p(g, SZKLO[s], x, y, 3, 3); p(g, SZKLO[Math.min(8, s + 1)], x, y); p(g, SZKLO[Math.max(0, s - 1)], x + 2, y + 2); }
-      else { p(g, 'w', x, y, 3, 3); if (q > .72) p(g, 'x', x, y); }
+      else { p(g, C.w, x, y, 3, 3); if (q > .72) p(g, C.x, x, y); }
     }
     if (!sw) p(g, 'q', 2 + 4 * (n - 1), D + 4 * (R - 5) + 1); p(g, '#2b4270', 0, D, 1, P - D); p(g, '#0a0f1c', K.w - 1, 0, 1, P); return c;
   }
@@ -65,7 +66,8 @@
     wozek: [obrazek('..HHH.......', '.HHHHH......', '..DiD.......', '..iib....66.', '..CCC....6l.', '.CCCCC..6l..', '.CCCCC.IlIlI', '.CCCiibbIlIl', '.CCCCC.IlIlI', '.CCCCC.lIlIl', '.CCCCC.IlIlI', '..b..b.lIlIl', '..b..b.b...b', '..bb.bb.bb..')],
     sasiedzi: [obrazek('..bbb.......', '..bbb.......', '..bii..uuu..', '..iii..uuu..', '...w...iib..', '.wwww..iii..', '.wwww..EEE..', 'wwwww.EEEEE.', 'wwwww.EEEEE.', 'wiwww.EEEEi.', 'wwwww.EEEEE.', '.wwww.EEEEE.', '.wwww..E.E..', '.b..b..b.b..', '.b..b..b.b..', '.bb.bb.bb.bb'), obrazek('..bbb.......', '..bbb.......', '..iib..uuu..', '..iii..uuu..', '...w...bii..', '.wwww..iii..', '.wwww..EEE..', 'wwwww.EEEEE.', 'wwwww.EEEEE.', 'wiwww.EEEEi.', 'wwwww.EEEEE.', '.wwww.EEEEE.', '.wwww..E.E..', '.b..b..b.b..', '.b..b..b.b..', '.bb.bb.bb.bb')],
   };
-  const NA_DOL = ['pies', 'obraz', 'sasiedzi'], DO_GORY = ['choinka', 'wozek', 'roslina'];      // kto zjeżdża, a kto wraca. Każdy wysiada na końcu trasy, więc każda jazda to ktoś inny
+  const NOC = N.noc || {}, PASAZEROWIE = NOC.winda || {}, NA_DOL = ['pies'].concat(Object.keys(PASAZEROWIE.naDol || {}), 'obraz', 'sasiedzi'), DO_GORY = (N.pora.swieta ? ['choinka'] : []).concat(Object.keys(PASAZEROWIE.doGory || {}), 'wozek', 'roslina');      // kto zjeżdża, a kto wraca. Każdy wysiada na końcu trasy, więc każda jazda to ktoś inny. Pora roku dokłada swoich
+  Object.assign(LUDZIE, PASAZEROWIE.naDol, PASAZEROWIE.doGory); if (NOC.pieszy && NOC.pieszy.winda) LUDZIE.pies = NOC.pieszy.winda;      // kto wyprowadza psa, jest ubrany tak samo jak potem na ulicy
   const ktos = { kto: 'pies', x: 0, hop: 0, kl: 0, dokad: PIETER, etap: '', t: 0, nr: [1, 0] };      // x: ile kroków od swojego miejsca, hop: podskok, kl: klatka ruchu, dokad: gdzie wysiada, etap: wysiada, pusto albo wsiada
 
   function kabina(g, y) {                        // y: na czym stoi. U góry jasny laminat, pod poręczą boazeria, na suficie mleczna lampa
@@ -88,7 +90,7 @@
     if (X0 >= K.x + K.w + 8 || X1 <= K.x - 8 || Y0 >= K.dol || Y1 <= K.gora) return; const J = []; for (let j = 0; j <= PIETER; j++) if (strop(j) < Y1 && strop(j) + U.pietro > Y0) J.push(j); J.forEach(j => { if (L[j].sw === 2) poswiata(g, j); });
     g.save(); g.beginPath(); g.rect(K.x, K.gora, K.w, K.dol - K.gora); g.clip(); J.forEach(j => g.drawImage(szyby(j, L[j].sw), K.x, strop(j)));
     [K.x + 4, K.x + K.w - 6].forEach(x => p(g, '0', x, K.gora, 1, y - KAB - K.gora)); kabina(g, y);      // liny biegną w fugach, więc nie przecinają luksferów
-    J.forEach(j => { const Y = strop(j); p(g, L[j].sw ? '#5b6c98' : '#24417a', K.x, Y, K.w, 1); p(g, 'w', K.x, Y + 1, K.w, 1); p(g, '#0a0f1c', K.x, Y + 2, K.w, 1); }); g.restore();      // stropy są przed kabiną, więc winda jedzie za szkłem, a nie po murze
+    J.forEach(j => { const Y = strop(j); p(g, L[j].sw ? '#5b6c98' : '#24417a', K.x, Y, K.w, 1); p(g, C.w, K.x, Y + 1, K.w, 1); p(g, '#0a0f1c', K.x, Y + 2, K.w, 1); }); g.restore();      // stropy są przed kabiną, więc winda jedzie za szkłem, a nie po murze
   }
 
   // ------------------------------------------------------------ jazda: gdy przewijasz, kabina trzyma się miejsca, na które patrzysz. Gdy blok stanie, dojeżdża do najbliższego piętra w tę samą stronę
@@ -113,7 +115,7 @@
   }
   const holOdNowa = () => N.odmaluj(U.wejscie.x + 10, U.wejscie.y + 8, 14, 34), kabinaOdNowa = () => { const y = podloga(v()); if (y < U.grunt - 20) N.odmaluj(K.x, y - KAB, K.w, KAB); else holOdNowa(); };
   function pasazer(t, w, stoi) {                 // na końcu trasy ktoś wysiada, a po chwili wsiada ktoś inny. Kto wyprowadza psa, wychodzi prosto w śnieg
-    const o = ktos, nast = () => { const d = w === PIETER, T = d ? DO_GORY : NA_DOL, i = d ? 1 : 0; do o.kto = T[o.nr[i]++ % T.length]; while (o.kto === 'choinka' && !U.zima); o.dokad = d ? 0 : PIETER; };
+    const o = ktos, nast = () => { const d = w === PIETER, T = d ? DO_GORY : NA_DOL, i = d ? 1 : 0; o.kto = T[o.nr[i]++ % T.length]; o.dokad = d ? 0 : PIETER; };
     if (N.ktos.x === null) N.ktos.kiedy = Infinity;
     if (!stoi) { if (o.etap) { if (!o.kto) nast(); o.x = 0; o.etap = ''; kabinaOdNowa(); } return; }      // winda rusza: kto miał wsiąść, już jest w środku
     if (!o.etap) { if (w === o.dokad && t - stoiOd > 900 && (w !== PIETER || drzwi === 2)) { o.etap = 'wysiada'; o.t = t; } return; } if (t < o.t) return;
@@ -204,7 +206,7 @@
   function uloz(U1, M) {                         // kaseta wisi na drewnianej ramie po prawej, a na telefonie przy prawym brzegu, pod kciukiem
     U = U1; K = U.klatka; if (!K) { if (kas) kas.el.remove(); return; } if (!kas) zbudujKasete(); if (!kas.el.parentNode) M.naSzybie.append(kas.el); const X = U.px, dpr = devicePixelRatio || 1, c = Math.max(1, Math.round(1.2 * dpr)) / dpr, w = Math.round(miedzy(U.pion ? 16.7 * X : 23 * X, 50, U.pion ? 84 : 108) / c), q = w / 100, j = q * c;
     const G = U.pion ? { r: 35, okno: [13, 27, 74, 47], guziki: [119, 206], sruby: [[50, 13.5, .5], [50, 260.5, 2.1]], H: 274 } : { r: 27, okno: [18, 28, 64, 45], guziki: [111, 180], sruby: [[50, 14, .5], [50, 229, 2.1]], H: 243 }, h = Math.round(G.H * q), e = kas.el, st = (n, o) => Object.assign(n.style, o), P = v => Math.round(v * dpr) / dpr + 'px';
-    e.querySelectorAll('canvas:not(.beben)').forEach(n => n.remove()); e.prepend(...blacha(w, h, q, G)); st(e, { width: w * c + 'px', height: h * c + 'px', left: P(U.pion ? innerWidth - w * c - 2 : Math.round(U.glowna.b) * X + (33 * X - w * c) / 2), top: P(U.pion ? innerHeight - h * c - 66 : miedzy(innerHeight * .5 - h * c * .42, 112, innerHeight - h * c - 84)) });
+    e.querySelectorAll('canvas:not(.beben)').forEach(n => n.remove()); e.prepend(...blacha(w, h, q, G)); st(e, { width: w * c + 'px', height: h * c + 'px', left: P(U.pion ? innerWidth - w * c - 2 : Math.min(innerWidth - w * c - 8, Math.round(U.glowna.b) * X + (33 * X - w * c) / 2)), top: P(U.pion ? innerHeight - h * c - 66 : miedzy(innerHeight * .5 - h * c * .42, 112, innerHeight - h * c - 84)) });
     const [ox, oy, ow, oh] = G.okno, m = 3, b = kas.beben; b.width = Math.round((ow - 2 * m) * j * dpr); b.height = Math.round((oh - 2 * m) * j * dpr); st(b, { left: P((ox + m) * j), top: P((oy + m) * j), width: b.width / dpr + 'px', height: b.height / dpr + 'px' }); nawinTasme(); document.fonts.ready.then(() => { if (!kas) return; nawinTasme(); obrocBeben(Math.max(0, kas.n)); });      // krój może dojechać później
     const D = Math.round(2 * G.r * q); kas.guziki.forEach((b, i) => { b.prepend(bakelit(D, false), bakelit(D, true)); st(b, { width: D * c + 'px', height: D * c + 'px', left: P(50 * j - D * c / 2), top: P(G.guziki[i] * j - D * c / 2) }); }); kas.n = -1; krok(teraz());
   }

@@ -5,13 +5,15 @@
 
    MIARY. Jednostka to piksel salonu (uklad.px pikseli CSS). x liczy się od lewego brzegu ekranu, y od góry ekranu, gdy blok stoi na samej górze. Przy przewinięciu s rzecz z y bloku widać na ekranie w y - s.
    Naprzeciwko.uklad: w, h (ekran), wys (cały blok z ulicą), zakres (wys - h, największe s), dach, y0 (góra pierwszego rzędu okien), pietro (wysokość piętra), pieter (ile ich jest nad parterem), grunt (poziom chodnika), uciety (który rząd okien ucina na starcie dolny brzeg ekranu),
-     glowna i boczna (szyby naszego okna: a i b to brzegi, d dół), okna [{ x, y, w, rz: który rząd od góry, sz: która szyba, pr: projekt, kot, jasne, typ }], szczeliny [{ x, w }] między oknami w dużej szybie, wejscie { x, y, w, h }, lampy [[x, y]], zima.
+     glowna i boczna (szyby naszego okna: a i b to brzegi, d dół), okna [{ x, y, w, rz: który rząd od góry, sz: która szyba, pr: projekt, kot, jasne, typ }], szczeliny [{ x, w }] między oknami w dużej szybie, wejscie { x, y, w, h }, lampy [[x, y]], przed [x, y]: miejsce na rzecz przy drzwiach, pora: jej nazwa, zima: leży śnieg, swieta: stoi choinka.
+
+   PORA ROKU. Jaka jest, liczy publikacja/pora.js, a jak wygląda, mówi publikacja/noce.js razem z plikiem pory (NOC niżej). Ten plik ma tylko zaczepy: zaczep(funkcja pory, argumenty, to, co było). Niebieskie kolory zapisane jako #... to kolory nocy i pora je przemalowuje, a litery palety zostają zawsze takie same.
 
    PRZEWIJANIE. Naprzeciwko.przewin(postep, { skok }): od 0 (dach) do 1 (ulica), skok znaczy od razu, bez jazdy. przewinO(piksele, { skok }): o tyle w dół, ujemne w górę. doPietra(n, { skok }): 10 to dach, 0 ulica.
    Naprzeciwko.postep (0 do 1), .pietro (10 do 0), .s (piksele): gdzie jest teraz. .przewijal: czy ktoś już sam przewijał; #naprzeciwko ma wtedy klasę „przewijal”, a w trakcie jazdy „jedzie”.
    Zdarzenie „przewija” na #naprzeciwko (słychać je też na window): przy każdym przesunięciu, w tej samej klatce co obraz, i jeszcze raz, gdy blok stanie. detail: { s (na końcach o parę pikseli za daleko, bo blok się ugina), postep, pietro, rusza, przewijal }.
 
-   ZNAK PRZEWIJANIA wybiera klasa na #naprzeciwko, teraz „znak-winda” (D-158). Bez klasy znaku nie ma, co widać też pod adresem index.html?znak=#naprzeciwko. Odrzucone znaki, kaczka w koszyku i neon, leżą na gałęziach proba-okna i okna-neon.
+   ZNAK PRZEWIJANIA wybiera klasa na #naprzeciwko, teraz „znak-winda”. Bez klasy znaku nie ma, co widać też pod adresem index.html?znak=#naprzeciwko.
    Znak to osobny plik publikacja/znak-<nazwa>.js, który sam się wczytuje, gdy jest wybrany, a jego style leżą w sale/naprzeciwko/znak-<nazwa>.css. W pliku: Naprzeciwko.znak('winda', { ... }), każda funkcja jest dowolna:
      uklad(U)          zanim ktokolwiek zamieszka: znak może przesunąć okna i drzwi, żeby zrobić sobie miejsce (U.okna, U.rzedy, U.wejscie, U.szczeliny)
      fasada(g, U, x, y, w, h)  to, co się rusza w samym bloku: przed oknami, a za latarniami, przechodniami i tramwajem. Woła się jak rysuj(), a x, y, w, h to odmalowywany kawałek
@@ -34,7 +36,15 @@ window.Naprzeciwko = (function () {
     + 'm#4a180f n#762814 o#a03d1b p#c65a28 q#e38140 r#f2aa62 s#a87a22 t#d9aa38 u#f7d65f v#10172b w#1d3157 x#2b569c y#5688c4 z#9dbfd6 A#34342f B#5f5b52 C#918b7d D#c8c1b0 E#e58a9d F#5fb9cf G#8fd0e0 H#8b2430 I#d04a3c').split(' ').forEach(x => { K[x[0]] = x.slice(1); });
   const plotnoN = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
   const pedzel = c => c.getContext('2d', { willReadFrequently: true });      // malowanie bez karty graficznej: tysiące małych prostokątów idą wtedy od razu, a nie zacinają pierwszej klatki
-  const p = (g, k, x, y, w, h) => { g.fillStyle = K[k] || k; g.fillRect(x, y, w === undefined ? 1 : w, h === undefined ? 1 : h); };
+  // Kolor to litera z palety, zapis #... albo mieszanka [a, b, ile]: raster 4 x 4 z dwóch kolorów, w którym a zajmuje część „ile”. Litera znaczy zawsze to samo. Niebieskie #... to kolory nocy: mur, niebo, ciemne szyby. Te przemalowuje pora roku (pole „noc” w noce.js), a w święta i zimą są takie, jak tu zapisano
+  let farba = null, T = {}; const barwa = k => T[k] || K[k] || (T[k] = k.pop ? mieszanka(k) : farba ? farba(k) : k);
+  // mieszanka to gotowy kafel rastra, z którego p() wycina prostokąty: wzorek z createPattern malowałby się dwadzieścia razy dłużej
+  const MIESZANKI = new Map(), KAFEL = [128, 32], piksel = (k, x, y) => { if (k.pop) return piksel(raster(x, y, k[2]) ? k[0] : k[1], x, y); const c = parseInt((K[k] || k).slice(1), 16); return (255 << 24 | (c & 255) << 16 | (c >> 8 & 255) << 8 | c >> 16) >>> 0; };
+  function mieszanka(m) {
+    const kl = JSON.stringify(m); let c = MIESZANKI.get(kl); if (c) return c; c = plotnoN(KAFEL[0] + 3, KAFEL[1] + 3); const g = pedzel(c), im = g.createImageData(c.width, c.height), d = new Uint32Array(im.data.buffer), W = Array.from({ length: 16 }, (_, i) => piksel(m, i & 3, i >> 2)); for (let y = 0, i = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) d[i++] = W[(y & 3) << 2 | x & 3]; g.putImageData(im, 0, 0); MIESZANKI.set(kl, c); return c;
+  }
+  const kafle = (g, c, x, y, w, h) => { for (let j = 0; j < h; j += KAFEL[1]) for (let i = 0; i < w; i += KAFEL[0]) { const a = Math.min(KAFEL[0], w - i), b = Math.min(KAFEL[1], h - j); g.drawImage(c, x & 3, y & 3, a, b, x + i, y + j, a, b); } };
+  const p = (g, k, x, y, w, h) => { const b = barwa(k); if (w === undefined) w = 1; if (h === undefined) h = 1; if (typeof b === 'string') { g.fillStyle = b; g.fillRect(x, y, w, h); } else kafle(g, b, x, y, w, h); };
   const obrazek = (...w) => { const c = plotnoN(Math.max(...w.map(r => r.length)), w.length), g = pedzel(c); w.forEach((r, y) => [...r].forEach((z, x) => { if (K[z]) p(g, z, x, y); })); return c; };
   const blask = (g, x, y, r, kol, X, Y, W, Hh) => { const q = g.createRadialGradient(x, y, 0, x, y, r); kol.forEach((k, i) => q.addColorStop(i / (kol.length - 1), K[k] || k)); g.fillStyle = q; g.fillRect(X || 0, Y || 0, W || 40, Hh || 32); };
   const los = z => { let s = z >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
@@ -212,8 +222,8 @@ window.Naprzeciwko = (function () {
   const pies = obrazek('..b......b....', '.bbb....bbb...', '.bbbbbbbbbb...', 'bbbbbbbbbbbb..', 'bbbbbbbbbbbb..', 'bb.bbbbbb.bb..', '.b.bbbbbb.b...', '...bbbbbb.....', '...bbbbbb.....', '....bbbb......', '...bbbbbb.....', '..bbbbbbbb....', '..bbbbbbbb....', '..bbbbbbbb....', '..bb.bb.bb....');
   const faldy = (g, k) => { for (let i = 0; i < 40; i++) p(g, k[i % k.length], i, 0, 1, 32); }, pokoj = (g, k, x, y) => blask(g, x, y, 34, k);      // zasłona w pionowe fałdy, ściana w świetle lampy
   const ZWYKLE = {
-    ciemne(g, s) { p(g, 'v', 0, 0, 40, 32); for (let y = 0; y < 32; y++) { p(g, '#16213d', 27 - (y >> 1), y, 7, 1); p(g, '#16213d', 37 - (y >> 1), y, 2, 1); } if (s.r > .5) { p(g, '0', 5, 26, 6, 6); [[7, 14, 1, 12], [4, 17, 2, 4], [9, 15, 2, 5], [6, 11, 2, 4], [10, 20, 2, 3]].forEach(l => p(g, '0', ...l)); } },
-    firana(g, s) { p(g, 'v', 0, 0, 40, 32); const d = Math.floor(3 + s.r * 9); for (let x = 0; x < 40; x++) if (x < 20 - d / 2 || x > 19 + d / 2) p(g, x % 4 === 0 ? '#27375c' : x % 4 === 2 ? '#1b2848' : '#202f51', x, 0, 1, 27 + (x % 6 < 3 ? 1 : 0)); p(g, '#27375c', 0, 0, 40, 2); },
+    ciemne(g, s) { p(g, K.v, 0, 0, 40, 32); for (let y = 0; y < 32; y++) { p(g, '#16213d', 27 - (y >> 1), y, 7, 1); p(g, '#16213d', 37 - (y >> 1), y, 2, 1); } if (s.r > .5) { p(g, '0', 5, 26, 6, 6); [[7, 14, 1, 12], [4, 17, 2, 4], [9, 15, 2, 5], [6, 11, 2, 4], [10, 20, 2, 3]].forEach(l => p(g, '0', ...l)); } },
+    firana(g, s) { p(g, K.v, 0, 0, 40, 32); const d = Math.floor(3 + s.r * 9); for (let x = 0; x < 40; x++) if (x < 20 - d / 2 || x > 19 + d / 2) p(g, x % 4 === 0 ? '#27375c' : x % 4 === 2 ? '#1b2848' : '#202f51', x, 0, 1, 27 + (x % 6 < 3 ? 1 : 0)); p(g, '#27375c', 0, 0, 40, 2); },
     zaslonieta(g, s) { faldy(g, s.r > .5 ? ['#1d2b26', '#243a30', '#1a2622', '#20332b'] : ['#2b1c22', '#3a2428', '#26191f', '#33202a']); p(g, '0', 19, 0, 1, 32); },
     swiatloZaZaslona(g, s) { const k = s.r > .66 ? ['f', 'g', 'h', 'g'] : s.r > .33 ? ['n', 'o', 'p', 'o'] : ['4', '5', '6', '5']; faldy(g, k); p(g, 'j', 19 + (s.r * 30 % 3 | 0), 0, 1, 32); const q = g.createLinearGradient(0, 0, 0, 32); q.addColorStop(0, 'rgb(40 24 15 / 0)'); q.addColorStop(1, 'rgb(40 24 15 / .55)'); g.fillStyle = q; g.fillRect(0, 0, 40, 32); },
     roleta(g) { pokoj(g, ['j', 'h', 'g'], 30, 26); p(g, 'e', 26, 18, 9, 1); p(g, 'b', 30, 19, 1, 13); p(g, 'k', 28, 12, 5, 6); [[6, 20, 1, 12], [3, 22, 3, 4], [8, 19, 3, 5], [5, 17, 2, 5], [9, 25, 3, 3]].forEach(l => p(g, '2', ...l)); p(g, 'b', 4, 28, 6, 4); for (let y = 0; y < 15; y++) p(g, y % 3 === 2 ? 'f' : y % 3 ? 'h' : 'i', 0, y, 40, 1); p(g, 'e', 0, 15, 40, 1); p(g, 'b', 34, 16, 1, 6); p(g, 'b', 33, 22, 3, 1); },
@@ -232,11 +242,11 @@ window.Naprzeciwko = (function () {
   };
   // wąskie okna, 16 x 32
   const WASKIE = {
-    ciemne(g) { p(g, 'v', 0, 0, 16, 32); for (let y = 0; y < 32; y++) p(g, '#16213d', 11 - (y >> 2), y, 3, 1); },
+    ciemne(g) { p(g, K.v, 0, 0, 16, 32); for (let y = 0; y < 32; y++) p(g, '#16213d', 11 - (y >> 2), y, 3, 1); },
     lazienka(g) { blask(g, 8, 8, 24, ['z', 'y', 'x'], 0, 0, 16, 32); for (let y = 0; y < 32; y += 2) for (let x = (y >> 1) % 2; x < 16; x += 2) p(g, 'rgb(253 246 226 / .16)', x, y); p(g, 'w', 3, 26, 2, 6); p(g, 'w', 6, 24, 3, 8); p(g, 'w', 10, 28, 3, 4); },
     klatka(g, s) { if (s.jest === false) { WASKIE.ciemne(g); return; } blask(g, 8, 3, 30, ['j', 'g', 'f', 'e'], 0, 0, 16, 32); for (let i = 0; i < 6; i++) { p(g, 'd', i * 3, 27 - i * 3, 16, 1); p(g, 'c', i * 3, 28 - i * 3, 3, 14); } for (let i = 0; i < 6; i++) p(g, 'b', 1 + i * 3, 17 - i * 3, 1, 10); if (s.kto >= 0) { const x = 1 + s.kto * 3, y = 27 - s.kto * 3; p(g, 'I', x, y - 10, 3, 2); p(g, 'i', x, y - 8, 3, 1); p(g, '4', x - 1, y - 7, 5, 5); p(g, '5', x + 2, y - 7, 1, 5); p(g, 'a', x, y - 2, 1, 2); p(g, 'a', x + 2, y - 2, 1, 2); p(g, 'a', x - 5, y + 1, 3, 2); } },
     kuchenne(g) { blask(g, 8, 10, 22, ['k', 'h', 'f'], 0, 0, 16, 32); p(g, 'b', 8, 0, 1, 7); p(g, 'I', 5, 7, 7, 2); p(g, 'l', 6, 9, 5, 1); p(g, 'b', 0, 24, 16, 8); p(g, '5', 2, 19, 1, 5); p(g, '5', 1, 20, 3, 2); p(g, 't', 11, 21, 3, 3); },
-    firana(g) { p(g, 'v', 0, 0, 16, 32); for (let x = 0; x < 16; x++) p(g, x % 4 === 0 ? '#27375c' : x % 4 === 2 ? '#1b2848' : '#202f51', x, 0, 1, 25 + (x % 6 < 3 ? 1 : 0)); },
+    firana(g) { p(g, K.v, 0, 0, 16, 32); for (let x = 0; x < 16; x++) p(g, x % 4 === 0 ? '#27375c' : x % 4 === 2 ? '#1b2848' : '#202f51', x, 0, 1, 25 + (x % 6 < 3 ? 1 : 0)); },
   };
 
   // w zwykłym oknie świeci jedna mała lampa [x, y, zasięg, siła mroku], a reszta pokoju ciemnieje. Dzięki temu najjaśniejsze są projekty
@@ -245,6 +255,8 @@ window.Naprzeciwko = (function () {
     const q = g.createRadialGradient(l[0], l[1], 4, l[0], l[1], l[2]), D = zimno ? [.05, .1, .26] : [.27, .13, .05]; [[0, 0], [.35, .42], [.7, .82], [1, 1]].forEach(z => q.addColorStop(z[0], 'rgb(' + D.map(d => Math.round(255 * (1 - z[1] * l[3] * (1 - d)))).join(' ') + ')')); g.globalCompositeOperation = 'multiply'; g.fillStyle = q; g.fillRect(0, 0, w, 32); g.globalCompositeOperation = 'source-over';
   }
 
+  const zaczep = (f, q, bylo) => f ? f(...q, bylo || (() => {})) : bylo && bylo();      // miejsce, w którym pora roku może narysować coś po swojemu. Ostatni argument, dotad(), rysuje to, co było
+
   // ------------------------------------------------------------ układ bloku. Wszystko w pikselach salonu: x od lewego brzegu ekranu, y od góry ekranu w chwili, gdy blok stoi na samej górze
   const OW = 44, OH = 36, WW = 20, PIETER = 10, PARTER = 60, ULICA = 80, MARG = { l: 130, g: 70, p: 230, d: 110 };      // okno z ramą, wąskie okno, ile pięter nad parterem, wysokość parteru i ulicy, zapas płótna poza ekranem (widać go z pokoju)
   // Co jest do odkrycia na którym piętrze, od dachu po parter: „scena:miejsce” (0 to lewy brzeg szyby, 1 prawy). „a/b”: b wchodzi, gdy a ma wolne, bo choinka stoi tylko w święta.
@@ -252,7 +264,6 @@ window.Naprzeciwko = (function () {
   const PIETRA = ['choinka/czyta:0', '', 'taniec:1', 'cien:.5', 'gasnie:0 roleta:1', 'rosliny:.5', 'telewizor:0', 'akwarium:.5', 'remont:0 czyta:1', 'kuchnia:.5', 'pies:1'],
     LEWE = ['pies:0', 'telewizor:.5', 'czyta:0 swiatloZaZaslona:1', '', 'kuchnia:1', 'swiatloZaZaslona:0', 'taniec:1', 'gasnie:0', 'rosliny:1', 'telewizor:0', 'roleta:1'];
   const JASNE = ['taniec', 'cien', 'gasnie', 'pies', 'telewizor', 'czyta', 'roleta', 'rosliny', 'swiatloZaZaslona', 'kuchnia', 'akwarium', 'remont'], CIEMNE = ['firana', 'ciemne', 'zaslonieta', 'ciemne', 'firana', 'ciemne'];
-  const swieta = () => { const d = new Date(), m = d.getMonth(), n = d.getDate(); return m === 11 && n > 5 || m === 0 && n < 7; };      // choinka świeci od mikołajek do Trzech Króli
 
   function kolumny(a, b) {                       // szerokie i wąskie okna na szerokość szyby, tak żeby odstępy były bliskie 9 pikselom
     const s = b - a; let naj = null; for (let n = 0; n < 2; n++) for (let m = 1; m < 12; m++) { const o = (s - m * OW - n * WW) / (m + n + 1); if (o < 5 || n && m < 2) continue; const k = Math.abs(o - 9) + n * 1.2; if (!naj || k < naj.k) naj = { k: k, m: m, n: n, o: o }; }
@@ -280,45 +291,50 @@ window.Naprzeciwko = (function () {
     return { projekty: wynik, kot: kot };
   }
   function zaludnij() {                          // reszta okien: sceny z PIETRA i LEWE na swoje piętra, ciemne pokoje i balkony między nimi. Na komputerze w każdym rzędzie zostaje choć jedno ciemne okno, żeby najjaśniejsze były projekty
-    const m = przydziel(U, PR.length), r = los(31), B = ['pranie', 'rower', 'kwiaty', 'antena', 'rower', 'kwiaty', 'pranie'], zajete = o => o.pr || o.kot || o.jasne; let n = 0; U.zima = swieta(); if (U.zima) B.unshift('lampki'); U.sa = !!m;
+    const m = przydziel(U, PR.length), r = los(31), B = (NOC.naBalkonach || ['pranie', 'rower', 'kwiaty', 'antena', 'rower', 'kwiaty', 'pranie']).slice(), zajete = o => o.pr || o.kot || o.jasne; let n = 0; U.pora = PORA.nazwa; U.zima = PORA.snieg; U.swieta = PORA.swieta; if (U.swieta) B.unshift('lampki'); U.sa = !!m;
     U.okna.forEach(o => { o.pr = o.balkon = null; o.kot = o.jasne = false; o.typ = ''; o.s = { r: r(), jest: true }; }); if (m) { m.projekty.forEach((o, i) => { o.pr = PR[i]; PR[i].o = o; }); if (m.kot) m.kot.kot = true; }
     [[U.glowna, PIETRA], [U.boczna, LEWE]].forEach(([sz, plan]) => { if (sz) U.rzedy.forEach((rz, j) => {
       const R = rz.filter(o => o.sz === sz && o.w === OW), miejsce = o => R.length > 1 ? R.indexOf(o) / (R.length - 1) : .5, ile = Math.max(1, R.length - (sz === U.glowna && R.length < 3 && !(j % 2) && R.some(zajete) ? 0 : 1));      // na telefonie, w dwóch kolumnach, sąsiad świeci obok projektu tylko co drugi rząd
-      (plan[j] || '').split(' ').filter(Boolean).forEach(t => { const [co, gdzie] = t.split(':'), [a, b] = co.split('/'), W = R.filter(o => !zajete(o)); if (!W.length || R.length - W.length >= ile) return; const g = R.length === 2 && gdzie === '.5' ? j % 2 : gdzie, o = W.reduce((p, q) => Math.abs(miejsce(q) - g) < Math.abs(miejsce(p) - g) ? q : p); o.typ = b && !U.zima ? b : a; o.jasne = true; });
+      (plan[j] || '').split(' ').filter(Boolean).forEach(t => { const [co, gdzie] = t.split(':'), [a, b] = co.split('/'), W = R.filter(o => !zajete(o)); if (!W.length || R.length - W.length >= ile) return; const g = R.length === 2 && gdzie === '.5' ? j % 2 : gdzie, o = W.reduce((p, q) => Math.abs(miejsce(q) - g) < Math.abs(miejsce(p) - g) ? q : p); o.typ = b && !U.swieta ? b : a; o.jasne = true; });
     }); });
     new Set([U.glowna, U.boczna, null]).forEach(sz => U.okna.forEach(o => {
       if (o.sz !== sz || zajete(o)) return; if (o.w === WW) { o.typ = 'klatka'; o.jasne = true; o.s.jest = false; return; }
       if (!sz && r() < .3) { o.typ = JASNE[Math.floor(r() * JASNE.length)]; o.jasne = true; } else o.typ = CIEMNE[(o.kol * 5 + o.rz * 3 + (o.rz >> 1)) % CIEMNE.length];
       if (o.rz < PIETER && (o.kol * 2 + o.rz) % 3 === 1 && !o.jasne) o.balkon = B[n++ % B.length];
-    })); if (SAS) SAS.zaludnij(U);
+    })); if (SAS) SAS.zaludnij(U); if (NOC.naBalkonach) dobalkony([...new Set(B)].filter(t => (NOC.balkony || {})[t]));
+  }
+  function dobalkony(B) {                        // na telefonie widać dwie kolumny okien, więc balkony z tej pory trafiają też tam, gdzie ich zwykle nie ma: co dwa piętra, nie pod szalikiem babci i nie przy sznurku z praniem
+    let n = 0; const wolne = o => o.sz && o.w === OW && !o.pr && !o.kot && !o.jasne && !o.balkon && o.rz < PIETER, L = U.okna.filter(o => o.sz && o.balkon), szal = U.okna.find(o => o.typ === 'babcia'); let ile = L.filter(o => o.balkon !== 'pusty').length, ost = 0;
+    if (ile < 3 && B.length) U.okna.filter(wolne).sort((a, b) => a.rz - b.rz).forEach(o => { if (ile > 3 || o.rz < ost + 2 || L.some(q => q.rz === o.rz) || szal && o.x === szal.x && o.rz > szal.rz && o.rz < szal.rz + 3) return; o.balkon = B[n++ % B.length]; ost = o.rz; ile++; });
   }
 
   // ------------------------------------------------------------ to, co się nie zmienia: niebo, mur z ulicą i krzaki. Każde na swoim płótnie, bo przy przewijaniu jadą w różnym tempie
   const TEMPO = { niebo: .14, blok: 1, krzaki: 1.2 };      // o ile pikseli przesuwa się warstwa, gdy blok przesuwa się o jeden: miasto daleko prawie stoi, krzaki pod naszym oknem jadą szybciej
   function niebo(U) {
     const H1 = U.h + Math.ceil(U.zakres * TEMPO.niebo) + MARG.g + MARG.d, c = plotnoN(U.w + MARG.l + MARG.p, H1), g = pedzel(c), r = los(7), D = U.dach, A = -MARG.l, B = U.w + MARG.p, Z = H1 - MARG.g; g.translate(MARG.l, MARG.g);
-    const n = g.createLinearGradient(0, -MARG.g, 0, D + 90); n.addColorStop(0, '#0b1122'); n.addColorStop(.4, '#14213f'); n.addColorStop(.62, '#243a68'); n.addColorStop(1, '#2f4a7c'); g.fillStyle = n; g.fillRect(A, -MARG.g, B - A, H1);
-    const wolne = (U.w * U.px - 340) / U.px, kx = Math.round(U.pion ? 84 / U.px + wolne / 2 : U.glowna.b - 26), ky = U.pion ? Math.round(36 / U.px) : Math.max(9, D - 15); U.ksiezyc = kx;
-    for (let i = 0; i < 150; i++) { const x = Math.floor(A + r() * (B - A)), y = Math.floor(-MARG.g + r() * (MARG.g + D + 60)), q = r(); if (Math.hypot(x - kx, y - ky) < 13) continue; p(g, q < .6 ? 'x' : q < .9 ? 'y' : 'l', x, y); if (q > .97) { p(g, 'x', x - 1, y); p(g, 'x', x + 1, y); p(g, 'x', x, y - 1); p(g, 'x', x, y + 1); } }
-    if (!U.pion || wolne > 13) { blask(g, kx, ky, 30, ['rgb(157 191 214 / .3)', 'rgb(86 136 196 / .12)', 'rgb(86 136 196 / 0)'], kx - 30, ky - 30, 60, 60); kolo(g, 'k', kx, ky, 5); kolo(g, 'j', kx + 1, ky + 1, 3); kolo(g, 'k', kx, ky, 3); kolo(g, '#182a50', kx - 3, ky - 2, 4); }      // na telefonie księżyc mieści się tylko między taśmą a nazwą sali
+    const wolne = (U.w * U.px - 340) / U.px, kx = Math.round(U.pion ? 84 / U.px + wolne / 2 : U.glowna.b - 26), ky = U.pion ? Math.round(36 / U.px) : Math.max(9, D - 15), NI = NOC.niebo || {}, mi = { lewo: A, prawo: B, gora: -MARG.g, dol: Z, dach: D, miasto: !!U.boczna, x: kx, y: ky }; U.ksiezyc = kx;
+    zaczep(NI.tlo, [g, U, mi], () => { const n = g.createLinearGradient(0, -MARG.g, 0, D + 90); n.addColorStop(0, '#0b1122'); n.addColorStop(.4, '#14213f'); n.addColorStop(.62, '#243a68'); n.addColorStop(1, '#2f4a7c'); g.fillStyle = n; g.fillRect(A, -MARG.g, B - A, H1); });
+    for (let i = 0; i < 150; i++) { const x = Math.floor(A + r() * (B - A)), y = Math.floor(-MARG.g + r() * (MARG.g + D + 60)), q = r(); if (Math.hypot(x - kx, y - ky) < 13 || i >= NI.gwiazdy) continue; p(g, q < .6 ? 'x' : q < .9 ? 'y' : 'l', x, y); if (q > .97) { p(g, 'x', x - 1, y); p(g, 'x', x + 1, y); p(g, 'x', x, y - 1); p(g, 'x', x, y + 1); } }
+    if (!U.pion || wolne > 13) zaczep(NI.ksiezyc, [g, kx, ky, mi], () => { blask(g, kx, ky, 30, ['rgb(157 191 214 / .3)', 'rgb(86 136 196 / .12)', 'rgb(86 136 196 / 0)'], kx - 30, ky - 30, 60, 60); kolo(g, 'k', kx, ky, 5); kolo(g, 'j', kx + 1, ky + 1, 3); kolo(g, 'k', kx, ky, 3); kolo(g, '#182a50', kx - 3, ky - 2, 4); });      // na telefonie księżyc mieści się tylko między taśmą a nazwą sali
+    zaczep(NI.zaMiastem, [g, U, mi]);
     if (U.boczna) {                              // z boku bloku widać daleki Kraków: dachy, komin i wieże
       const b = (x, y, w, k) => { p(g, k, x, y, w, Z - y); if (U.zima) p(g, 'x', x, y, w, 1); for (let j = y + 4; j < Z; j += 5) for (let i = x + 2; i < x + w - 2; i += 4) if (r() < .2) p(g, r() < .7 ? 's' : 'x', i, j, 2, 2); };
       for (let x = A; x < U.kraw; x += 18 + Math.floor(r() * 14)) b(x, D + 34 + Math.floor(r() * 26), 14 + Math.floor(r() * 16), '#1b2b52');
       const m = U.kraw - 24; p(g, '#16233f', m, D + 26, 7, 90); p(g, '#16233f', m + 1, D + 20, 5, 6); p(g, '#16233f', m + 2, D + 12, 3, 8); p(g, '#16233f', m + 3, D + 5, 1, 8); p(g, 't', m + 3, D + 10, 1, 1); p(g, '#16233f', m + 10, D + 34, 6, 90); p(g, '#16233f', m + 11, D + 29, 4, 5); p(g, '#16233f', m + 12, D + 25, 2, 4); p(g, '#16233f', m - 3, D + 50, 22, 60); p(g, 's', m + 3, D + 30, 1, 3); p(g, 's', m + 12, D + 38, 1, 2);
       for (let x = A - 6; x < U.kraw + 40; x += 15 + Math.floor(r() * 12)) b(x, D + 62 + Math.floor(r() * 26), 12 + Math.floor(r() * 14), '#142040');
     }
-    return c;
+    zaczep(NI.dorysuj, [g, U, mi]); return c;
   }
   function mur(U) {                              // nad dachem i obok bloku płótno jest puste, bo tam widać niebo
     const c = plotnoN(U.w + MARG.l + MARG.p, U.wys + MARG.g + MARG.d), g = pedzel(c), r = los(11), D = U.dach, B = U.w + MARG.p, x0 = U.kraw, sz = B - x0, y1 = D + 2, PA = U.grunt - PARTER, kx = U.ksiezyc; g.translate(MARG.l, MARG.g);
     // korpus: płyty, pasy między piętrami, spoiny
     p(g, '#1b2d52', x0, y1, sz, U.grunt - y1);
-    for (let j = 0; j < PIETER; j++) { const y = U.y0 + j * U.pietro; p(g, 'w', x0, y + OH + 1, sz, U.pietro - OH - 5); p(g, 'v', x0, y - 5, sz, 1); p(g, '#24417a', x0, y - 4, sz, 1); }
-    new Set(U.rzedy[0].map(o => o.x)).forEach(x => { p(g, 'v', x - 5, y1 + 4, 1, PA - y1 - 4); p(g, '#24417a', x - 4, y1 + 4, 1, PA - y1 - 4); });
-    for (let i = 0; i < 620; i++) { const x = Math.floor(x0 + r() * sz), y = Math.floor(y1 + 6 + r() * (PA - y1 - 8)); p(g, r() < .6 ? 'v' : '#24417a', x, y, 1 + Math.floor(r() * 3), 1); }
+    for (let j = 0; j < PIETER; j++) { const y = U.y0 + j * U.pietro; p(g, K.w, x0, y + OH + 1, sz, U.pietro - OH - 5); p(g, K.v, x0, y - 5, sz, 1); p(g, '#24417a', x0, y - 4, sz, 1); }
+    new Set(U.rzedy[0].map(o => o.x)).forEach(x => { p(g, K.v, x - 5, y1 + 4, 1, PA - y1 - 4); p(g, '#24417a', x - 4, y1 + 4, 1, PA - y1 - 4); });
+    for (let i = 0; i < 620; i++) { const x = Math.floor(x0 + r() * sz), y = Math.floor(y1 + 6 + r() * (PA - y1 - 8)); p(g, r() < .6 ? K.v : '#24417a', x, y, 1 + Math.floor(r() * 3), 1); }
     for (let i = 0; i < 130; i++) { const o = U.okna[Math.floor(r() * U.okna.length)], x = o.x + (r() < .5 ? -1 : o.w); if (o.rz < PIETER) p(g, 'rgb(12 17 30 / .4)', x, o.y + OH + 2, 1 + (r() < .3 ? 1 : 0), 5 + Math.floor(r() * 9)); }      // zacieki pod parapetami
     // attyka i dach: rząd anten, wentylacja, maszynownia windy
-    p(g, '#0c1222', x0, D + 7, sz, 1); p(g, '#24375f', x0 - 2, D, sz + 2, 5); p(g, 'x', x0 - 2, D, sz + 2, 1); p(g, '#10182c', x0 - 2, D + 5, sz + 2, 2); if (U.zima) czapa(g, x0 - 3, D, sz + 3, ZIMNY, 0); if (U.boczna) { p(g, '#2b4270', x0, D + 7, 1, U.grunt - D - 7); }
+    p(g, '#0c1222', x0, D + 7, sz, 1); p(g, '#24375f', x0 - 2, D, sz + 2, 5); p(g, K.x, x0 - 2, D, sz + 2, 1); p(g, '#10182c', x0 - 2, D + 5, sz + 2, 2); if (U.zima) czapa(g, x0 - 3, D, sz + 3, ZIMNY, 0); if (U.boczna) { p(g, '#2b4270', x0, D + 7, 1, U.grunt - D - 7); }
     const an = (x, w) => { p(g, '#0e1526', x, D - w, 1, w); for (let i = 0; i < 4; i++) p(g, '#0e1526', x - 4 + i, D - w + 1 + i * 2, 9 - i * 2, 1); }, ko = (x, w, wy) => { p(g, '#141d35', x, D - wy, w, wy); p(g, U.zima ? 'y' : '#24375f', x - 1, D - wy, w + 2, 1); for (let i = 2; i < w - 1; i += 3) p(g, '#0a0f1c', x + i, D - wy + 3, 1, 3); };
     const zdala = x => Math.abs(x + 6 - kx) > 22; [x0 + 14, U.glowna.a + 30, U.glowna.b - 74, U.glowna.b + 60].filter(zdala).forEach((x, i) => an(Math.round(x), 11 + i % 3 * 3)); [x0 + 24, U.glowna.a + 40, U.glowna.b + 30].filter(zdala).forEach(x => ko(Math.round(x), 12, 8)); ko(Math.round(U.glowna.b - 64), 24, 6);
     if (U.boczna) { const x = Math.round((U.boczna.b + U.glowna.a) / 2); p(g, '#0c1222', x, y1 + 6, 3, U.grunt - y1 - 6); p(g, '#2b4270', x, y1 + 6, 1, U.grunt - y1 - 6); }      // rynna za słupkiem naszego okna
@@ -327,7 +343,7 @@ window.Naprzeciwko = (function () {
   function parter(g, U, r) {                     // ciemniejszy tynk w poziome bonie, gzyms ze śniegiem, cokół i drzwi do klatki
     const x0 = U.kraw, sz = U.w + MARG.p - x0, GR = U.grunt, y = GR - PARTER, E = U.wejscie;
     p(g, '#152240', x0, y, sz, PARTER); for (let j = y + 10; j < GR - 9; j += 8) { p(g, '#0e172c', x0, j, sz, 1); p(g, '#1f3360', x0, j + 1, sz, 1); for (let x = x0 + (j >> 3) % 2 * 13; x < x0 + sz; x += 26) p(g, '#0e172c', x, j + 1, 1, 7); }
-    p(g, '#2b4778', x0 - 1, y - 1, sz + 1, 3); p(g, 'y', x0 - 1, y - 1, sz + 1, 1); p(g, '#0a0f1c', x0, y + 2, sz, 2); if (U.zima) czapa(g, x0 - 2, y - 1, sz + 2, ZIMNY, .1);
+    p(g, '#2b4778', x0 - 1, y - 1, sz + 1, 3); p(g, K.y, x0 - 1, y - 1, sz + 1, 1); p(g, '#0a0f1c', x0, y + 2, sz, 2); if (U.zima) czapa(g, x0 - 2, y - 1, sz + 2, ZIMNY, .1);
     p(g, '#0e1526', x0, GR - 8, sz, 8); p(g, '#2a3860', x0, GR - 9, sz, 1); for (let i = 0; i < 90; i++) p(g, r() < .5 ? '#16203a' : '#0a0f1c', Math.floor(x0 + r() * sz), GR - 7 + Math.floor(r() * 7), 2, 1);
     // drzwi: dwa skrzydła z szybą, za nimi schody w ciepłym świetle, daszek, lampa, domofon i dwa stopnie
     const X = E.x, Y = E.y; p(g, '#0a0f1c', X - 1, Y + 5, 36, 42); p(g, '#2a3860', X, Y + 6, 34, 41); p(g, '#0a0f1c', X + 5, Y + 8, 24, 37); blask(g, X + 17, Y + 12, 34, ['k', 'j', 'h', 'f', 'e'], X + 6, Y + 9, 22, 35);
@@ -338,14 +354,15 @@ window.Naprzeciwko = (function () {
     for (let j = 0; j < 38; j++) for (let i = -16; i < 17; i++) { const a = (1 - Math.hypot(i, j * .55) / 24) * .8; if (Math.abs(i) > 17 - 1 && a > 0 && raster(X + 17 + i, Y + 6 + j, a)) p(g, 'e', X + 17 + i, Y + 6 + j); }
     p(g, '#3a4a6e', X - 2, GR - 3, 38, 1); p(g, '#24304e', X - 2, GR - 2, 38, 2);
   }
-  function ulica(g, U, r) {                      // chodnik pod blokiem, jezdnia z torami i chodnik po naszej stronie. Śnieg jest prawie biały i nie ma na nim kresek, bo niebieski w kreski wygląda jak rzeka
+  const ulica = (g, U, r) => zaczep(NOC.ulica, [g, U, { lewo: -MARG.l, prawo: U.w + MARG.p }], () => zwyklaUlica(g, U, r));
+  function zwyklaUlica(g, U, r) {                // chodnik pod blokiem, jezdnia z torami i chodnik po naszej stronie. Śnieg jest prawie biały i nie ma na nim kresek, bo niebieski w kreski wygląda jak rzeka
     const A = -MARG.l, sz = U.w + MARG.p - A, GR = U.grunt, z = U.zima, E = U.wejscie, SN1 = '#b4c3cf', elipsa = (x, y, rx, ry, k) => { for (let j = -ry; j <= ry; j++) for (let i = -rx; i <= rx; i++) { const a = 1 - Math.hypot(i / rx, j / ry); if (a > 0 && raster(x + i, y + j, Math.pow(a, .7) * 1.15)) p(g, a > .5 ? k[0] : a > .25 ? k[1] : k[2], x + i, y + j); } };
     p(g, z ? SN1 : '#2a3a60', A, GR, sz, 13); if (z) for (let y = 9; y < 13; y++) for (let x = A; x < A + sz; x++) { if (raster(x, GR + y, (y - 8) * .2)) p(g, 'y', x, GR + y); } else for (let x = A + 6; x < A + sz; x += 17) p(g, '#1f2c4c', x, GR + 1, 1, 12); p(g, '#0e1526', A, GR, sz, 1);
     if (z) for (let i = 0, x = E.x + 14; x < U.w + 30; i++, x += 6) p(g, 'y', Math.round(x), GR + 4 + (i % 2) * 3 + Math.round(Math.sin(i * .5)), 2, 1);      // ślady w śniegu, prosto do drzwi
     const s1 = z ? ['l', 'k', 'j'] : ['h', 'g', 'f']; U.lampy.forEach(l => elipsa(l[0], GR + 6, 34, 6, s1)); elipsa(E.x + 17, GR + 4, 20, 4, s1);
     p(g, '#10182c', A, GR + 13, sz, 36); for (let i = 0; i < 200; i++) p(g, r() < .5 ? '#151f38' : '#0c1222', Math.floor(A + r() * sz), GR + 15 + Math.floor(r() * 32), 2 + Math.floor(r() * 4), 1); U.lampy.forEach(l => elipsa(l[0], GR + 17, 26, 5, ['e', 'd', 'c']));
     [28, 37].forEach(d => { p(g, '#0a0f1c', A, GR + d - 1, sz, 3); p(g, z ? 'C' : 'B', A, GR + d, sz, 1); });
-    p(g, 'w', A, GR + 49, sz, 13); p(g, '0', A, GR + 62, sz, 400); [[13, 1], [48, -1]].forEach(([d, k]) => { p(g, z ? SN1 : '#4a5c86', A, GR + d, sz, 1); if (z) for (let x = A; x < A + sz; x++) { const h = 1.8 + Math.sin(x * .11 + d) * 1.2 + Math.sin(x * .047) * 1.3; for (let j = 1; j < h; j++) p(g, j > h - 1.2 && k > 0 ? 'y' : SN1, x, GR + d + j * k); } });      // pryzmy śniegu przy krawężnikach
+    p(g, K.w, A, GR + 49, sz, 13); p(g, '0', A, GR + 62, sz, 400); [[13, 1], [48, -1]].forEach(([d, k]) => { p(g, z ? SN1 : '#4a5c86', A, GR + d, sz, 1); if (z) for (let x = A; x < A + sz; x++) { const h = 1.8 + Math.sin(x * .11 + d) * 1.2 + Math.sin(x * .047) * 1.3; for (let j = 1; j < h; j++) p(g, j > h - 1.2 && k > 0 ? 'y' : SN1, x, GR + d + j * k); } });      // pryzmy śniegu przy krawężnikach
     if (!z) { const o = { x: E.x - 60, y: GR - 38, w: OW, balkon: 'rower' }; g.save(); g.beginPath(); g.rect(o.x, GR - 19, OW, 18); g.clip(); balkon(g, o); g.restore(); }
   }
   function balwan(g, x, y) {                     // ktoś go ulepił przy drzwiach: garnek na głowie, marchewka i czerwony szalik
@@ -354,12 +371,12 @@ window.Naprzeciwko = (function () {
   }
   function krzaki(U) {                           // po naszej stronie ulicy: dwa rzędy krzaków, każdy na własnej warstwie, żeby śnieg leżał na ich czubkach
     const c = plotnoN(U.w + MARG.l + MARG.p, 90 + ULICA + MARG.d), g = pedzel(c), r = los(23), B = U.w + MARG.p, G0 = U.grunt - 90, y0 = U.grunt + 51; g.translate(MARG.l, -G0); p(g, '0', -MARG.l, y0 + 26, B + MARG.l, 200);
-    for (let k = 0; k < 2; k++) {
+    zaczep(NOC.krzaki, [g, U, { lewo: -MARG.l, prawo: B, y: y0 }], () => { for (let k = 0; k < 2; k++) {
       const w = plotnoN(c.width, 90), q = pedzel(w), gora = y0 - 24; q.translate(MARG.l, -gora); const jasno = x => Math.max(0, ...U.lampy.map(l => 1 - Math.abs(x - l[0]) / 34));
       for (let x = -MARG.l; x < B; x += 9 + r() * 12) { const R = 7 + Math.floor(r() * 9), y = y0 + 8 + k * 12 + Math.floor(r() * 12), sw = jasno(x) * (k ? 0 : 1); for (let i = 0; i < 5; i++) kolo(q, k ? '0' : '#10181a', Math.round(x + (r() - .5) * R), Math.round(y + (r() - .5) * R * .7), Math.round(R * .7)); if (sw > .1) for (let i = 0; i < 30 * sw; i++) p(q, r() < .4 ? '5' : r() < .6 ? '4' : '3', Math.round(x + (r() - .5) * R * 1.9), Math.round(y - R * .9 + r() * R * .9), 2, 1); }
       if (U.zima) { const d = q.getImageData(0, 0, w.width, 90).data; q.setTransform(1, 0, 0, 1, 0, 0); for (let x = 0; x < w.width; x++) for (let y = 0; y < 90; y++) if (d[(y * w.width + x) * 4 + 3]) { const cieplo = !k && jasno(x - MARG.l) > .4; p(q, cieplo ? 'j' : 'z', x, y); if (Math.sin(x * .5) + Math.sin(x * .19) > .1) p(q, cieplo ? 'g' : 'y', x, y + 1); break; } }
       g.drawImage(w, -MARG.l, gora);
-    }
+    } });
     return c;
   }
   function latarnia(g, U, x, y) {                // stoi na chodniku pod blokiem, w szczelinie między oknami, więc nikomu nie świeci w pokoju
@@ -382,14 +399,14 @@ window.Naprzeciwko = (function () {
     if (nad) p(g, 'b', o.x + 1, o.y + 1, o.w - 2, OH - 2);
   }
 
-  function balkon(g, o) {                        // balkon przed oknem: płyta, balustrada i to, co na balkonie stoi
-    const x = o.x - 3, y = o.y + 23, w = o.w + 6, h = OH - 21, t = o.balkon, dol = y + h;
+  function balkon(g, o, X) {                     // balkon przed oknem: płyta, balustrada i to, co na balkonie stoi. X: pora, z której są rzeczy (plansza pokazuje wszystkie naraz)
+    const x = o.x - 3, y = o.y + 23, w = o.w + 6, h = OH - 21, t = o.balkon, dol = y + h, B = ((X || NOC).balkony || {})[t] || {}; zaczep(B.za, [g, x, y, w, dol, o]);
     if (t === 'pranie') { p(g, '#6c7da6', x + 1, y - 9, w - 2, 1); [[4, 6, 8, '#8fa0c4'], [12, 5, 6, '#a86a78'], [19, 3, 5, '#c8c1b0'], [23, 3, 5, '#c8c1b0'], [29, 7, 7, '#5688c4'], [39, 5, 9, '#918b7d']].forEach(q => { p(g, q[3], x + q[0], y - 8, q[1], q[2]); p(g, 'rgb(16 23 43 / .35)', x + q[0] + q[1] - 1, y - 8, 1, q[2]); }); }
     if (t === 'rower') { const k = (cx, cy) => { for (let a = 0; a < 6.28; a += .35) p(g, '#8a97b8', Math.round(cx + Math.cos(a) * 5), Math.round(cy + Math.sin(a) * 5)); }; k(x + 14, dol - 6); k(x + 30, dol - 6); [[14, 6, 20, 13], [20, 13, 30, 6], [20, 13, 24, 6], [24, 6, 14, 6], [20, 13, 28, 13], [28, 15, 30, 6]].forEach(q => { for (let i = 0; i <= 10; i++) p(g, 'I', Math.round(x + q[0] + (q[2] - q[0]) * i / 10), Math.round(dol - q[1] + (q[1] - q[3]) * i / 10)); }); p(g, 'D', x + 18, dol - 15, 4, 1); p(g, 'D', x + 26, dol - 16, 4, 1); }
     if (t === 'antena') { kolo(g, '#8a97b8', x + w - 9, y - 5, 5); kolo(g, '#a9b6d4', x + w - 8, y - 6, 3); p(g, '#0a0f1c', x + w - 13, y - 9, 5, 1); p(g, '#4a5c86', x + w - 9, y, 1, 5); }
     for (let i = 0; i < w; i += 3) p(g, '#3b4c78', x + i, y + 1, 1, h - 1); p(g, '#5a6d9a', x, y, w, 1); p(g, '#2a3860', x, y + 1, w, 1); if (t === 'antena' || t === 'lampki') { p(g, '#24365f', x, y + 2, w, h - 2); for (let i = 1; i < w; i += 4) p(g, '#1d2c50', x + i, y + 2, 1, h - 2); }
     if (t === 'kwiaty') for (let i = 0; i < 3; i++) { const X = x + 3 + i * 16; p(g, '#7a4a30', X, y + 1, 12, 4); p(g, '#5c3522', X, y + 4, 12, 1); for (let k = 0; k < 12; k++) p(g, k % 3 ? '4' : '5', X + k, y - 2 - (k * 7 + i * 3) % 4, 1, 4); [[2, -4, 'I'], [6, -5, 'E'], [9, -3, 'I']].forEach(q => p(g, q[2], X + q[0], y + q[1], 2, 2)); }
-    if (t === 'lampki') for (let i = 0; i < 8; i++) p(g, ['u', 'I', 'F'][i % 3], x + 3 + i * 6, y + 3 + [0, 2, 3, 2][i % 4], 2, 2);
+    if (t === 'lampki') for (let i = 0; i < 8; i++) p(g, ['u', 'I', 'F'][i % 3], x + 3 + i * 6, y + 3 + [0, 2, 3, 2][i % 4], 2, 2); zaczep(B.przed, [g, x, y, w, dol, o]);
     p(g, '#4a5c86', x - 1, dol, w + 2, 1); p(g, '#2f3f66', x - 1, dol + 1, w + 2, 2); p(g, '#0a0f1c', x - 1, dol + 3, w + 2, 1);
   }
   function zaslonka(g, x, w, prawa) { for (let i = 0; i < w; i++) { const f = (i + (prawa ? 1 : 0)) % 4; p(g, f === 0 ? 'n' : f === 2 ? 'p' : 'o', x + i, 0, 1, 32); } p(g, 'm', prawa ? x : x + w - 1, 0, 1, 32); p(g, 'q', prawa ? x + 1 : x + w - 2, 0, 1, 32); }
@@ -445,24 +462,31 @@ window.Naprzeciwko = (function () {
     if (KTOS.x === null) wychodzi(); const st = KTOS.x; if (KTOS.stoi > 0) KTOS.stoi--; else KTOS.x += 2; if (KTOS.x > U.glowna.b + 24) { KTOS.x = null; KTOS.kiedy = performance.now() + ile(26000, 52000); } odmaluj(st - 2, U.grunt - 16, 30, 28); return KTOS.x === null ? 900 : 120;
   }
   const pustaUlica = () => { if (TRAM.x === null && KTOS.x === null) return; TRAM.x = KTOS.x = null; if (U) odmaluj(-MARG.l, U.grunt - 16, U.w + MARG.l + MARG.p, 64); };      // gdy ktoś wychodzi z sali, nikt nie zastyga w pół kroku
-  function pieszy(g) { const x = KTOS.x, k = (x >> 1) % 2, y = U.grunt - 15 + Math.min(10, x - U.wejscie.x - 12); g.drawImage(PIESZY[k], x, y); if (KTOS.stoi) return; for (let i = 0; i < 7; i++) p(g, 'n', x + 7 + i, y + 7 + (i >> 1) - (i > 5 ? 1 : 0)); g.drawImage(PSIAK[k], x + 12, y + 9); }
+  function pieszy(g) { const x = KTOS.x, k = (x >> 1) % 2, y = U.grunt - 15 + Math.min(10, x - U.wejscie.x - 12), P = NOC.pieszy || {}; g.drawImage((P.ktos || PIESZY)[k], x, y); zaczep(P.przy, [g, x, y, k]); if (KTOS.stoi) return; for (let i = 0; i < 7; i++) p(g, 'n', x + 7 + i, y + 7 + (i >> 1) - (i > 5 ? 1 : 0)); g.drawImage((P.pies || PSIAK)[k], x + 12, y + 9); }
+
+  // ------------------------------------------------------------ pora roku: jaka jest, liczy publikacja/pora.js, a jak wygląda jej ulica, niebo i pogoda, mówi publikacja/noce.js razem z plikiem pory. Bez nich zostaje zwykła noc bez śniegu, ta, którą rysuje ten plik
+  const PORA = window.Pora || { nazwa: '', dzien: 0, ile: 1, data: new Date(), snieg: false, swieta: false, wpisy: {} }, AURA = { deszcz: 0, wiatr: 0, krok: 0 };      // AURA: pogoda w tej chwili
+  const NARZEDZIA = { p: p, kolo: kolo, blask: blask, raster: raster, obrazek: obrazek, K: K, los: los, spij: spij, spokoj: spokoj, OW: OW, OH: OH, WW: WW, PIETER: PIETER, PARTER: PARTER, ULICA: ULICA, MARG: MARG, TEMPO: TEMPO, KTOS: KTOS, TRAM: TRAM, pora: PORA, aura: AURA, ZWYKLE: ZWYKLE, WASKIE: WASKIE, balwan: balwan,
+    U: () => U, S: () => S, tu: () => tu, widac: j => widacRzad(j), odmaluj: (x, y, w, h) => { if (U) odmaluj(x, y, w, h); }, pokaz: () => pokaz() };
+  const NOC = window.Noce ? window.Noce(NARZEDZIA) : {}, przemaluj = X => { farba = X && X.farba ? k => { const b = X.farba(k); return b ? barwa(b) : k; } : null; T = {}; }; przemaluj(NOC);
+  Object.keys(NOC.ciemne || {}).forEach(n => { const bylo = ZWYKLE[n], f = NOC.ciemne[n]; ZWYKLE[n] = (g, s) => zaczep(f, [g, s], () => bylo(g, s)); });      // pora może też inaczej narysować ciemne okna, np. uchylić je latem
 
   // ------------------------------------------------------------ sąsiedzi: publikacja/sasiedzi.js dopisuje do list wyżej swoje sceny, lampy i plan pięter, a potem sam dba o to, co dzieje się między oknami. Bez tego pliku zostaje to, co jest tutaj
-  const SAS = window.Sasiedzi ? window.Sasiedzi({ ZWYKLE: ZWYKLE, WASKIE: WASKIE, LAMPA: LAMPA, SWIATLO: SWIATLO, PIETRA: PIETRA, LEWE: LEWE, KOT: KOT, OW: OW, OH: OH, WW: WW, PIETER: PIETER, p: p, kolo: kolo, blask: blask, raster: raster, obrazek: obrazek, K: K, los: los, spij: spij, spokoj: spokoj, mrok: mrok, KTOS: KTOS, TRAM: TRAM,
-    U: () => U, S: () => S, tu: () => tu, widac: j => widacRzad(j), odmaluj: (x, y, w, h) => { if (U) odmaluj(x, y, w, h); }, pokaz: () => pokaz() }) : null;
+  const SAS = window.Sasiedzi ? window.Sasiedzi(Object.assign({}, NARZEDZIA, { LAMPA: LAMPA, SWIATLO: SWIATLO, PIETRA: PIETRA, LEWE: LEWE, KOT: KOT, mrok: mrok, noc: NOC })) : null;
 
   // ------------------------------------------------------------ malowanie bloku: od nowa powstaje tylko to, co się zmieniło i co widać przez okno, i tylko ten kawałek jedzie do karty graficznej
   let U = null, F = null, C = null, G = null, SN = null, WAR = [], S = 0, lataj = null, znak = null;      // układ, mur, blok z oknami i jego pędzel, śnieg, warstwy od najdalszej, przewinięcie, wysyłanie kawałka do salonu, czynny znak przewijania
   const PR = [...sala.querySelectorAll('.projekt')].map(li => { const pusty = !!li.querySelector('b > .brak:not(.szkic)'), k = li.dataset.scena; li.classList.toggle('pusty', pusty); return { li: li, a: li.querySelector('figure > a'), pusty: pusty, scena: SCENY[k] ? k : 'inna', stan: li.dataset.stan || '', wl: pusty ? 0 : 2, nad: 0, zas: 1, zeton: 0, s: { poza: 2, blysk: 1, statek: 3, nuta: 1 } }; });      // wl: czy się świeci (0 do 2), nad: o ile rozjaśnione, zas: jak bardzo zasłonięte
-  const migocze = q => /prototyp/.test(q.stan), widacRzad = j => { const y = U.y0 + j * U.pietro - (tu || !lataj ? S : 0); return y > -U.pietro - 6 && y < U.h + 6; }, przes = (l, s) => Math.round(l.t * (s === undefined ? S : s) + l.b);      // z pokoju widać zawsze górę bloku
+  const migocze = q => /prototyp/.test(q.stan), widacRzad = j => { const y = U.y0 + j * U.pietro - (tu || !lataj ? S : U.zPokoju); return y > -U.pietro - 6 && y < U.h + 6 + (tu || lataj ? 0 : U.zPokoju); }, przes = (l, s) => Math.round(l.t * (s === undefined ? S : s) + l.b);      // z pokoju widać zawsze górę bloku, przesuniętą tak, żeby kot był na swojej wysokości (U.zPokoju)
   const moc = o => o.pr ? o.pr.wl ? [o.pr.scena === 'ostatnia-brama' ? chlodna : ciepla, ((o.pr.wl === 1 ? .4 : .9) + o.pr.nad * .4) * (o.pr.scena === 'salon' && ciemno() ? .3 : migocze(o.pr) ? .66 + o.pr.s.blysk * .2 : 1)] : null : o.kot ? [ciepla, .7] : o.s.jest === false || SWIATLO[o.typ] === null ? null : [SWIATLO[o.typ] || ciepla, .5];      // kolor i siła poświaty
   const klucz = o => (o.pr ? [o.pr.wl, o.pr.nad, o.pr.zas, JSON.stringify(o.pr.s), ciemno()] : [o.typ, JSON.stringify(o.kot ? KOT : o.s)]).join(), kluczMocy = o => { const l = moc(o); return l ? l[0][0] + l[1].toFixed(2) : ''; };
   function odmaluj(x, y, w, h) {                 // kawałek bloku od nowa: mur, poświaty, okna, tramwaj, a na wierzchu znak
     const X = Math.max(-MARG.l, Math.floor(x)), Y = Math.max(-MARG.g, Math.floor(y)), w1 = Math.min(U.w + MARG.p, Math.ceil(x + w)) - X, h1 = Math.min(U.wys + MARG.d, Math.ceil(y + h)) - Y; if (w1 < 1 || h1 < 1) return;
     const blisko = (o, m) => o.x - m < X + w1 && o.x + o.w + m > X && o.y - m < Y + h1 && o.y + OH + m > Y; G.save(); G.beginPath(); G.rect(X, Y, w1, h1); G.clip(); G.clearRect(X, Y, w1, h1); G.drawImage(F, X + MARG.l, Y + MARG.g, w1, h1, X, Y, w1, h1);
     G.globalCompositeOperation = 'source-atop'; U.okna.forEach(o => { const l = blisko(o, 40) && moc(o); if (l) luna(G, o, l[0], l[1]); }); G.globalCompositeOperation = 'source-over';
-    U.okna.forEach(o => { if (!blisko(o, 9)) return; malujOkno(G, o); if (o.balkon) balkon(G, o); if (U.zima) snieg(G, o); }); if (znak && znak.fasada) znak.fasada(G, U, X, Y, w1, h1); if (SAS) SAS.rysuj(G, U, X, Y, w1, h1);
-    U.lampy.forEach(l => { if (Y + h1 > l[1] - 4 && X < l[0] + 8 && X + w1 > l[0] - 8) latarnia(G, U, l[0], l[1]); }); if (U.balwan && Y + h1 > U.balwan[1] - 28) balwan(G, U.balwan[0], U.balwan[1]); if (KTOS.x !== null && Y + h1 > U.grunt - 16) pieszy(G); if (TRAM.x !== null) G.drawImage(TRAM.obrazki[TRAM.kier], TRAM.x, U.grunt - 7); if (znak && znak.rysuj) znak.rysuj(G, U); G.restore(); if (lataj) lataj(X + MARG.l, Y + MARG.g, w1, h1);
+    if (NOC.odbicie && Y + h1 > U.grunt) U.rzedy[PIETER].forEach(o => { const l = blisko(o, 40) && moc(o); if (l) zaczep(NOC.odbicie, [G, o.x, o.w, l[0][0], U]); });      // mokry bruk: okno na parterze odbija się w nim, dopóki się świeci
+    U.okna.forEach(o => { if (!blisko(o, 9)) return; malujOkno(G, o); if (o.balkon) balkon(G, o); if (U.zima) snieg(G, o); }); if (znak && znak.fasada) znak.fasada(G, U, X, Y, w1, h1); if (SAS) SAS.rysuj(G, U, X, Y, w1, h1); zaczep(NOC.rysuj, [G, U, X, Y, w1, h1]);
+    U.lampy.forEach(l => { if (Y + h1 > l[1] - 4 && X < l[0] + 8 && X + w1 > l[0] - 8) latarnia(G, U, l[0], l[1]); }); if (U.balwan && Y + h1 > U.balwan[1] - 28) balwan(G, U.balwan[0], U.balwan[1]); if (WEJSCIE && U.przed && Y + h1 > U.przed[1] - WEJSCIE.wys - 2) WEJSCIE.rysuj(G, U.przed[0], U.przed[1], WEJSCIE.s); if (KTOS.x !== null && Y + h1 > U.grunt - 16) pieszy(G); if (TRAM.x !== null) G.drawImage(TRAM.obrazki[TRAM.kier], TRAM.x, U.grunt - 7); if (znak && znak.rysuj) znak.rysuj(G, U); G.restore(); if (lataj) lataj(X + MARG.l, Y + MARG.g, w1, h1);
   }
   function rzad(j) { U.gotowe[j] = true; U.rzedy[j].forEach(o => { o.k = klucz(o); o.m = kluczMocy(o); }); const y = U.y0 + j * U.pietro - 6; odmaluj(-MARG.l, y, U.w + MARG.l + MARG.p, j < PIETER ? U.pietro + 4 : U.grunt + 26 - y); }
   function maluj() {
@@ -470,20 +494,29 @@ window.Naprzeciwko = (function () {
   }
   let reszta = 0; function domaluj(ms) { clearTimeout(reszta); reszta = setTimeout(() => { const j = U.gotowe.indexOf(false); if (j < 0) return; if (!document.hidden) rzad(j); domaluj(70); }, ms); }      // piętra, których jeszcze nie widać, powstają po cichu po jednym, żeby przewijanie nigdy na nie nie czekało
 
-  // śnieg pada tylko wtedy, gdy w bloku stoi choinka. Płatki są w różnej odległości, więc przy przewijaniu te bliższe uciekają szybciej. W świetle latarni jest ich najwięcej
+  // rzecz, która stoi przy drzwiach w innych porach niż bałwan: s to jej stan, a obrys mówi, jaki kawałek odmalować, gdy się ruszy
+  const WEJSCIE = NOC.wejscie ? Object.assign({ szer: 34, wys: 26 }, NOC.wejscie, { s: Object.assign({}, NOC.wejscie.s) }) : null, wejscieOdNowa = () => { if (U.przed) odmaluj(U.przed[0] - (WEJSCIE.szer >> 1) - 1, U.przed[1] - WEJSCIE.wys - 1, WEJSCIE.szer + 3, WEJSCIE.wys + 5); };
+  const naWejsciu = (x, y) => !!WEJSCIE && !!WEJSCIE.klik && !!U.przed && Math.abs(x - U.przed[0]) < WEJSCIE.szer / 2 && y > U.przed[1] - WEJSCIE.wys && y < U.przed[1] + 4;
+  async function zagadnij() {                    // klik w rzecz przy drzwiach: klik(s) sam zmienia stan albo oddaje kroki [[stan, ms], ...]
+    const L = WEJSCIE.klik(WEJSCIE.s, U) || [], moj = zagadnij.nr = (zagadnij.nr || 0) + 1; for (const [z, ms] of L) { Object.assign(WEJSCIE.s, z); wejscieOdNowa(); pokaz(); if (!spokoj.matches) await spij(ms); if (moj !== zagadnij.nr) return; } if (!L.length) { wejscieOdNowa(); pokaz(); }
+  }
+  // co pada: zimą i w święta śnieg, w innych porach to, co mówi NOC.pogoda. Płatki są w różnej odległości, więc przy przewijaniu te bliższe uciekają szybciej. W świetle latarni jest ich najwięcej
   const PLATKI = [];
   function padaj(ruch) {
-    const g = SN.g; g.clearRect(0, 0, U.w, U.h); if (!U.zima) return; const Z = U.h + 36, ile1 = Math.round(U.w * U.h / 1500); if (PLATKI.length < ile1 + 20) { const r = los(5 + PLATKI.length); while (PLATKI.length < 260) PLATKI.push({ x: r(), y: r(), v: r(), f: r() * 6 }); }
+    const g = SN.g; g.clearRect(0, 0, U.w, U.h); if (NOC.pogoda) NOC.pogoda(g, U, S, ruch, () => sypie(g, ruch)); else if (U.zima) sypie(g, ruch);
+  }
+  function sypie(g, ruch) {
+    const Z = U.h + 36, ile1 = Math.round(U.w * U.h / 1500); if (PLATKI.length < ile1 + 20) { const r = los(5 + PLATKI.length); while (PLATKI.length < 260) PLATKI.push({ x: r(), y: r(), v: r(), f: r() * 6 }); }
     PLATKI.slice(0, ile1 + 20 * U.lampy.length).forEach((q, i) => {
       const lampa = i >= ile1 && U.lampy[(i - ile1) % U.lampy.length], d = lampa ? 54 : Z; if (ruch) { q.y += (lampa ? 1 : .8 + q.v * 1.3) / d; q.f += .13; if (q.y > 1) { q.y -= 1; q.x = (q.x + .37) % 1; } } const fala = Math.sin(q.f) * 2.2;
       if (lampa) { const y = q.y * d; p(g, q.v > .5 ? 'k' : 'r', Math.round(lampa[0] + (q.x - .5) * (8 + y * .8) + fala), Math.round(lampa[1] + 6 + y) - S); } else p(g, q.v > .8 ? 'l' : q.v > .35 ? 'z' : 'y', Math.round(q.x * (U.w + 12) - 6 + fala), Math.round((((q.y * Z - S * (.75 + q.v * .8)) % Z) + Z) % Z) - 18, q.v > .93 ? 2 : 1, q.v > .93 ? 2 : 1);
     });
   }
 
-  function plotno(w, h, px, szyby, wyslij) {     // nowy układ i płótna. Oddaje warstwy od najdalszej: salon.js wiesza je za oknem, a bez WebGL składa je naEkran(). wyslij(x, y, w, h): co zrobić z odmalowanym kawałkiem bloku
-    const postep = U ? S / U.zakres : 0; lataj = null; U = uklad(w, h, px, szyby); U.znak = zUkladem(ZNAKI[nazwaZnaku()]); if (U.znak) U.znak.uklad(U); zaludnij(); S = poz = cel = Math.round(Math.max(0, Math.min(1, postep)) * U.zakres);
+  function plotno(w, h, px, szyby, wyslij, zPokoju) {      // nowy układ i płótna. Oddaje warstwy od najdalszej: salon.js wiesza je za oknem, a bez WebGL składa je naEkran(). wyslij(x, y, w, h): co zrobić z odmalowanym kawałkiem bloku. zPokoju(y środka okna z kotem): o ile pikseli przewinięty jest blok, gdy patrzy się na niego z pokoju
+    const postep = U ? S / U.zakres : 0; lataj = null; U = uklad(w, h, px, szyby); U.znak = zUkladem(ZNAKI[nazwaZnaku()]); if (U.znak) U.znak.uklad(U); zaludnij(); S = poz = cel = Math.round(Math.max(0, Math.min(1, postep)) * U.zakres); const zKotem = U.okna.find(o => o.kot); U.zPokoju = zPokoju && zKotem ? zPokoju(zKotem.y + OH / 2) : 0;
     const E = U.wejscie, s0 = U.szczeliny.map(s => Math.round(s.x + s.w / 2)).sort((a, b) => Math.abs(b - E.x - 17) - Math.abs(a - E.x - 17)), K1 = U.boczna ? U.rzedy[0].filter(o => o.sz === U.boczna) : []; U.lampy = [[s0.length ? s0[0] - 1 : Math.round(U.glowna.a + 6), U.grunt - 50]]; if (K1.length > 1) U.lampy.push([Math.round((K1[0].x + OW + K1[1].x) / 2) - 1, U.grunt - 50]);
-    const lx = U.lampy[0][0], bx = [lx > E.x ? E.x - 19 : E.x + E.w + 17, lx + 24, lx - 24].find(x => x > U.glowna.a + 10 && x < U.glowna.b - 10 && (x < E.x - 8 || x > E.x + E.w + 8)); U.balwan = U.zima && bx ? [bx, U.grunt + 5] : null;      // z tej strony drzwi, gdzie nie ma latarni
+    const lx = U.lampy[0][0], bx = [lx > E.x ? E.x - 19 : E.x + E.w + 17, lx + 24, lx - 24].find(x => x > U.glowna.a + 10 && x < U.glowna.b - 10 && (x < E.x - 8 || x > E.x + E.w + 8)); U.przed = bx ? [bx, U.grunt + 5] : null; U.balwan = U.zima && !WEJSCIE ? U.przed : null;      // z tej strony drzwi, gdzie nie ma latarni
     const nb = niebo(U); F = mur(U); C = plotnoN(F.width, F.height); G = pedzel(C); G.drawImage(F, 0, 0); G.translate(MARG.l, MARG.g); SN = plotnoN(w, h); SN.g = pedzel(SN);
     WAR = [{ n: 'niebo', c: nb, x: -MARG.l, y: -MARG.g, z: -7.4, t: TEMPO.niebo, b: 0 }, { n: 'blok', c: C, x: -MARG.l, y: -MARG.g, z: -6, t: 1, b: 0 }, { n: 'krzaki', c: krzaki(U), x: -MARG.l, y: U.grunt - 90, z: -5, t: TEMPO.krzaki, b: (1 - TEMPO.krzaki) * U.zakres }, { n: 'snieg', c: SN, x: 0, y: 0, z: -4.2, t: 0, b: 0 }];
     maluj(); padaj(); lataj = wyslij || null; domaluj(900); if (nazwaZnaku() !== nazwa) setTimeout(wybierzZnak); return WAR;
@@ -539,13 +572,13 @@ window.Naprzeciwko = (function () {
     [typ('cien'), L => { let idzie = false; L.forEach(s => { s.x = s.x === undefined || s.x === null ? -13 : s.x < 40 ? s.x + 1 : null; if (s.x !== null) idzie = true; }); return idzie ? 130 : [15000, 32000]; }],
     [typ('gasnie'), seria('jest', [[true, [12000, 26000]], [false, [6000, 14000]]])], [() => U.okna.filter(o => o.typ === 'klatka'), schody], [() => KTOS.x !== null || widacUlice() && performance.now() > KTOS.kiedy && !U.okna.some(o => o.typ === 'klatka') ? [KTOS] : [], idzieKtos],
     [typ('akwarium'), L => { L.forEach(s => { s.ryba = Math.max(-4, Math.min(10, (s.ryba || 0) + (Math.random() < .5 ? -1 : 1))); }); return 850; }], [typ('pies'), seria('zieje', [[true, 260], [false, 260], [true, 260], [false, 260], [true, 260], [false, [3000, 8000]]])],
-    [() => widacUlice() || TRAM.x !== null ? [TRAM] : [], jedzTramwaj], [() => U.zima ? [U] : [], () => { padaj(true); return 120; }], [() => znak && znak.zyj ? [znak] : [], L => L[0].zyj(performance.now()) || 900],
-  ].concat(SAS ? SAS.zadania : []).map(z => ({ kto: z[0], f: z[1], t: 0 }));
+    [() => widacUlice() || TRAM.x !== null ? [TRAM] : [], jedzTramwaj], [() => U.zima || NOC.pogoda ? [U] : [], () => { AURA.krok++; padaj(true); return AURA.deszcz ? 75 : 120; }], [() => WEJSCIE && WEJSCIE.ruch && U.przed && widacUlice() ? [WEJSCIE] : [], L => { const ms = L[0].ruch(L[0].s, U); wejscieOdNowa(); return ms; }], [() => znak && znak.zyj ? [znak] : [], L => L[0].zyj(performance.now()) || 900],
+  ].concat(SAS ? SAS.zadania : [], NOC.zadania || []).map(z => ({ kto: z[0], f: z[1], t: 0 }));
   function zyj() {
     clearTimeout(petla); if (!tu || spokoj.matches) return; const t = performance.now(); let zmiana = false;
     if (!document.hidden) ZADANIA.forEach(z => { if (z.t > t) return; const L = z.kto(), d = L.length ? z.f(L) : 900; z.t = t + (Array.isArray(d) ? ile(d[0], d[1]) : d); if (L.length) zmiana = true; }); if (zmiana) pokaz(); petla = setTimeout(zyj, TRAM.x !== null || znak && znak.zyj ? 55 : 120);
   }
-  function spokojnie() { PR.forEach(q => { q.s = { poza: 2, blysk: 1, statek: 3, nuta: 1 }; }); KOT.mruga = KOT.ogon = false; pustaUlica(); if (SAS) SAS.spocznij(); SCHODY.rz = -1; if (U && !SAS) U.okna.forEach(o => { if (o.s) { o.s.jest = o.typ !== 'klatka'; delete o.s.kto; o.s.x = o.typ === 'cien' ? 14 : null; } }); }
+  function spokojnie() { PR.forEach(q => { q.s = { poza: 2, blysk: 1, statek: 3, nuta: 1 }; }); KOT.mruga = KOT.ogon = false; pustaUlica(); if (WEJSCIE) Object.assign(WEJSCIE.s, NOC.wejscie.s); if (SAS) SAS.spocznij(); SCHODY.rz = -1; if (U && !SAS) U.okna.forEach(o => { if (o.s) { o.s.jest = o.typ !== 'klatka'; delete o.s.kto; o.s.x = o.typ === 'cien' ? 14 : null; } }); }
   function mrugaj(tak) { if (tu || !U || !!KOT.mruga === tak || !kocur().length) return; KOT.mruga = tak; pokaz(); }      // z pokoju, przez zwykłe okno, widać tylko, że kot mruga (woła salon.js)
 
   // ------------------------------------------------------------ sala: tabliczki pod oknami, karteczki od naszej strony szyby, przybliżanie
@@ -568,7 +601,8 @@ window.Naprzeciwko = (function () {
     }); return naj;
   }
   function rozloz() {                            // okna i tabliczki na swoje miejsca w bloku
-    const X = U.px; sala.style.setProperty('--px', X + 'px'); prost = PR.map(q => { const t = q.li.querySelector('.szyldzik'), w = Math.max(OW * X, t ? t.offsetWidth : 0); const l = q.o.x * X - (w - OW * X) / 2, L = Math.max(q.o.sz.a * X + 5, Math.min(q.o.sz.b * X - w - 5, l)); q.li.style.setProperty('--dx', L - l + 'px'); return { x: L, y: q.o.y * X, w: w, h: (OH + 13) * X }; });      // tabliczka nie wchodzi na ramę naszego okna
+    const X = U.px, kas = U.pion && znakSzyba.querySelector('.winda'), brzeg = y => kas && y + 26 > kas.offsetTop && y < kas.offsetTop + kas.offsetHeight ? kas.offsetLeft - 5 : Infinity;      // na małym telefonie kaseta windy zasłaniała koniec nazwy projektu, zanim ktokolwiek przewinął
+    sala.style.setProperty('--px', X + 'px'); prost = PR.map(q => { const t = q.li.querySelector('.szyldzik'), w = Math.max(OW * X, t ? t.offsetWidth : 0); const l = q.o.x * X - (w - OW * X) / 2, L = Math.max(q.o.sz.a * X + 5, Math.min(q.o.sz.b * X - w - 5, brzeg((q.o.y + 38) * X) - w, l)); q.li.style.setProperty('--dx', L - l + 'px'); return { x: L, y: q.o.y * X, w: w, h: (OH + 13) * X }; });      // tabliczka nie wchodzi na ramę naszego okna
     if (oKocie) { const k = U.okna.find(o => o.kot); oKocie.hidden = !k; if (k) { oKocie.style.left = k.x * X + 'px'; oKocie.style.top = k.y * X + 'px'; } powiesKota(); }
     PR.forEach((q, i) => { const r = prost[i]; q.li.style.setProperty('--ox', q.o.x * X + 'px'); q.li.style.setProperty('--oy', r.y + 'px'); q.li.style.setProperty('--bok', -Math.max(3 * X, (r.w - OW * X) / 2 + 7) + 'px'); przyklej(q, S); });
   }
@@ -583,7 +617,7 @@ window.Naprzeciwko = (function () {
   }
   function ustaw(p) {                            // woła strona.js po wejściu i po każdej zmianie rozmiaru; prawda = okna są przypięte do bloku
     wSalonie = !!p; if (!wSalonie) { const dpr = devicePixelRatio || 1, wie = Math.max(170, Math.min(300, innerHeight / 3)), px = Math.max(1, Math.round(innerHeight / wie * dpr)) / dpr, w = Math.ceil(innerWidth / px), h = Math.ceil(innerHeight / px), { X, Y } = rzut(w, h), k = (a, b, y) => ({ a: Math.max(X(a, -.03), X(a, .02)), b: Math.min(X(b, -.03), X(b, .02)), d: Y(y, -.03) }); if (!U || !WAR.length || U.w !== w || U.h !== h || lataj) plotno(w, h, px, w < h ? [{ a: w * .046, b: w * .932, d: h * 1.02 }] : [k(1.755, 2.385, .935), k(2.535, 3.225, .62)]); } else if (ekran) { ekran.remove(); ekran = null; }
-    const ok = !!U && U.sa && U.px * OW > 99; sala.classList.toggle('kotwica', ok); if (ok) { rozloz(); wybierzZnak(); } widok(); if (ok && lot) lupa(lot, 1); if (spokoj.matches) spokojnie(); if (tu) pokaz(); return ok;
+    const ok = !!U && U.sa && U.px * OW > 99; sala.classList.toggle('kotwica', ok); if (ok) { wybierzZnak(); rozloz(); } widok(); if (ok && lot) lupa(lot, 1); if (spokoj.matches) spokojnie(); if (tu) { pokaz(); odkryj(); } return ok;      // po obróceniu telefonu na szybie bywa projekt, którego jeszcze nikt nie zapalił
   }
   document.fonts.ready.then(() => { if (tu && sala.classList.contains('kotwica')) rozloz(); });      // szerokość tabliczek znamy dopiero, gdy jest krój
   const zapalone = (q, tak) => q.li.classList.toggle('swieci', tak), widacOkno = o => o.y + OH * .7 - S < U.h && o.y + OH * .5 - S > 0;
@@ -595,7 +629,7 @@ window.Naprzeciwko = (function () {
   async function rozswietl(q, kroki) { q.znany = true; const moj = zapal.nr; for (const [w, ms] of kroki || [[1, 60], [0, 70], [1, 60], [2, 90]]) { if (moj !== zapal.nr) return; q.wl = q.li.classList.contains('wskazany') ? 2 : w; pokaz(); await spij(ms); } if (moj === zapal.nr) zapalone(q, true); }
   const odkryj = () => PR.forEach(q => { if (!q.pusty && !q.znany && q.o && widacOkno(q.o) && zapal.nr && tu) rozswietl(q); });      // projekt niżej zapala się dopiero wtedy, gdy do niego dojedziesz
   let mysz = null; addEventListener('pointermove', e => { if (e.pointerType === 'mouse') mysz = [e.clientX, e.clientY]; }); H.addEventListener('pointerleave', () => { mysz = null; });
-  const wskazane = q => { const e = mysz && document.elementFromPoint(mysz[0], mysz[1]); return !!e && q.li.contains(e) || q.li.matches(':has(:focus-visible)'); };      // nie :hover, bo gdy blok jedzie pod nieruchomą myszką, przeglądarka jeszcze o tym nie wie
+  const wskazane = q => { const e = mysz && document.elementFromPoint(mysz[0], mysz[1]); return !!e && q.li.contains(e) || q.li.matches(':has(:focus-visible)') && widacOkno(q.o); };      // nie :hover, bo gdy blok jedzie pod nieruchomą myszką, przeglądarka jeszcze o tym nie wie
   async function wskaz(q, tak) { const moj = ++q.zeton, cel = tak ? 2 : 0; if (tak && !q.li.classList.contains('wskazany')) { if (sala.classList.contains('kotwica')) przyklej(q, celS()); q.li.classList.add('wskazany'); if (!spokoj.matches) reakcja(q); } else if (!tak) q.li.classList.remove('wskazany'); while (q.nad !== cel) { q.nad = spokoj.matches ? cel : q.nad + (tak ? 1 : -1); q.zas = 1 - q.nad / 2; pokaz(); if (!spokoj.matches) await spij(70); if (moj !== q.zeton) return; } }
   async function reakcja(q) { const c = { krowodrza: 'ucho', salon: 'kwak' }[q.scena]; if (c) for (const v of [1, 0, 1, 0]) { q.s[c] = v; pokaz(); await spij(120); } }      // krowa strzyże uchem, kaczka kwacze
   const patrz = x => { let z = false; const gdzie = (o, s) => { const d = Math.max(-1, Math.min(1, Math.round((x / U.px - o.x - 22) / 60))); if (s.patrzy !== d) { s.patrzy = d; z = true; } }; U.okna.forEach(o => { if (o.kot) gdzie(o, KOT); else if (o.pr && o.pr.scena === 'krowodrza') gdzie(o, o.pr.s); }); if (z) pokaz(); };      // zwierzaki w oknach wodzą za tobą wzrokiem
@@ -680,22 +714,22 @@ window.Naprzeciwko = (function () {
   }
   zaSzyba.addEventListener('click', e => {
     if (zlapany) { zlapany = false; e.preventDefault(); e.stopPropagation(); return; }      // dotknięcie, które zatrzymało jadący blok, niczego nie otwiera
-    const li = e.target.closest('.projekt'), q = li && PR.find(q => q.li === li); if (!li) { if (e.target.closest('button, a') || !U || !sala.classList.contains('kotwica') || SAS && SAS.klik(...punkt(e))) return; const o = sasiad(e); if (o) (SAS ? SAS.pstryk : pstryk)(o); return; } if (!q || !q.a || !sala.classList.contains('kotwica') || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest('.brak, figcaption a') || document.activeElement.isContentEditable) return; if (q.a.dataset.puszcza) return;      // kto pisze na karteczce w wersji roboczej, nie wpada w okno
+    const li = e.target.closest('.projekt'), q = li && PR.find(q => q.li === li); if (!li) { if (e.target.closest('button, a') || !U || !sala.classList.contains('kotwica') || SAS && SAS.klik(...punkt(e)) || NOC.klik && NOC.klik(...punkt(e))) return; if (naWejsciu(...punkt(e))) { zagadnij(); return; } const o = sasiad(e); if (o) (SAS ? SAS.pstryk : pstryk)(o); return; } if (!q || !q.a || !sala.classList.contains('kotwica') || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest('.brak, figcaption a') || document.activeElement.isContentEditable) return; if (q.a.dataset.puszcza) return;      // kto pisze na karteczce w wersji roboczej, nie wpada w okno
     if (spokoj.matches) { if (!e.target.closest('a')) q.a.click(); return; } e.preventDefault(); e.stopPropagation(); wejdz(q);
   }, true);
   PR.forEach(q => { q.li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !lot && !jak) wskaz(q, true); }); q.li.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; mysz = [e.clientX, e.clientY]; if (!lot && !jak && !wskazane(q)) wskaz(q, false); }); q.li.addEventListener('focusin', () => { if (!lot && document.activeElement.matches(':focus-visible') && sala.classList.contains('kotwica')) { dowiez(q.o); wskaz(q, true); } }); q.li.addEventListener('focusout', () => { if (!lot) wskaz(q, false); }); });
   if (oKocie) oKocie.addEventListener('focus', () => { const k = U && U.okna.find(o => o.kot); if (k && oKocie.matches(':focus-visible') && !lot) dowiez(k); });
-  sala.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !U || !tu || lot || spokoj.matches) return; patrz(e.clientX); const o = sasiad(e); lista.style.cursor = o ? 'pointer' : ''; if (SAS) SAS.nad(o); if (sala.classList.contains('kotwica')) wychylaj(e.clientX / innerWidth * 2 - 1); }); if (okno) {
+  sala.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !U || !tu || lot || spokoj.matches) return; patrz(e.clientX); const o = sasiad(e); lista.style.cursor = o || naWejsciu(...punkt(e)) ? 'pointer' : ''; if (SAS) SAS.nad(o); if (sala.classList.contains('kotwica')) wychylaj(e.clientX / innerWidth * 2 - 1); }); if (okno) {
     okno.addEventListener('close', wyjdz);
     okno.querySelector('.awers').addEventListener('click', e => { const a = e.target.closest('.oprawa') && okno.querySelector('.awers .otworz'); if (tu && a) a.click(); });      // na zrzucie widać przyciski prawdziwej strony, więc klik w zrzut do niej prowadzi
     new MutationObserver(() => { const n = okno.querySelector('.awers b'), q = lot && n && PR.find(q => q.a && q.li.querySelector('b').textContent === n.textContent); if (!q || q === lot) return; wskaz(lot, false); lot = q; wskaz(q, true); const y = q.o.y - S; if (y < 34 || y + OH + 13 > U.h) { poz = cel = konce(q.o.y - Math.round(U.h / 2 - 20)); ustawS(poz); } lupa(q, 1); }).observe(okno.querySelector('.licz'), { childList: true });      // strzałki przenoszą też tło: za kartką widać okno następnego projektu, choćby było pięć pięter niżej
   }
 
   // ------------------------------------------------------------ znak przewijania: który działa, mówi klasa „znak-...” na #naprzeciwko (opis na górze pliku)
-  const ZNAKI = {}, BAZA = document.currentScript.src, nazwaZnaku = () => (sala.className.match(/(?:^|\s)znak-([\w-]+)/) || [])[1] || '', zUkladem = z => z && z.uklad ? z : null; let nazwa = '', ulozony = null;
-  function wczytajZnak(n) { if (!n || ZNAKI[n] || document.querySelector('script[data-znak="' + n + '"]')) return; const s = document.createElement('script'); s.src = new URL('znak-' + n + '.js', BAZA); s.dataset.znak = n; document.head.append(s); }
+  const ZNAKI = {}, BAZA = document.currentScript.src, nazwaZnaku = () => (sala.className.match(/(?:^|\s)znak-([\w-]+)/) || [])[1] || '', zUkladem = z => z && z.uklad ? z : null; let nazwa = '', ulozony = null, wymiar = '';
+  function wczytajZnak(n) { if (!n || ZNAKI[n] || document.querySelector('script[data-znak="' + n + '"]')) return; const s = document.createElement('script'); s.src = new URL('znak-' + n + '.js' + new URL(BAZA).search, BAZA); s.dataset.znak = n; document.head.append(s); }
   function wybierzZnak() {
-    const n = nazwaZnaku(), z = ZNAKI[n] || null, nowy = ulozony !== U; if (!U) return; ulozony = U; if (n === nazwa && z === znak) { if (!znak || !nowy) return; if (znak.uloz) znak.uloz(U, { zBlokiem: znakBlok, naSzybie: znakSzyba }); U.gotowe.fill(false); maluj(); domaluj(200); return; }
+    const n = nazwaZnaku(), z = ZNAKI[n] || null, wym = innerWidth + 'x' + innerHeight, nowy = ulozony !== U || wymiar !== wym; if (!U) return; ulozony = U; wymiar = wym; if (n === nazwa && z === znak) { if (!znak || !nowy) return; if (znak.uloz) znak.uloz(U, { zBlokiem: znakBlok, naSzybie: znakSzyba }); U.gotowe.fill(false); maluj(); domaluj(200); return; }      // wymiar: na iPhonie prawdziwe wymiary okna potrafią przyjść już po układzie bloku, więc znak układa się wtedy jeszcze raz
     wczytajZnak(n);
     const mury = znak && znak.mur || z && z.mur; if (znak && znak.wylacz) znak.wylacz(); znakBlok.replaceChildren(); znakSzyba.replaceChildren(); znak = z; nazwa = n; if (U.znak !== zUkladem(z)) { WAR = []; dispatchEvent(new Event('resize')); return; }      // znak przestawia okna: salon.js i ustaw() biorą nowe płótna, tak jak po zmianie rozmiaru
     if (z && z.uloz) z.uloz(U, { zBlokiem: znakBlok, naSzybie: znakSzyba });
@@ -711,6 +745,6 @@ window.Naprzeciwko = (function () {
   return {
     plotno: plotno, okno: malujOkno, balkon: balkon, luna: luna, sasiedzi: SAS, ustaw: ustaw, mrugaj: mrugaj, przes: przes, warstwy: () => WAR, stan: () => ({ uklad: U, projekty: PR, maluj: maluj }), kot: () => { const k = U && U.okna.find(o => o.kot); return k ? [k.x + 2, k.y + 2, OW - 4, OH - 4, 12 + (KOT.patrzy || 0)] : null; },
     przewin: (v, o) => { if (U) jedzDo(v * U.zakres, o); }, przewinO: (px, o) => { if (U) jedzDo((jak === 'cel' && klatka ? cel : S) + px, o); }, doPietra: (n, o) => { if (U) jedzDo((1 - n / PIETER) * U.zakres, o); }, get postep() { return dane().postep; }, get pietro() { return dane().pietro; }, get przewijal() { return przewijal; }, get s() { return S; }, get uklad() { return U; },
-    znak: (n, z) => { ZNAKI[n] = z; if (nazwaZnaku() === n) wybierzZnak(); }, odmaluj: (x, y, w, h) => { if (U) odmaluj(x, y, w, h); }, pokaz: pokaz, ktos: KTOS, pedzel: { p: p, kolo: kolo, blask: blask, raster: raster, obrazek: obrazek, K: K, spij: spij, spokoj: spokoj },
+    znak: (n, z) => { ZNAKI[n] = z; if (nazwaZnaku() === n) wybierzZnak(); }, odmaluj: (x, y, w, h) => { if (U) odmaluj(x, y, w, h); }, pokaz: pokaz, ktos: KTOS, noc: NOC, pora: PORA, przemaluj: przemaluj, pedzel: { p: p, kolo: kolo, blask: blask, raster: raster, obrazek: obrazek, K: K, spij: spij, spokoj: spokoj },
   };
 })();

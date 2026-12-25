@@ -1,5 +1,6 @@
 /* Sąsiedzi naprzeciwko: kto mieszka w zwykłych oknach bloku, co robi wieczorem i co łączy go z innym oknem.
    Blok, okna projektów i przewijanie są w naprzeciwko.js. Ten plik wczytuje się przed nim, a naprzeciwko.js woła Sasiedzi(N) raz, na starcie. Bez tego pliku zostają prostsze sceny stamtąd.
+   Tutaj mieszkają ci, którzy są przez cały rok i w święta. Sąsiedzi wiosny, lata, jesieni i zimy są w plikach publikacja/pora-<nazwa>.js i podmieniają wybrane piętra (opis na górze pora.js).
    Wszystkie sceny naraz, w powiększeniu i w ruchu: nowa/narzedzia/plansza-sasiadow.html (na dwuklik).
 
    ZASADA. Jedna mała lampa, ciemne kształty z cienką krawędzią światła i jedna kolorowa rzecz, która opowiada resztę. Żadne okno sąsiada nie jest jaśniejsze od okien projektów.
@@ -508,9 +509,9 @@ window.Sasiedzi = function (N) {
   scena('balkon', {                              // wyszedł na chwilę popatrzeć. Pomachaj mu, odmacha
     balkon: 'pusty', oczy: [[21, 8]], klatki: [{ para: 0 }, { para: 1 }, { macha: 1 }, { macha: 2 }],
     rysuj(g, s) {
-      const f = s.para || 0, z = N.U() && N.U().zima; sciana(g, ['k', 'j', 'i', 'h', 'g', 'f'], 20, 8, 34); p(g, 'd', 32, 6, 7, 26); cien(g, 20, 9, 28, .86); p(g, 'b', 12, 0, 1, 2); p(g, 'q', 9, 2, 7, 1); p(g, 'p', 8, 3, 9, 2); p(g, 'l', 9, 5, 7, 1);
+      const f = s.para || 0, U = N.U(), z = U && U.zima, C = z && (U.swieta ? ['I', 'I', 'H'] : ['4', 's', 'a']); sciana(g, ['k', 'j', 'i', 'h', 'g', 'f'], 20, 8, 34); p(g, 'd', 32, 6, 7, 26); cien(g, 20, 9, 28, .86); p(g, 'b', 12, 0, 1, 2); p(g, 'q', 9, 2, 7, 1); p(g, 'p', 8, 3, 9, 2); p(g, 'l', 9, 5, 7, 1);
       for (let x = 0; x < 6; x++) p(g, x % 3 ? 'n' : 'o', x, 0, 1, 32); for (let x = 34; x < 40; x++) p(g, x % 3 ? 'n' : 'o', x, 0, 1, 32); p(g, 'c', 27, 0, 2, 32); p(g, 'e', 27, 0, 1, 32);
-      wklej(g, NA_BALKONIE, 12, 4); if (z) { p(g, 'I', 16, 4, 8, 3); p(g, 'l', 16, 6, 8, 1); p(g, 'l', 19, 2, 2, 2); p(g, 'I', 16, 11, 8, 2); p(g, 'I', 22, 13, 2, 4); p(g, 'H', 16, 12, 8, 1); }
+      wklej(g, NA_BALKONIE, 12, 4); if (z) { p(g, C[0], 16, 4, 8, 3); p(g, 'l', 16, 6, 8, 1); p(g, 'l', 19, 2, 2, 2); p(g, C[1], 16, 11, 8, 2); p(g, C[1], 22, 13, 2, 4); p(g, C[2], 16, 12, 8, 1); }      // w święta czapka Mikołaja, w styczniu zwykła
       p(g, 'x', 18, 17, 4, 4); p(g, 'y', 18, 17, 4, 1); p(g, 'x', 22, 18, 1, 2); if (!s.macha) [[18, 14 - f], [20, 13 + f]].forEach(q => p(g, 'l', q[0], q[1], 1, 2));
       if (s.macha) { const d = s.macha === 1 ? 0 : 3; p(g, 'b', 25, 13, 5, 4); [0, 1, 2].forEach(i => linia(g, 'b', 27 + i, 14, 30 + i + d, 7)); p(g, 'g', 30 + d, 2, 4, 5); p(g, 'g', 29 + d, 4, 1, 2); p(g, 'i', 30 + d, 2, 1, 3); p(g, 'b', 31 + d, 2, 1, 2); p(g, 'b', 33 + d, 2, 1, 2); }
     },
@@ -805,36 +806,38 @@ window.Sasiedzi = function (N) {
   scena('choinka', { slupek: true, rysuj: DAWNE.choinka, noc(g, s) { DAWNE.ciemne(g, { r: 0 }); CHOINKA.forEach((q, i) => { if ((i + (s.lampki || 0)) % 3) p(g, ['u', 'I', 'F'][i % 3], q[0], q[1]); }); p(g, 's', 14, 3, 3, 3); } });
   scena('telewizor', { slupek: true, rysuj: DAWNE.telewizor, oczy: [[6, 16], [13, 17]] }); scena('czyta', { slupek: true, rysuj: DAWNE.czyta, oczy: [[21, 14]] }); scena('roleta', { slupek: true, rysuj: DAWNE.roleta });
   const oczy = (g, L) => L.forEach(([x, y, k, odstep, duze]) => { const w = k && !duze ? 1 : 2; [0, odstep || (k ? 2 : 4)].forEach(d => p(g, k || 'l', x + d, y, w, w)); });      // para oczu w ciemności: ludzie mają białe, zwierzęta mniejsze i kolorowe
-  Object.keys(SC).forEach(n => {                 // każda scena umie dwie rzeczy: siebie i ciemny pokój, w którym przez chwilę widać oczy
+  const zamelduj = n => {                        // każda scena umie dwie rzeczy: siebie i ciemny pokój, w którym przez chwilę widać oczy
     const q = SC[n]; if (q.swiatlo) N.SWIATLO[n] = q.swiatlo; DAWNE[n] = (g, s) => { if (s.jest !== false) { q.rysuj(g, s); return; } if (q.noc) q.noc(g, s); else DAWNE.ciemne(g, { r: 0 }); if (s.oczy) oczy(g, q.oczy || []); };
-  });
+  }; Object.keys(SC).forEach(zamelduj);
 
   // ------------------------------------------------------------ kto gdzie mieszka. Od dachu w dół, po jednym wpisie na piętro: „scena:miejsce”, gdzie 0 to lewa kolumna, a 1 prawa
   // „a/b”: b mieszka tu poza świętami. „:1|0”: na telefonie, w dwóch kolumnach, inne miejsce, a bez kreski na telefonie tej sceny nie ma od razu.
   // Na każdym piętrze jedno mocne okno, reszta ciemna. Razem trzymają się: skrzypce i tańczący dwa piętra wyżej, impreza i miotła pod nią, babcia i ciemne okna pod nią (tam schodzi szalik), dwie puszki w jednej kolumnie
-  const GLOWNA = ['choinka/teleskop:0|1', '', 'tancza:1|1', 'babcia:.5|0', 'skrzypce:1|1 swiecznik:0', 'wigilia/planszowka:1|1', 'balkon:0|0', 'sztaluga:0', 'impreza:0|0', 'miotla:0|0 schody:.5|1', 'czeka:1|1 papuga:0'],
-    BOCZNA = ['', 'teleskop/telewizor:1', 'zasnal:0', 'latarka:1', 'puszkaA:1', 'szopka/domek:0', 'lodowka:1', 'puszkaB:1', 'pierniki/ciasto:0', 'lornetka:1', 'roleta:1'];
+  // Pora roku podmienia wybrane piętra (pola glowna i boczna w jej pliku), reszta zostaje taka, jak tutaj
+  const NOC = N.noc || {}, zPora = (L, P) => L.map((w, j) => P && P[j] !== undefined ? P[j] : w);
+  const GLOWNA = zPora(['choinka/teleskop:0|1', '', 'tancza:1|1', 'babcia:.5|0', 'skrzypce:1|1 swiecznik:0', 'wigilia/planszowka:1|1', 'balkon:0|0', 'sztaluga:0', 'impreza:0|0', 'miotla:0|0 schody:.5|1', 'czeka:1|1 papuga:0'], NOC.glowna),
+    BOCZNA = zPora(['', 'teleskop/telewizor:1', 'zasnal:0', 'latarka:1', 'puszkaA:1', 'szopka/domek:0', 'lodowka:1', 'puszkaB:1', 'pierniki/ciasto:0', 'lornetka:1', 'roleta:1'], NOC.boczna);
   // ci czekają w ciemnych oknach, aż ktoś zapali światło: ty albo oni sami, gdy wrócą do domu
-  const CZEKAJA = ['kotRyba', 'papuga', 'lornetka', 'joga', 'maluja', 'kolejka', 'domek', 'dzungla', 'pierogi', 'ciemnia', 'suszarka', 'sztaluga', 'latarka', 'lodowka', 'zasnal', 'pierniki/ciasto', 'szopka', 'planszowka', 'teleskop'];
+  const CZEKAJA = (NOC.czekaja || []).concat(['kotRyba', 'papuga', 'lornetka', 'joga', 'maluja', 'kolejka', 'domek', 'dzungla', 'pierogi', 'ciemnia', 'suszarka', 'sztaluga', 'latarka', 'lodowka', 'zasnal', 'pierniki/ciasto', 'szopka', 'planszowka', 'teleskop']);
   const START = { impreza: { takt: 1 }, puszkaA: { mowi: 1 }, pierogi: { ile: 5 }, kotRyba: { ryba: 6 }, schody: { jest: false } };      // od czego scena zaczyna, gdy nie od zera
   const CHWILOWE = ['oczy', 'cisza', 'smiech', 'leci', 'kto', 'obrot', 'wywrot', 'macha', 'nakryty', 'hau', 'nanas', 'udaje', 'biale', 'lezy', 'jak', 'lapa', 'blysk'];      // stany, które mijają. Nikt w nich nie zastyga, gdy wychodzisz z sali
 
   const okna = n => N.U() ? N.U().okna.filter(o => o.sz && o.typ === n) : [], pierwsze = n => okna(n)[0] || null, swieci = o => !!o && o.s.jest !== false && !ciemne.test(o.typ), widac = o => N.widac(o.rz);
   const ile = (a, b) => a + Math.random() * (b - a), teraz = () => performance.now(), losowy = L => L[Math.floor(Math.random() * L.length)];
   let nastepni = [], SZAL = null, PRANIE = null, SZNUREK = null;      // kolejka do ciemnych okien i rzeczy, które wiszą między oknami
-  function osadz(o, n) { const d = new Date(); o.typ = n; o.jasne = true; o.gra = false; o.s = Object.assign({ r: o.s.r, jest: true }, START[n]); if (n === 'zasnal' && N.U().zima && !(d.getMonth() === 11 && d.getDate() < 25)) o.s.mikolaj = 1; }
+  function osadz(o, n) { const d = N.pora.data; o.typ = n; o.jasne = true; o.gra = false; o.s = Object.assign({ r: o.s.r, jest: true }, START[n]); if (n === 'zasnal' && N.pora.swieta && !(d.getMonth() === 11 && d.getDate() < 25)) o.s.mikolaj = 1; }
   function zaludnij(U) {                         // woła naprzeciwko.js, gdy projekty i czarny kot mają już swoje okna, a reszta jest ciemna
-    const wolne = o => o.sz && o.w === OW && !o.pr && !o.kot && !o.jasne, tu = n => { const [a, b] = n.split('/'); return b && !U.zima ? b : a; }, ileKolumn = sz => U.rzedy[0].filter(o => o.sz === sz && o.w === OW).length, sa = new Set();
+    const wolne = o => o.sz && o.w === OW && !o.pr && !o.kot && !o.jasne, tu = n => { const [a, b] = n.split('/'); return b && !U.swieta ? b : a; }, ileKolumn = sz => U.rzedy[0].filter(o => o.sz === sz && o.w === OW).length, sa = new Set();
     U.okna.forEach(o => { if (o.typ === 'klatka') o.typ = 'schodki'; }); const pion = U.okna.some(o => o.typ === 'schodki');
     [[U.glowna, GLOWNA, ileKolumn(U.glowna) < 3], [U.boczna, BOCZNA, false]].forEach(([sz, plan, wasko]) => { if (sz) U.rzedy.forEach((rz, j) => {
       const R = rz.filter(o => o.sz === sz && o.w === OW), gdzie = o => R.length > 1 ? R.indexOf(o) / (R.length - 1) : .5;
       (plan[j] || '').split(' ').filter(Boolean).forEach(t => {
-        const [co, k] = t.split(':'), m = k.split('|')[wasko ? 1 : 0], n = tu(co), W = R.filter(wolne); if (m === undefined || !W.length || R.length > 2 && W.length < 2 || n === 'swiecznik' && !U.zima || n === 'schody' && (pion || U.klatka)) return;      // U.klatka: w bloku jedzie winda, więc nikt nie chodzi po schodach
+        const [co, k] = t.split(':'), m = k.split('|')[wasko ? 1 : 0], n = tu(co), W = R.filter(wolne); if (!SC[n]) { console.warn('nie ma sceny „' + n + '”, a ma mieszkać w rzędzie ' + j); return; } if (m === undefined || !W.length || R.length > 2 && W.length < 2 || n === 'swiecznik' && !U.swieta || n === 'schody' && (pion || U.klatka)) return;      // U.klatka: w bloku jedzie winda, więc nikt nie chodzi po schodach
         const o = W.reduce((a, b) => Math.abs(gdzie(b) - m) < Math.abs(gdzie(a) - m) ? b : a); osadz(o, n); o.balkon = SC[n].balkon || null; sa.add(n);
       });
     }); });
     U.okna.filter(o => o.sz && o.balkon === 'pranie').forEach((o, i) => { o.balkon = [null, 'antena', 'rower'][i % 3]; });      // pranie wisi już na sznurku między balkonami, drugie takie samo byłoby z szablonu
-    nastepni = CZEKAJA.map(tu).filter(n => !sa.has(n) && (n !== 'szopka' || U.zima)); powies(U);
+    nastepni = CZEKAJA.map(tu).filter(n => SC[n] && !sa.has(n) && (n !== 'szopka' || U.swieta)); powies(U);
   }
 
   // ------------------------------------------------------------ klik: światło gaśnie albo się zapala, a niektórzy mają z tym kłopot
@@ -924,7 +927,7 @@ window.Sasiedzi = function (N) {
   const KLATKA = { faza: 0, kiedy: 0, t: 0, kto: '', n: 0, stoi: 0 }, niechCzeka = () => { if (N.KTOS.x === null) N.KTOS.kiedy = Infinity; };      // na ulicę wychodzi się dopiero po zejściu ze schodów
   function naKlatce(L) {
     const s = L[0].s, k = KLATKA, U = N.U(), wDol = k.kto === 'pies'; niechCzeka();
-    if (!k.faza) { const kto = U.zima ? ['koleda', 'pies', 'prezent', 'pies'] : ['pies', 'dywan']; k.kto = kto[k.n++ % kto.length]; k.faza = 1; k.t = k.kto === 'pies' ? 9.5 : -1.5; k.stoi = k.kto === 'koleda' ? 8 : 0; s.jest = true; s.kto = ''; return 620; }
+    if (!k.faza) { const kto = U.swieta ? ['koleda', 'pies', 'prezent', 'pies'] : ['pies', 'dywan']; k.kto = kto[k.n++ % kto.length]; k.faza = 1; k.t = k.kto === 'pies' ? 9.5 : -1.5; k.stoi = k.kto === 'koleda' ? 8 : 0; s.jest = true; s.kto = ''; return 620; }
     if (k.faza === 1) { s.kto = k.kto; s.t = k.t; if (k.t === 4 && k.stoi > 0) { k.stoi--; s.obrot = k.stoi % 2; return 380; } delete s.obrot; k.t += wDol ? -.5 : .5; if (k.t < -2.5 || k.t > 12.5) k.faza = 2; return 125; }      // kolędnicy stają na chwilę, a gwiazda się kręci
     s.kto = ''; s.jest = false; k.faza = 0; k.kiedy = teraz() + ile(8000, 16000); if (wDol) N.KTOS.kiedy = teraz() + 300; return 500;
   }
@@ -938,7 +941,7 @@ window.Sasiedzi = function (N) {
     });
   };
   function wPionie(L) {                          // L: okna klatki od góry
-    const k = KLATKA; niechCzeka(); if (!k.faza) { k.kto = N.U().zima && !(k.n++ % 2) ? 'koleda' : 'pies'; const V = L.map((o, i) => i).filter(i => widac(L[i])); k.o = k.kto === 'pies' ? V[0] : V[V.length - 1]; k.faza = 1; k.i = k.kto === 'pies' ? 8 : -3; }
+    const k = KLATKA; niechCzeka(); if (!k.faza) { k.kto = N.U().swieta && !(k.n++ % 2) ? 'koleda' : 'pies'; const V = L.map((o, i) => i).filter(i => widac(L[i])); k.o = k.kto === 'pies' ? V[0] : V[V.length - 1]; k.faza = 1; k.i = k.kto === 'pies' ? 8 : -3; }
     const wDol = k.kto === 'pies', o = L[k.o], nast = L[k.o + (wDol ? 1 : -1)], blisko = wDol ? k.i < 3 : k.i > 4; L.forEach(q => { q.s.jest = q === o || q === nast && blisko; if (q !== o) delete q.s.kto; }); o.s.co = k.kto; if (wDol && k.i > 5) delete o.s.kto; else o.s.kto = k.i; k.i += wDol ? -1 : 1;
     if (wDol ? k.i >= 0 : k.i <= 10) return 130; k.o += wDol ? 1 : -1; k.i = wDol ? 5 : 0; if (L[k.o] && (wDol || widac(L[k.o]))) return 130;
     k.faza = 0; k.kiedy = teraz() + ile(9000, 18000); L.forEach(q => { q.s.jest = false; delete q.s.kto; }); if (wDol) N.KTOS.kiedy = teraz() + 300; return 500;
@@ -1037,7 +1040,7 @@ window.Sasiedzi = function (N) {
   }
 
   function rysuj(g, U, x, y, w, h) {             // woła naprzeciwko.js przy każdym odmalowaniu kawałka x, y, w, h
-    if (przestawione(U)) powies(U); const tu = (a, b, c, d) => a < x + w && c > x && b < y + h && d > y, na = U.zima && pierwsze('balkon'), rzecz = q => { if (tu(q.x - 1, q.y - 1, q.x + 13, q.y + 14)) UBRANIA[q.n][2](g, q.x, q.y, q.f % 2); };
+    if (przestawione(U)) powies(U); const tu = (a, b, c, d) => a < x + w && c > x && b < y + h && d > y, na = U.swieta && pierwsze('balkon'), rzecz = q => { if (tu(q.x - 1, q.y - 1, q.x + 13, q.y + 14)) UBRANIA[q.n][2](g, q.x, q.y, q.f % 2); };
     if (na && tu(na.x - 4, na.y + 24, na.x + OW + 6, na.y + 30)) for (let i = 0; i < 9; i++) p(g, ['u', 'I', 'F'][i % 3], na.x - 2 + i * 6, na.y + 25 + [0, 1, 2, 1][i % 4], 2, 2);      // w święta na poręczy wiszą lampki
     if (SZNUREK && tu(SZNUREK.x - 3, SZNUREK.A.y + 30, SZNUREK.x + 9, SZNUREK.B.y + 6)) sznurek(g); if (SZAL && tu(SZAL.x - 3, SZAL.y, SZAL.x + 8, SZAL.y + SZAL.dl + 6)) szalik(g);
     if (PRANIE) { if (tu(PRANIE.x1 - 2, PRANIE.y - 4, PRANIE.x2 + 3, PRANIE.y + 26)) pranie(g); PRANIE.leza.forEach(rzecz); if (PRANIE.leci) rzecz(PRANIE.leci); }
@@ -1052,10 +1055,21 @@ window.Sasiedzi = function (N) {
     if (SZNUREK) { SZNUREK.i = null; SZNUREK.czeka = 3; mowi(0); D.push([SZNUREK.x - 3, SZNUREK.y1, 7, SZNUREK.y2 - SZNUREK.y1]); } if (PRANIE) { PRANIE.leza.concat(PRANIE.leci || []).forEach(q => D.push([q.x - 1, q.y - 1, 14, 15])); PRANIE.leza = []; PRANIE.leci = null; PRANIE.rzeczy.forEach(r => { r.spadlo = false; }); D.push([PRANIE.x1, PRANIE.y, PRANIE.x2 - PRANIE.x1, 24]); }
     U.okna.forEach(o => { if (!o.sz || o.pr || o.kot || !SC[o.typ] && o.typ !== 'schodki') return; o.nr = (o.nr || 0) + 1; o.gra = false; CHWILOWE.forEach(k => { delete o.s[k]; }); if (/^schod/.test(o.typ)) o.s.jest = false; });
     if (N.spokoj.matches) {                      // bez ruchu też jest na co patrzeć: na klatce ktoś stoi, a rudy kot siedzi na parapecie
-      const o = pierwsze('schody'), q = chodnik(U.glowna, 1).find(q => !q.o.pr && !q.o.kot && !q.o.balkon && q.o.w === OW); if (o) Object.assign(o.s, { jest: true, kto: U.zima ? 'koleda' : 'pies', t: 4 }); if (q) { Object.assign(c, { T: [q], x: q.a + 20, y: q.y, kier: 1, k: 0, siedzi: 1 }); D.push(obrysKota(c)); }
+      const o = pierwsze('schody'), q = chodnik(U.glowna, 1).find(q => !q.o.pr && !q.o.kot && !q.o.balkon && q.o.w === OW); if (o) Object.assign(o.s, { jest: true, kto: U.swieta ? 'koleda' : 'pies', t: 4 }); if (q) { Object.assign(c, { T: [q], x: q.a + 20, y: q.y, kier: 1, k: 0, siedzi: 1 }); D.push(obrysKota(c)); }
     }
     D.forEach(q => N.odmaluj(...q));
   }
+
+  // ------------------------------------------------------------ sceny pory roku: pole sceny(S) w publikacja/pora-<nazwa>.js. S to wszystkie pędzle i pomocnicy z tego pliku, a scena() przyjmuje też ruch, reakcję na klik i stan na start (opis na górze pora.js)
+  const S = Object.assign({}, NOC.pedzle, N, {
+    linia: linia, wklej: wklej, sciana: sciana, cien: cien, kontur: kontur, lampaStoi: lampaStoi, lampaWisi: lampaWisi, rameczka: rameczka, podloga: podloga, nutka: nutka, chrapie: chrapie, lustro: lustro, sceny: SC, dawne: DAWNE,
+    licz: licz, cykl: cykl, graj: graj, naChwile: naChwile, zmien: zmien, dalej: dalej, gasnij: gasnij, zapal: zapal, okna: okna, pierwsze: pierwsze, swieci: swieci, widacOkno: widac, losowy: losowy, ile: ile, teraz: teraz,
+  });
+  const dopisz = pora => (n, o) => { if (SC[n]) console.warn('scena „' + n + '” już jest, nowa ją zastępuje'); SC[n] = Object.assign({ pora: pora }, o); zamelduj(n); if (o.start) START[n] = o.start; if (o.klik) KLIK[n] = o.klik; if (o.chwilowe) CHWILOWE.push(...o.chwilowe); (o.ruch || []).forEach(f => zadania.push([zyje(n), f])); };
+  const dorysuj = pora => (n, f) => {            // ten sam sąsiad, a na nim coś z tej pory: słomkowy kapelusz, koc, kubek. Na planszy stoi obok jako osobna scena
+    const q = SC[n], z = Object.assign({}, q, { rysuj(g, s) { q.rysuj(g, s); f(g, s); } }); if (NOC.pory) dopisz(pora)(n + '-' + pora, Object.assign(z, { opis: (q.opis || n) + ', ta sama osoba' })); else { SC[n] = z; zamelduj(n); }
+  };
+  Object.entries(NOC.pory || { [N.pora.nazwa]: NOC }).forEach(([pora, X]) => { if (X.sceny) try { X.sceny(Object.assign({}, S, { scena: dopisz(pora), dorysuj: dorysuj(pora) })); } catch (e) { console.error('pora-' + pora + '.js: sceny się nie wczytały.', e); } });
 
   N.PIETRA.length = N.LEWE.length = 0;           // rozkład pięter jest teraz tutaj
   return { sceny: SC, szeroka: n => !!SC[n] && !SC[n].slupek, luna: n => [N.SWIATLO[n] || ['e', 'd', 'c'], .5], zadania: zadania, zaludnij: zaludnij, rysuj: rysuj, spocznij: spocznij, klik: klik, nad: nad, pstryk: pstryk, stan: () => ({ kocur: KOCUR, klatka: KLATKA, wraca: WRACA, pranie: PRANIE, szal: SZAL, sznurek: SZNUREK, piernik: PIERNIK }) };
