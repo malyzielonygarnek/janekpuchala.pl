@@ -6,8 +6,10 @@
   const zapas = {}, pamiec = { czytaj: function (k) { let v = null; try { v = localStorage.getItem(k); } catch (e) {   } return v === null && k in zapas ? zapas[k] : v; }, zapisz: function (k, v) { zapas[k] = String(v); try { localStorage.setItem(k, v); } catch (e) {   } } };
   H.classList.add('js');
   $$('.przelacz-ruch').forEach(function (b) { if (H.dataset.ruch === 'mniej') $('span', b).textContent = 'więcej ruchu'; b.addEventListener('click', function () { const na = H.dataset.ruch === 'mniej' ? 'zwykly' : 'mniej'; let trwale = false; pamiec.zapisz('ruch', na); try { trwale = localStorage.getItem('ruch') === na; } catch (e) {   } location.href = location.pathname + (na === 'mniej' && !trwale ? '?ruch=mniej' : ''); }); });
+  const GLOWNA = location.pathname.replace(/\/zwykla\/?$/, '/');
+  if (H.classList.contains('zwykla') && location.protocol === 'https:' && GLOWNA === '/') history.replaceState(null, '', '/zwykla' + location.hash);
   $$('.przelacz-wersje').forEach(function (b) {
-    b.addEventListener('click', function () { const na = H.classList.contains('zwykla') ? 'salon' : 'zwykla'; pamiec.zapisz('wersja', na); location.href = location.pathname + (na === 'zwykla' ? '?zwykla' : ''); });
+    b.addEventListener('click', function () { const na = H.classList.contains('zwykla') ? 'salon' : 'zwykla'; pamiec.zapisz('wersja', na); location.href = GLOWNA + (na === 'zwykla' ? '?zwykla' : ''); });
   });
   const okno = $('#powiekszenie'), awers = $('.awers', okno), rewers = $('.rewers', okno), ODB = $$('.odbitka a'), RAM = $$('.rama figure > a:not([href^="#"]), .projekt figure > a, .zlota a, .spacery a'), odwr = $('.odwroc-kartke', okno), MAIL = ($('.paski a') || {}).href || ''; let zestaw = ODB, nr = 0, zdjete = null, obok = [];
   function odwroc(tak) { rewers.hidden = !tak; okno.classList.toggle('odwrocona', tak); odwr.textContent = tak ? 'odwróć' : zestaw === ODB ? 'odwróć i napisz' : 'zobacz tył'; }
