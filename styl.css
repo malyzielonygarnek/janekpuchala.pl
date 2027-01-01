@@ -803,6 +803,7 @@ dialog::backdrop { z-index: 50; }
 .kotwica .muzealne:has(li:nth-child(5)) { gap: 10px; }
 .kotwica .muzealne:has(li:nth-child(5)) li { --t: 1px; flex: 1 1 0; font-size: 14px; }
 @media (max-height: 860px) { .kotwica .muzealne:has(li:nth-child(5)) { top: calc(var(--m) * .505); } .kotwica .muzealne:has(li:nth-child(5)) li { font-size: 12.5px; line-height: 1.2; } .kotwica .muzealne:has(li:nth-child(5)) li > div { padding: 4px 10px 6px; } }
+.kotwica .jedna-rama .portret { width: calc(var(--m) * 1.01); height: calc(var(--m) * 1.2); left: calc(var(--m) * -.505); }
 .salon .plynie .dwie-ramy { width: min(440px, 100% - 44px); margin: 24px auto 90px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
 .plynie .portret { aspect-ratio: 4 / 4.7; }
 .plynie .kanwa { padding: 16px 20px 22px; font-size: 18px; row-gap: calc(var(--k) * 8); }
@@ -814,6 +815,8 @@ dialog::backdrop { z-index: 50; }
   .plynie .makatka { --k: 2.5px; }
   .salon .plynie .muzealne { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 }
+@media (min-width: 861px) { .salon .plynie .jedna-rama { width: min(460px, 100% - 90px); grid-template-columns: minmax(0, 1fr); } }
+.zwykla .jedna-rama { grid-template-columns: minmax(0, 420px); }
 @media (max-width: 860px) {
   #o-mnie { --t: 1.34px; }
   .muzealne li { --t: 1.34px; }
