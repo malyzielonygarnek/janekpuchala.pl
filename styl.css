@@ -1252,7 +1252,7 @@ a.zrodlo:hover { color: var(--rdza); }
 .zgaszone #wierzba .ptak { filter: brightness(.8); }
 .salon .spacery { position: absolute; left: 0; top: 0; width: 100%; }
 .salon .spacery li { position: absolute; }
-.salon .ramka { position: relative; --t: var(--ts, 1.34px); display: block; margin-top: var(--gora, 0); padding: calc(var(--t) * 12); background: #28180f; }
+.salon .ramka { position: relative; --t: var(--ts, 1.34px); display: block; padding: calc(var(--t) * 12); background: #28180f; }
 .salon .ramka[data-ramka="czarna"] { padding: calc(var(--t) * 14); }
 .salon .ramka[data-ramka="listewka"] { padding: calc(var(--t) * 10); }
 .salon .ramka.w-ramie { background: none; }

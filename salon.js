@@ -325,7 +325,7 @@
   }
   const WYM = window.WYMIARY || {};
   function obraz(n, sciana, a, y, o) {
-    o = o || {}; const w = (o.w || (WYM[n] || [.4])[0]) * (o.sk || 1), h = (WYM[n] ? WYM[n][1] / WYM[n][0] * w : w), g = .022;
+    o = Object.assign(sciana === 'z' ? { grupa: 'zachod' } : {}, o); const w = (o.w || (WYM[n] || [.4])[0]) * (o.sk || 1), h = (WYM[n] ? WYM[n][1] / WYM[n][0] * w : w), g = .022;
     const m = sciana === 'z' ? M(ZACH + g / 2, y, a, PI / 2, 0, o.krzywo || 0) : sciana === 'p' ? M(a, y, D - g / 2, PI, 0, o.krzywo || 0)
       : sciana === 'w' ? M(W - g / 2, y, a, -PI / 2, 0, o.krzywo || 0) : M(a, y, g / 2, 0, 0, o.krzywo || 0);
     dodaj('kolor', new T.BoxGeometry(w, h, g), o.rama || '#2a1b12', m, { grupa: o.grupa });
@@ -333,7 +333,7 @@
     dodaj('obraz:' + n, pl, '#ffffff', m, { grupa: o.grupa });
     if (o.kaczka !== undefined) {
       const k = o.kaczka * w / 2;
-      if (sciana === 'z') kaczka(ZACH + .03, y + h / 2, a - k, PI / 2, 1.15); else if (sciana === 'p') kaczka(a - k, y + h / 2, D - .03, PI, 1.15);
+      if (sciana === 'z') kaczka(ZACH + .03, y + h / 2, a - k, PI / 2, 1.15, { grupa: 'zachod' }); else if (sciana === 'p') kaczka(a - k, y + h / 2, D - .03, PI, 1.15);
       else kaczka(W - .03, y + h / 2, a + k, -PI / 2, 1.15);
     }
   }
@@ -341,15 +341,15 @@
   const GLO = [4.02, .97, 4.92];
   const KOT = [2.74 + OX, 1.74];
   const WIERZBA = { y: 1.6, z: 2.42 };
-  const EKRANY = { zdjecie: { x: 4.12, y: 1.05, z: 1.52, ry: .6, w: .64, h: .36, d: 1.4 }, muzyka: { x: 3.84, y: 1.05, z: .88, ry: .72, w: .42, h: .2625, d: 1.05 } };
-  const DUZA = { x: 3.08, z: .56, ry: -.12 };
+  const EKRANY = { zdjecie: { x: 4.12, y: 1.05, z: 1.52, ry: .6, w: .64, h: .36, d: 1.4 }, muzyka: { x: 4.06, y: 1.05, z: .8, ry: .86, w: .42, h: .2625, d: 1.05 } };
+  const LAMPA = { x: .98, z: .36 };
   const LUZEM = function (w, h) { return w > 860 && h > 599 && w / h >= 1.2 ? 0 : Math.max(.4, Math.min(1, (w - 32) / 432)); };
   const OG = (function () {
     const p = 1 / 662.58, t = innerWidth <= 860, j = LUZEM(innerWidth, innerHeight) || innerHeight / 900, r = window.devicePixelRatio || 1, f = Math.max(t ? 17 : 14.5, 17 * j) / j;
     return { px: p, lewa: 3.52 + 275 * p, gora: 1.38 + 340 * p, w: 432 * p, h: (t ? 274 : 290) * p, dl: (10.82 * f + 34 + 16 * Math.max(1, Math.round(2 * j * r + .2)) / r / j) * p, pismo: f, wyzej: t ? 7 : 0, krzywo: t ? .0105 : .0192, wisi: [1.5, .8, .3, -.25, .55, 0, -.5, -1.3].slice(0, innerWidth < 340 ? 6 : t ? 7 : 8) };
   })();
   const NIEB = function () { return M(3.2, 1.71, D - .0286, PI - .137, 0, -.038); };
-  const BADYLE = { parapet: .995, stolik: .22, regal: 2.03, pnacze: 1.92, schodek: .69, szafka: .75 };
+  const BADYLE = { parapet: .995, stol: .87, stolik: .22, regal: 2.03, pnacze: 1.92, schodek: .69, szafka: .75 };
   const STOLEK = .2;
   const KARTKI = {
     'k-spacer': { x: 3.352, y: 1.222, krzywo: -.016, kolor: '#f3a08c', plik: 'idz-na-spacer' }, 'k-farmer': { x: 3.446, y: 1.214, krzywo: -.12, kolor: '#b9e0a0', plik: 'think-like-a-farmer' }, 'k-badyle': { x: 3.54, y: 1.218, krzywo: -.05, kolor: '#f3a08c', plik: 'podlej-badyle' },
@@ -392,10 +392,10 @@
     }
     przesun = 0; [.06, .115].forEach(function (x) { wal('kolor', '#28503f', ZACH + x, 0, H, .07, .017, .017, 7); }); pud('kolor', '#28503f', ZACH + .035, ZACH + .14, 1.42, 1.47, .045, .095);
     przesun = .68;
-    wal('kolor', '#28503f', .46, 0, .02, 1.36, .13, .13, 14); wal('kolor', '#2f5f4a', .46, .02, 1.42, 1.36, .012, .012, 6);
-    pret('kolor', '#2f5f4a', [.46, 1.42, 1.36], [.64, 1.52, 1.44], .011); pret('kolor', '#2f5f4a', [.64, 1.52, 1.44], [.74, 1.42, 1.48], .011);
-    const kl = new T.SphereGeometry(.115, 14, 7, 0, 2 * PI, 0, PI / 2); dodaj('klosz', kl, '#2f6a50', M(.76, 1.30, 1.49));
-    dodaj('swiec', new T.IcosahedronGeometry(.055, 1), '#fff1c9', M(.76, 1.30, 1.49)); przesun = 0;
+    const LX = LAMPA.x - .68, LZ = LAMPA.z; wal('kolor', '#28503f', LX, 0, .02, LZ, .13, .13, 14); wal('kolor', '#2f5f4a', LX, .02, 1.42, LZ, .012, .012, 6);
+    pret('kolor', '#2f5f4a', [LX, 1.42, LZ], [LX + .1, 1.5, LZ + .09], .011); pret('kolor', '#2f5f4a', [LX + .1, 1.5, LZ + .09], [LX + .17, 1.42, LZ + .15], .011);
+    const kl = new T.SphereGeometry(.115, 14, 7, 0, 2 * PI, 0, PI / 2); dodaj('klosz', kl, '#2f6a50', M(LX + .18, 1.30, LZ + .16));
+    dodaj('swiec', new T.IcosahedronGeometry(.055, 1), '#fff1c9', M(LX + .18, 1.30, LZ + .16)); przesun = 0;
     [.765, 1.48, 2.195].forEach(function (x, i) {
       const w = .705;
       dodaj('sztruks', poduszka(w, .24, .92, .07), '#ffffff', M(x + w / 2, .33, 2.28), { uv: .32 });
@@ -405,7 +405,7 @@
     dodaj('kolor', poduszka(.5, .15, .42, .07), '#55321b', M(1.04, .53, 2.36, .35, .1)); dodaj('kolor', poduszka(.52, .16, .44, .075), '#4a2b18', M(1.22, .62, 2.12, -.3, .75));
     dodaj('kolor', poduszka(.55, .15, .5, .07), '#5d3820', M(2.56, .53, 2.38, -.4, .06), { grupa: 'poducha' });
     (function () {
-      const o = { grupa: 'okulary' }, m = M(2.57, .604, 2.43, .2, -.38), w = function (a) { return w3(a[0], a[1], a[2]).applyMatrix4(m).toArray(); }, pr = function (a, b, k, r) { pret('kolor', k, w(a), w(b), r, o); }, R = .048, X = .064, N = 16;
+      const o = { grupa: 'okulary' }, m = M(2.57, .606, 2.43, .2, -.62, 0, .72), w = function (a) { return w3(a[0], a[1], a[2]).applyMatrix4(m).toArray(); }, pr = function (a, b, k, r) { pret('kolor', k, w(a), w(b), r, o); }, R = .048, X = .064, N = 16;
       NAPISY.nadrukSzklo = plotno(12, 12, function (g) { g.fillStyle = '#7fa3b0'; g.fillRect(0, 0, 12, 12); g.fillStyle = '#b9cfd2'; g.fillRect(0, 0, 12, 5); g.fillStyle = '#fdf6e2'; for (let i = 0; i < 8; i++) g.fillRect(8 - i, i + 1, 3, 1); });
       [-1, 1].forEach(function (s) {
         dodaj('nadrukSzklo', new T.CircleGeometry(R - .002, N), kolor('#ffffff').multiplyScalar(1.25), m.clone().multiply(M(s * X, .056, 0)), o);
@@ -413,7 +413,7 @@
         pr([s * (X + R), .072, 0], [s * (X + R - .004), .034, -.105], '#b17d45', .0055); pr([s * (X + R - .004), .034, -.105], [s * (X + R - .008), -.004, -.135], '#935f31', .0055);
       }); pr([-X + R - .004, .078, .002], [0, .086, .003], '#b17d45', .0066); pr([0, .086, .003], [X - R + .004, .078, .002], '#b17d45', .0066);
     })();
-    dodaj('kolor', poduszka(.46, .05, .34, .02), '#c8c1b0', M(2.42, .93, 1.85, .1, 0, .04)); dodaj('kolor', poduszka(.44, .3, .03, .012), '#b9b2a1', M(2.42, .79, 2.02, .05, -.12));
+    [[.44, .07, .3, '#918b7d', 2.44, .925, 1.86, .12, .05, .05], [.34, .06, .26, '#a39c8c', 2.52, .945, 1.9, -.35, .12, -.1], [.3, .05, .2, '#857f72', 2.36, .9, 1.98, .3, .5, .12], [.2, .045, .18, '#a39c8c', 2.55, .86, 2.03, -.2, .85, -.2]].forEach(function (k) { dodaj('kolor', poduszka(k[0], k[1], k[2], k[1] * .48), k[3], M(k[4], k[5], k[6], k[7], k[8], k[9])); });
     przesun = .62; (function () {
       const x0 = .5, x1 = 1.72, z0 = .56, z1 = 1.22, y = .75; let z = (z0 + z1) / 2 - .19;
       pud('fornir', '#ffffff', x0, x1, y - .03, y, z0, z1, { uv: .9 }); pud('kolor', '#5a341a', x0 + .05, x1 - .05, y - .1, y - .03, z0 + .05, z1 - .05);
@@ -426,9 +426,10 @@
         [[-.18, -.18, .88], [.18, -.18, .88], [-.18, .18, .43], [.18, .18, .43]].forEach(function (n) { a(new T.BoxGeometry(.036, n[2], .036), '#a56b38', M(n[0], n[2] / 2, n[1])); });
         a(poduszka(.42, .07, .4, .03), '#2c4636', M(0, .46, .01)); a(poduszka(.36, .25, .05, .02), '#33553f', M(0, .75, -.19, 0, -.06)); a(new T.BoxGeometry(.34, .03, .02), '#a56b38', M(0, .2, -.18));
       };
-      krz(.86, .3, 0); krz(1.38, .32, .12); krz(1.14, 1.45, PI - .1); krz(.34, .9, PI / 2);
+      krz(.86, .4, 0); krz(1.36, .42, .08); krz(1.14, 1.36, PI - .06); krz(.56, .9, PI / 2);
+      [['#34342f', .66, 1.02, .07, .11], ['#2c4636', .9, .98, .085, .13], ['#e9ddc4', 1.16, 1.04, .065, .1], ['#22221f', 1.46, .98, .09, .14]].forEach(function (d) { doniczka(d[0], d[1], y + .006, d[2], d[3], d[4]); });
+      rosnie = 'stol'; sansewieria(.66, y + .11, 1.02, .34, 8, 31); zamia(.9, y + .13, .98, .36, 5, 32); sercowe(1.16, y + .1, 1.04, .26, 8, 33); sercowe(1.46, y + .14, .98, .38, 11, 34); rosnie = '';
     })(); przesun = 0;
-    pud('kolor', '#e9dfc7', DUZA.x - .25, DUZA.x + .25, 0, .1, DUZA.z - .25, DUZA.z + .25); pud('kolor', '#c99a60', DUZA.x - .23, DUZA.x + .23, .1, .112, DUZA.z - .23, DUZA.z + .23); kaczka(DUZA.x, .112, DUZA.z, DUZA.ry, 10.5, 'wielka'); [-1, 1].forEach(function (b) { dodaj('kolor', new T.IcosahedronGeometry(.0036, 1), '#161f19', M(DUZA.x, .112, DUZA.z, DUZA.ry, 0, 0, 10.5).multiply(M(b * .0128, .066, .0262)), { grupa: 'wielka' }); });
     (function () {
       const m = M(W - .02, WIERZBA.y, WIERZBA.z, -PI / 2), jest = ((window.MINIATURY || {}).wierzba || []).length, b = function (w, h, x, y, hex, gl) { dodaj('kolor', new T.BoxGeometry(w, h, gl || .035), hex, m.clone().multiply(M(x, y, 0))); };
       if (jest) { dodaj('kolor', new T.BoxGeometry(.66, .5, .03), '#3a2011', m); dodaj('wierzba:0', new T.PlaneGeometry(.7 * 254 / 236, .57 * 210 / 192), kolor('#ffffff').multiplyScalar(1.15), m.clone().multiply(M(0, 0, .018))); }
@@ -442,7 +443,7 @@
       for (let i = 0; i < 10; i++) dodaj('kolor', new T.PlaneGeometry(.075, .075), K[i % 6], M(3.7 + q() * .5, .7575 + i * .0004, .6 + q() * 1.3, (q() - .5) * 1.4, -PI / 2));
       for (let i = 0; i < 9; i++) dodaj('kolor', new T.PlaneGeometry(.075, .075), K[(i * 5 + 1) % 6], M(4.02 + (i % 3) * .11 + q() * .03, 1.66 - Math.floor(i / 3) * .2 - q() * .06, REGAL.z0 - .004, PI, 0, (q() - .5) * .3));
     })();
-    dodaj('lustro', new T.CircleGeometry(.158, 22), '#ffffff', M(ZACH + .02, 1.67, 1.15, PI / 2)); dodaj('kolor', new T.TorusGeometry(.166, .019, 6, 22), '#28503f', M(ZACH + .022, 1.67, 1.15, PI / 2));
+    dodaj('lustro', new T.CircleGeometry(.158, 22), '#ffffff', M(ZACH + .02, 1.67, 1.15, PI / 2), { grupa: 'zachod' }); dodaj('kolor', new T.TorusGeometry(.166, .019, 6, 22), '#28503f', M(ZACH + .022, 1.67, 1.15, PI / 2), { grupa: 'zachod' });
     dodaj('numer', new T.PlaneGeometry(.255, .17), '#ffffff', M(4.13, .9, REGAL.z0 - .005, PI, 0, .05));
     [[3.7, 2.25, 1, .3], [3.55, 2.5, .74, 1.4]].forEach(function (l, n) {
       const m = M(l[0], .004, l[1], l[3], 0, 0, l[2]), R = [.062, .104, .132, .146, .143, .124, .094, .056], y = function (i) { return .014 + i * .054; }, biel = function (j) { return kolor('#ffffff').setRGB(1.4 * j, 1.62 * j, 2.15 * j); }, d = function (a, b) { pret('kolor', '#161f19', w3(a[0], a[1], a[2]).applyMatrix4(m).toArray(), w3(b[0], b[1], b[2]).applyMatrix4(m).toArray(), .0045); };
@@ -489,9 +490,12 @@
       const E = EKRANY[n], m = M(E.x, E.y, E.z, E.ry), c = function (g, k, x, y, z) { dodaj('kolor', g, k, m.clone().multiply(M(x, y, z || 0)), { grupa: 'monitor' }); }, dol = .757 - E.y; c(new T.BoxGeometry(.018, E.h + .03, E.w + .03), '#161f19', 0, 0);
       if (n === 'muzyka') { c(new T.BoxGeometry(.27, .014, E.w + .03), '#5f5b52', -.13, -E.h / 2 - .02); c(new T.BoxGeometry(.2, .006, E.w - .05), '#28180f', -.14, -E.h / 2 - .011); c(new T.BoxGeometry(.24, -dol - E.h / 2 - .03, E.w - .1), '#c99a60', -.12, (dol - E.h / 2 - .03) / 2); }
       else { c(new T.BoxGeometry(.03, .2, .05), '#5f5b52', .03, -.2); c(new T.BoxGeometry(.18, .012, .26), '#5f5b52', .02, dol + .006); c(new T.BoxGeometry(.004, .075, .075), '#f7d65f', -.013, -E.h / 2 - .03, -.11); }
+      if (n === 'zdjecie') {
+        const ek = function (w, h, k, y, z, d) { dodaj('kolor', new T.PlaneGeometry(w, h), k, m.clone().multiply(M(d, y, z, -PI / 2)), { grupa: 'monitor' }); }; ek(E.w, E.h, '#10181a', 0, 0, -.0105); ek(.05, E.h * .8, '#21322a', .02, -.2, -.0112); ek(.016, E.h * .8, '#21322a', .02, -.14, -.0112); return;
+      }
       dodaj('foto:' + n, new T.PlaneGeometry(E.w, E.h), '#ffffff', m.clone().multiply(M(-.0105, 0, 0, -PI / 2)), { grupa: 'foto' });
     });
-    pud('kolor', '#34342f', 3.72, 3.86, .756, .772, 1.0, 1.42); dodaj('kolor', poduszka(.09, .03, .06, .014), '#5f5b52', M(3.78, .77, 1.56));
+    dodaj('kolor', new T.BoxGeometry(.14, .016, .42), '#34342f', M(3.8, .764, 1.34, .28)); dodaj('kolor', poduszka(.09, .03, .06, .014), '#5f5b52', M(3.74, .77, 1.68, .28));
     const KX = 3.44, KZ = 1.16; rosnie = 'krzeslo';
     wal('kolor', '#161f19', KX, .06, .44, KZ, .022, .022, 6); dodaj('kolor', poduszka(.46, .08, .46, .035), '#21322a', M(KX, .48, KZ)); dodaj('kolor', poduszka(.05, .52, .42, .022), '#1a2620', M(KX - .22, .86, KZ, 0, 0, .12));
     for (let i = 0; i < 5; i++) pret('kolor', '#161f19', [KX, .07, KZ], [KX + Math.sin(i * 1.257) * .25, .035, KZ + Math.cos(i * 1.257) * .25], .014); rosnie = '';
@@ -531,7 +535,7 @@
     doniczka('#161f19', 2.63, .53, 5.35, .1, .16); rosnie = 'schodek'; sercowe(2.63, .68, 5.35, .46, 13, 33); rosnie = '';
 wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8; i++) wal('kolor', '#c99a60', 1.04, .74 + i * .115, .746 + i * .115, 5.4, .104, .104, 12, { grupa: 'bezcienia' }); wal('kolor', '#28180f', 1.04, .02, .68, 5.4, .014, .014, 6); wal('kolor', '#28180f', 1.04, 0, .02, 5.4, .11, .11, 12);
     sciany();
-    if (window.SZKIC) window.SZKIC({ T: T, M: M, dodaj: dodaj, pud: pud, wal: wal, pret: pret, poduszka: poduszka, kolor: kolor, napis: napis, W: W, D: D, H: H, ZACH: ZACH, OX: OX, DUZA: DUZA, REGAL: REGAL, WIERZBA: WIERZBA });
+    if (window.SZKIC) window.SZKIC({ T: T, M: M, dodaj: dodaj, pud: pud, wal: wal, pret: pret, poduszka: poduszka, kolor: kolor, napis: napis, W: W, D: D, H: H, ZACH: ZACH, OX: OX, REGAL: REGAL, WIERZBA: WIERZBA });
   }
   function plecak(x, y, z, o, naScianie) {
     const w = function (n, h, t) { return naScianie ? [x + t, y + h, z + n] : [x - n, y + h, z + t]; }, ry = naScianie ? PI / 2 : 0, H = -.66;
@@ -677,7 +681,7 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
       default: return miejsce && gdzie === 'wejscie' ? miejsce : wejscie(pion);
     }
   }
-  const GRUPY = { 'co-u-mnie': 'lawa', teksty: 'ziny', warsztat: 'projekty', slownik: 'tom', kontakt: 'kartki', ksiega: 'ksiega', okno: 'szyba', naprzeciwko: 'szyba' };
+  const GRUPY = { 'co-u-mnie': 'lawa', teksty: 'ziny', warsztat: 'projekty', slownik: 'tom', 'o-mnie': 'zachod', kontakt: 'kartki', ksiega: 'ksiega', okno: 'szyba', naprzeciwko: 'szyba' };
   let renderer, scena, kam, cel, plansza, post, canvas, W0 = 0, H0 = 0, piks = 3, wiersze = 0;
   let start = null, gotowe = false, spokoj = false, chodzenie = false, doRys = true, reflektor, ambient, zegarT = 0;
   const siatki = {}, oczy = [], sluchacze = [], lampy = []; let podlane = 0, ciemno = false, zawias = null, kwiaty = null;
@@ -785,7 +789,7 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
       });
       [0, 1, 2, 3].forEach(function (i) { siatki.ziny = (siatki.ziny || []).concat(siatki['zin' + i]); }); ogloszenie(); await oddech();
       zawias = new T.Group(); zawias.position.set(3.94, 0, D + .01); scena.add(zawias); ['drzwi', 'kartki'].forEach(function (g) { (siatki[g] || []).forEach(function (m) { m.position.set(-3.94, 0, -D - .01); zawias.add(m); }); }); (siatki.korytarz || []).forEach(function (m) { m.castShadow = false; m.visible = false; });
-      lampa('#ffd49a', 2.0, 5.6, 1.48, 1.24, 1.56, 512); lampa('#ffb058', 1.9, 5.6, 3.98, .84, 2.68, 512); lampa('#ffbd70', 1.6, 5.2, 1.06, 1.15, 5.16, 512);
+      lampa('#ffd49a', 2.3, 6.2, LAMPA.x + .2, 1.24, LAMPA.z + .2, 512); lampa('#ffb058', 1.9, 5.6, 3.98, .84, 2.68, 512); lampa('#ffbd70', 1.6, 5.2, 1.06, 1.15, 5.16, 512);
       lampa('#ffdca8', .7, 3.0, 3.8, 1.5, .55, 0); lampa('#ffc888', .42, 3.2, 3.2, 1.95, 4.5, 0);
       ambient = new T.HemisphereLight(kolor('#ffdcae'), kolor('#5a4030'), .27); scena.add(ambient);
       reflektor = new T.PointLight(kolor('#ffe3b4'), 0, 4, 1.4); scena.add(reflektor);
@@ -823,7 +827,7 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
   function miejscaIskry(k) {
     const na = function (m, x, y, z, g, l) { const v = w3(x, y, z).applyMatrix4(m); return [v.x, v.y, v.z, g, l]; }, E = EKRANY[k], b = BRYLY[k];
     if (E) { const m = M(E.x, E.y, E.z, E.ry); return [1, -1].map(function (s) { return na(m, -.02, E.h / 2 - .015, s * (E.w / 2 - .015)); }); }
-    if (k === 'kanapa') { const m = M(2.57, .604, 2.43, .2, -.38); return [na(m, .098, .09, .01, 'okulary'), na(m, -.03, .09, .01, 'okulary'), na(M(2.56, .53, 2.38, -.4, .06), .22, .07, .18, 'poducha')]; }
+    if (k === 'kanapa') { const m = M(2.57, .606, 2.43, .2, -.62, 0, .72); return [na(m, .098, .09, .01, 'okulary'), na(m, -.03, .09, .01, 'okulary'), na(M(2.56, .53, 2.38, -.4, .06), .22, .07, .18, 'poducha')]; }
     if (k === 'teksty') return [[3, .15], [0, -.15], [2, .15], [1, .15]].map(function (q) { return [4.06, REGAL.y + .438, (REGAL.z0 + REGAL.z1) / 2 + (q[0] - 1.5) * .345 + q[1], 'zin' + q[0]]; });
     if (k === 'kontakt') return [[OG.lewa - OG.w + .01, OG.gora, D - .06], [OG.lewa - .01, OG.gora - .01, D - .06], [OG.lewa - OG.w + .01, OG.gora - OG.h, D - .06]];
     if (k === 'rama') return [[-1, 1], [1, -1], [1, 1]].map(function (q) { return [W - .06, WIERZBA.y + q[1] * .275, WIERZBA.z + q[0] * .34]; });
@@ -868,7 +872,7 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
   }
   function katy(p, l) { const x = l[0] - p[0], y = l[1] - p[1], z = l[2] - p[2]; return { yaw: Math.atan2(-x, -z), pitch: Math.atan2(y, Math.hypot(x, z)) }; }
   function ustawPoze(k) { const a = katy(k.p, k.l); poza.p.set(k.p[0], k.p[1], k.p[2]); poza.yaw = a.yaw; poza.pitch = a.pitch; poza.fov = k.fov; doRys = true; }
-  function widoczne() { Object.values(GRUPY).forEach(function (g) { (siatki[g] || []).forEach(function (m) { m.visible = !(GRUPY[gdzie] === g && (!ruch || gdzie === 'naprzeciwko')); }); }); paski(); (siatki.korytarz || []).forEach(function (m) { m.visible = gdzie === 'korytarz'; }); siatki.zonkile.forEach(function (m) { m.visible = gdzie !== 'o-mnie' || W0 > H0; }); if (W0 < H0 && gdzie !== 'ksiega') siatki.ksiega.forEach(function (m) { m.visible = false; }); mruga = ''; ustawBlok(); doRys = true; }
+  function widoczne() { Object.values(GRUPY).forEach(function (g) { (siatki[g] || []).forEach(function (m) { m.visible = !(GRUPY[gdzie] === g && (!ruch || gdzie === 'naprzeciwko' || gdzie === 'o-mnie')); }); }); paski(); (siatki.korytarz || []).forEach(function (m) { m.visible = gdzie === 'korytarz'; }); siatki.zonkile.forEach(function (m) { m.visible = gdzie !== 'o-mnie' || W0 > H0; }); if (W0 < H0 && gdzie !== 'ksiega') siatki.ksiega.forEach(function (m) { m.visible = false; }); mruga = ''; ustawBlok(); doRys = true; }
   function swiatlo() {
     const s = { 'co-u-mnie': [1.98, 1.5, 3.9, 1.0], teksty: [3.0, 1.75, 4.2, .75], warsztat: [2.2, 2.2, 3.62, .85], 'o-mnie': [1.6, 2.2, 2.4, .5], slownik: [1.6, 1.5, 4.2, .55], praca: [3.0, 1.9, 1.3, .5], kontakt: [3.4, 1.9, 4.3, .9], ksiega: [2.7, 1.5, 4.4, .8], okno: [3.3, 1.9, 1.2, .5], naprzeciwko: [3.3, 1.9, 1.2, .1], korytarz: [3.3, 2.15, D + 1.5, .95] }[gdzie];
     if (s) { reflektor.position.set(s[0], s[1], s[2]); reflektor.intensity = s[3] * (ciemno ? .3 : 1); } else reflektor.intensity = 0;
@@ -882,7 +886,7 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
   let blok = null, lupa = false, wychyl = 0, pochyl = 0, skrawek = null;
   function ktoPatrzy() {
     const d = gdzie === 'naprzeciwko' && W0 < H0; siatki.patrzy.forEach(function (m) { if (d !== m.position.x > 0) { m.position.set(d ? .26 : 0, d ? -.225 : 0, d ? -.1 : 0); renderer.shadowMap.needsUpdate = true; } });
-    siatki.wielka.concat(siatki.krzeslo).forEach(function (m) { m.visible = !d || !!ruch; }); natezenia();
+    siatki.krzeslo.forEach(function (m) { m.visible = !d || !!ruch; }); natezenia();
   }
   function ustawBlok() {
     ktoPatrzy();
@@ -1007,7 +1011,7 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
       const nie = !!KARTKI[k] && gdzie === 'naprzeciwko'; if (DZIURY[k]) DZIURY[k].value = naOstre(k, nie ? null : R) && !nie ? 1 : 0;
     });
   }
-  const PRZESZKODY = [[ZACH, 2.48, .1, 1.66], [DUZA.x - .25, DUZA.x + .25, DUZA.z - .25, DUZA.z + .25], [ZACH, 2.94, 1.6, 2.85], [1.22, 2.76, 3.2, 4.06], [3.6, 4.4, .4, 2.35], [3.84, 4.4, 2.3, 5.1], [ZACH, 1.6, 3.9, 4.7], [ZACH, 2.95, 4.98, 5.6], [3.2, 3.7, .9, 1.42], [2.5, 2.94, 3.85, 4.26], [3.43, 3.86, 2.1, 2.62], [3.4, 3.55, .4, .95]];
+  const PRZESZKODY = [[ZACH, 2.48, .1, 1.66], [ZACH, 2.94, 1.6, 2.85], [1.22, 2.76, 3.2, 4.06], [3.6, 4.4, .4, 2.35], [3.84, 4.4, 2.3, 5.1], [ZACH, 1.6, 3.9, 4.7], [ZACH, 2.95, 4.98, 5.6], [3.2, 3.7, .9, 1.42], [2.5, 2.94, 3.85, 4.26], [3.43, 3.86, 2.1, 2.62], [3.2, 3.7, .3, .95]];
   function wolneMiejsce(x, z) { if (x < ZACH + .25 || x > W - .25 || z < .42 || z > D - .25) return false; return !PRZESZKODY.some(function (p) { return x > p[0] - .1 && x < p[1] + .1 && z > p[2] - .1 && z < p[3] + .1; }); }
   function idzKlawiszami(dt) {
     const f = (klaw.w || klaw.arrowup ? 1 : 0) - (klaw.s || klaw.arrowdown ? 1 : 0), b = (klaw.d ? 1 : 0) - (klaw.a ? 1 : 0), o = (klaw.arrowleft ? 1 : 0) - (klaw.arrowright ? 1 : 0);
@@ -1035,7 +1039,7 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
     const a = Math.atan2(-(x - poza.p.x), -(z - poza.p.z)) - poza.yaw; return -Math.atan2(Math.sin(a), Math.cos(a));
   }
   const BRYLY = { 'co-u-mnie': [1.22, .38, 3.2, 2.76, .78, 4.06], teksty: [3.9, 0, 3.42, 4.4, 1.92, 4.83], praca: [3.5, .55, .4, 4.4, 1.32, 2.1], kontakt: [3.02, 0, 5.5, 4.02, 2.12, 5.64], slownik: [.8, .28, 3.94, 1.56, 1.15, 4.66], glosnik: [3.92, .8, 4.83, 4.12, 1.02, 5.0], ksiega: [2.32 + STOLEK, .4, 3.78, 2.74 + STOLEK, .56, 4.12],
-    okno: [2.5 + OX, 1.38, -.02, 2.94 + OX, 1.54, .04], kot: [2.56 + OX, 1.56, -.2, 2.92 + OX, 1.94, 0], kaczka: [DUZA.x - .27, .1, DUZA.z - .27, DUZA.x + .29, 1.0, DUZA.z + .29], rama: [W - .16, WIERZBA.y - .32, WIERZBA.z - .38, W + .02, WIERZBA.y + .44, WIERZBA.z + .38], zdjecie: [3.86, .85, 1.22, 4.36, 1.26, 1.82], muzyka: [3.66, .88, .68, 4.02, 1.2, 1.08], kanapa: [ZACH, .2, 1.75, 2.92, .95, 2.76], stol: [1.08, .6, .5, 2.4, .8, 1.28],
+    okno: [2.5 + OX, 1.38, -.02, 2.94 + OX, 1.54, .04], kot: [2.56 + OX, 1.56, -.2, 2.92 + OX, 1.94, 0], rama: [W - .16, WIERZBA.y - .32, WIERZBA.z - .38, W + .02, WIERZBA.y + .44, WIERZBA.z + .38], zdjecie: [3.86, .85, 1.22, 4.36, 1.26, 1.82], muzyka: [3.84, .88, .58, 4.28, 1.2, 1.04], kanapa: [ZACH, .2, 1.75, 2.92, .95, 2.76], stol: [1.08, .6, .5, 2.4, .8, 1.28],
     karteczki: [3.28, 1.14, 0, 3.61, 1.3, .03], badyle: [.93 + OX, .89, .02, 2.36 + OX, 1.55, .3] };
   if (!document.getElementById('glosnik')) delete BRYLY.glosnik;
   function trafienie(x, y) {

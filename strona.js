@@ -184,6 +184,7 @@
   function zejdz() {
     if (!nad) return; nad = null; pole.style.cursor = $('#scena').style.cursor = ''; if (!mamSalon) return; S().blysk(''); const N = window.Naprzeciwko; if (N && N.neon) N.neon.jasno(false);
   }
+  let ekranPrzed = 0; function monitor(e) { if (!mamSalon || NAPRAWDE.jest || S().trafienie(e.clientX, e.clientY) !== 'zdjecie') { ekranPrzed = 0; return false; } const t = performance.now(), dwa = t - ekranPrzed < 650; ekranPrzed = dwa ? 0 : t; if (dwa) location.href = BAZA + 'zjazd/' + (location.protocol === 'file:' ? 'index.html' : ''); return true; }
   let poWejsciu = ''; const wejdzDo = function (k) { poWejsciu = k; klik = true; location.hash = 'pokoj'; };
   function podejdz(k, e) {
     if (NAPRAWDE.wraca || performance.now() < NAPRAWDE.zajete) return;
@@ -195,6 +196,7 @@
       const n = k === 'karteczki' && S().karteczka(e.clientX, e.clientY); if (n) zKarteczki(n); else if (k === 'muzyka' && MUZYKA.link) window.open(MUZYKA.link, '_blank', 'noopener'); else S().wyprostuj(); return;
     }
     if (k) { klik = true; location.hash = k; return; }
+    if (e && monitor(e)) return;
     if (chodzi && mamSalon && (S().trafienie(e.clientX, e.clientY) || !S().idzDo(e.clientX, e.clientY))) S().wyprostuj();
   }
   const NAPRAWDE = { el: null, jest: false, nr: 0, tryb: '', zajete: 0 }, OPIS = document.createElement('p'), BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];

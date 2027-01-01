@@ -13,31 +13,27 @@ window.Wierzba = (function () {
   }
   const plotno = document.createElement('canvas'), pedzel = plotno.getContext('2d', { willReadFrequently: true }); plotno.className = 'mur'; plotno.setAttribute('aria-hidden', 'true'); sala.prepend(plotno);
   const DANE = JSON.parse(document.getElementById('ramy-dane').textContent), GR = n => DANE[n].N[0]; let U = null, ostatni = '';
-  const pora = m => { const [r, k] = m.split('-').map(Number); return k === 12 ? r + 1 + 'z' : r + 'zzwwwllljjj'[k - 1]; }, miesiac = l => l.dataset.id.slice(0, 7);
-  function rzedy(szer, L, wsp, rozne, waski) {
-    const n = szer.length, koszt = [0], skad = [0], m = STARSZE.map(miesiac);
-    for (let j = 1; j <= n; j++) { koszt[j] = 1e9; let w = 0; for (let i = j - 1; i >= 0; i--) {
-      w += szer[i] + (i < j - 1 ? m[i] === m[i + 1] ? wsp : rozne : 0); if (w > L && i < j - 1) break; const luz = Math.max(0, 1 - w / L), ost = j === n;
-      const k = koszt[i] + 100 * luz * luz * (ost ? .45 : 1) + (ost ? j - i === 1 && n > 2 ? 9 : 0 : m[j - 1] === m[j] ? waski ? 5 : 13 : pora(m[j - 1]) === pora(m[j]) ? 2.6 : 0); if (k < koszt[j]) { koszt[j] = k; skad[j] = i; }
-    } }
-    const R = []; for (let j = n; j > 0; j = skad[j]) R.unshift([skad[j], j]); return R;
+  function rzedy(n, k) {
+    if (n < 3) return n ? [n] : []; const R = Array(Math.floor((n - 1) / k)).fill(k), r = (n - 1) % k; if (r > 1 || r && (k < 3 || !R.length)) R.push(r); else if (r) { R.pop(); R.push(k - 1, 2); } return R.concat(1);
   }
-  const kartaH = () => karta ? karta.offsetHeight : 0, stan = () => [H.clientWidth, innerHeight, devicePixelRatio, kartaH()].join();
+  const LAMPKA_H = 24, kartaH = () => karta ? karta.offsetHeight : 0, stan = () => [H.clientWidth, innerHeight, devicePixelRatio, kartaH()].join();
   function uloz() {
     const W = H.clientWidth, VH = innerHeight, dpr = devicePixelRatio || 1, waski = W < 861, sam = !STARSZE.length; if (!W || stan() === ostatni || waski && U && U.W === W && U.kh === kartaH() && Math.abs(U.VH - VH) < 220) return;
     const px = Math.max(1, Math.round(VH / Math.max(170, Math.min(300, VH / 3)) * dpr)) / dpr, naPx = v => Math.round(v / px) * px, naEkran = v => Math.round(v * dpr) / dpr, piks = v => Math.max(1, Math.round(v * dpr)) / dpr;
     const podloga = naPx(sam ? Math.max(46 * px, miedzy(112, VH * .165, 190)) : miedzy(112, VH * .205, 190)), marg = waski ? 16 : Math.max(76, W * .09), L = W - 2 * marg, glowa = 27 * px;
-    let yz = naPx(waski && VH > 500 ? miedzy(88, VH * .14, 118) : Math.max(80, VH * .105)); const chce = Math.min(Math.max(VH * (sam ? .64 : .67), 340), 840, (W - (waski ? 40 : 200)) * 1.13, Math.max(VH - yz - 12, 280)), dost = VH - podloga - yz - glowa;
+    const nadRama = VH < 500 ? 9 : 18; let yz = naPx(Math.max((nadRama + LAMPKA_H + 2) * px, waski && VH > 500 ? miedzy(88, VH * .14, 118) : Math.max(80, VH * .105)));
+    const chce = Math.min(Math.max(VH * (sam ? .64 : .67), 340), 840, (W - (waski ? 40 : 200)) * 1.13, Math.max(VH - yz - 12, 280)), dost = VH - podloga - yz - glowa;
     const Hz0 = sam && dost > chce * .86 ? Math.min(chce, dost) : chce, t = piks(Hz0 / 236), hz = Math.round((Hz0 - 52 * t) / t) * t, wz = Math.round(hz * 6 / 7 / t) * t, ZW = wz + 52 * t, ZH = hz + 52 * t, zx = naEkran((W - ZW) / 2);
     const kx = zx + ZW + 14 * t + 24, wolne = W - kx - 30, obok = !waski && wolne > 200; if (karta) { karta.style.maxWidth = Math.min(obok ? wolne : W - 2 * marg, 19.4 * parseFloat(getComputedStyle(karta).fontSize)) + 'px'; karta.style.left = (obok ? kx : naEkran((W - karta.offsetWidth) / 2)) + 'px'; } const kh = kartaH(), pod = karta && !obok ? kh + 30 : 0;
-    const cel = W >= 1250 ? STARSZE.length > (W >= 1900 ? 24 : 52) ? 6 : 5 : W >= 960 ? 4 : W >= 700 ? 3 : 2, ile = Math.min(cel, Math.max(3, STARSZE.length)), rozne = waski ? 16 : Math.round(W * .029), wsp = Math.round(rozne * (waski ? .65 : .42)), t2 = piks(waski ? 1.2 : 1.34);
-    const sz0 = Math.min((L * (waski ? .97 : .95) - (ile - 1) * rozne) / ile / (waski ? 1.03 : 1), waski ? 210 : 300), passe = piks(miedzy(7, sz0 * .062, 17)), S = waski ? [1.03, .97, 1, .98] : [1, .94, 1.05, .97, 1.03, .92];
-    const K = STARSZE.map((l, i) => { const r = $('.ramka', l).dataset.ramka, q = GR(r) * t2, mat = Math.max(3, passe - (r === 'czarna' ? 4 * t2 : 0)), w = Math.round(sz0 * S[(STARSZE.length - i) % S.length] / t2) * t2, f = naEkran(w - 2 * (q + mat)); return { l, r, w: f + 2 * (q + mat), h: naEkran(f * 7 / 6) + 2 * (q + mat) + Math.round(passe * .3), mat }; });
-    const RZ = rzedy(K.map(k => k.w), L, wsp, rozne, waski), etyk = waski ? 25 : 27, odst = waski ? 34 : Math.round(miedzy(40, VH * .072, 62)); let y = yz + ZH + pod + (waski ? 58 : Math.round(miedzy(58, VH * .1, 92))), osie = [];
-    RZ.forEach(([a, b]) => {
-      const r = K.slice(a, b), wys = Math.max(...r.map(k => k.h)), szer = r.reduce((s, k, i) => s + k.w + (i ? miesiac(r[i - 1].l) === miesiac(k.l) ? wsp : rozne : 0), 0); let x = (W - szer) / 2;
-      r.forEach((k, i) => { if (i) x += miesiac(r[i - 1].l) === miesiac(k.l) ? wsp : rozne; const s = k.l.style; s.left = naEkran(x) + 'px'; s.top = naEkran(y) + 'px'; s.width = k.w + 'px'; s.setProperty('--wys', wys + 'px'); s.setProperty('--gora', naEkran((wys - k.h) / 2) + 'px'); s.setProperty('--mat', k.mat + 'px'); s.setProperty('--dol', k.mat + Math.round(passe * .3) + 'px'); WYMIARY.set(k.l, [k.r, Math.round(k.w / t2), Math.round(k.h / t2), t2]); x += k.w; });
-      osie.push([(y + wys / 2) / px, wys / px]); y += wys + etyk + odst;
+    const cel = W >= 1250 ? STARSZE.length > (W >= 1900 ? 24 : 52) ? 6 : 5 : W >= 960 ? 4 : W >= 700 ? 3 : 2, n = STARSZE.length, odstep = waski ? 16 : Math.round(W * .026), t2 = piks(waski ? 1.2 : 1.34), szer = k => Math.min((L * (waski ? .97 : .95) - (Math.min(k, Math.max(3, n)) - 1) * odstep) / Math.min(k, Math.max(3, n)), waski ? 210 : 300);
+    const kol = [cel, cel + 1, cel - 1].find(k => k === cel || k > 2 && szer(k) >= 160 ? n > 1 && (n - 1) % k === 0 : false) || cel, sz0 = szer(kol), passe = piks(miedzy(7, sz0 * .062, 17));
+    const szR = Math.round(sz0 / t2) * t2, foto = naEkran(szR - 2 * (12 * t2 + passe)), wysR = Math.round((foto * 7 / 6 + 2 * (12 * t2 + passe) + passe * .3) / t2) * t2;
+    const K = STARSZE.map(l => { const r = $('.ramka', l).dataset.ramka, mat = Math.max(1, (szR - foto) / 2 - GR(r) * t2); return { l, r, mat, dol: wysR - foto * 7 / 6 - mat - 2 * GR(r) * t2 }; });
+    const RZ = rzedy(n, kol), etyk = waski ? 25 : 27, odst = waski ? 34 : Math.round(miedzy(40, VH * .072, 62)); let y = yz + ZH + pod + (waski ? 58 : Math.round(miedzy(58, VH * .1, 92))), osie = [], ktore = 0;
+    RZ.forEach(ile => {
+      const x0 = (W - ile * szR - (ile - 1) * odstep) / 2;
+      for (let i = 0; i < ile; i++) { const k = K[ktore++], s = k.l.style; s.left = naEkran(x0 + i * (szR + odstep)) + 'px'; s.top = naEkran(y) + 'px'; s.width = szR + 'px'; s.setProperty('--wys', wysR + 'px'); s.setProperty('--mat', k.mat + 'px'); s.setProperty('--dol', k.dol + 'px'); WYMIARY.set(k.l, [k.r, Math.round(szR / t2), Math.round(wysR / t2), t2]); }
+      osie.push([(y + wysR / 2) / px, wysR / px]); y += wysR + etyk + odst;
     });
     const prog = naPx(Math.max(VH - podloga, sam ? yz + ZH + pod + glowa : y - odst + Math.max(waski ? 84 : 116, glowa))), razem = Math.abs(prog + podloga - VH) < 3 * px ? VH : prog + podloga;
     if (sam) yz = naPx(Math.max(yz, Math.min((prog - pod - ZH) / 2 + (waski ? 6 : 14), prog - glowa - pod - ZH)));
@@ -45,7 +41,7 @@ window.Wierzba = (function () {
     const s = sala.style; s.setProperty('--px', px + 'px'); s.setProperty('--ts', t2 + 'px'); s.height = razem + 'px';
     const zs = zlota.style; zs.left = zx + 'px'; zs.top = yz + 'px'; zs.setProperty('--t', t + 'px'); zs.setProperty('--w', wz + 'px'); zs.setProperty('--h', hz + 'px');
     const w = Math.ceil(W / px), h = Math.ceil(Math.max(razem, prog + podloga) / px); if (plotno.width !== w || plotno.height !== h) { plotno.width = w; plotno.height = h; } plotno.style.width = w * px + 'px'; plotno.style.height = h * px + 'px';
-    ostatni = stan(); U = { W, VH, kh, px, w, h, waski, osie, prog: Math.round(prog / px), rama: [zx / px, yz / px, (zx + ZW) / px, (yz + ZH) / px], ekran: Math.ceil(VH / px), lampa: { x: Math.round(W / 2 / px), y: Math.round((yz - (waski ? 13 : 15)) / px), dl: Math.round(miedzy(34, ZW / px * .34, 58)) } };
+    ostatni = stan(); U = { W, VH, kh, px, w, h, waski, osie, prog: Math.round(prog / px), rama: [zx / px, yz / px, (zx + ZW) / px, (yz + ZH) / px], ekran: Math.ceil(VH / px), lampa: { x: Math.round(W / 2 / px), y: Math.round(yz / px) - nadRama, dl: Math.round(miedzy(34, ZW / px * .34, 58)) } };
     rysujLampke(); rysujKaczke(); namaluj(); STARSZE.forEach(l => { blisko.unobserve(l); blisko.observe(l); });
   }
   if (karta) new ResizeObserver(() => { if (U && kartaH()) uloz(); }).observe(karta);
@@ -106,7 +102,7 @@ window.Wierzba = (function () {
   }
   const p = (k, x, y, w, h) => { pedzel.fillStyle = k; pedzel.fillRect(x, y, w === undefined ? 1 : w, h === undefined ? 1 : h); };
   let noc = false; const lawka = () => { const s = Math.round(miedzy(U.waski ? 78 : 84, U.w * .24, 132)); return { x: Math.round(U.w / 2) + (U.waski ? 8 : 0), y: U.prog + (U.waski ? 4 : 7), w: s }; };
-  const lampion = () => { const l = lawka(); return { x: l.x - Math.round(l.w / 2) - (U.waski ? 13 : 26), y: U.prog + (U.waski ? 16 : 20) }; };
+  const lampion = () => { const l = lawka(); return { x: l.x - Math.round(l.w / 2) - (U.waski ? 16 : 29), y: U.prog + (U.waski ? 16 : 20) }; };
   const lampionWokol = (x, y, lx) => { const c = noc ? 2.4 : 1, dy = y - U.prog + 2, dx = x - lx, d = (dx * dx / 2600 + dy * dy / (dy < 0 ? 1500 : 700)) / c; return d > 6 ? 0 : (c > 1 ? 1.7 : 1.35) * Math.exp(-d); };
   const cienLawki = (x, y, l) => { const a = (x - l.x) / (l.w * .56), b = (y - l.y - 33) / 5, d = a * a + b * b; return d < 1 ? .38 : d < 1.35 ? .66 : 1; };
   function liscie() {
@@ -126,19 +122,28 @@ window.Wierzba = (function () {
     [-1, 1].forEach(s => { const a = x + s * (w / 2 - 8); for (let j = 0; j < 14; j++) { const q = j > 9 ? 1 : 0; p('#935f31', a - 2 + q, y + d + f + 3 + j); p('#734624', a - 1, y + d + f + 3 + j, 2 - q); p('#28180f', a + 1, y + d + f + 3 + j); } });
   }
   function rysujLampion() {
-    const { x, y } = lampion(), sk = U.waski ? .8 : 1, P = [.062, .104, .132, .146, .143, .124, .094, .056], wys = Math.round(30 * sk), r = v => { const q = v * 7, i = Math.min(6, Math.floor(q)); return (P[i] + (P[i + 1] - P[i]) * (q - i) + .012 * Math.sin((q - i) * Math.PI)) * 92 * sk; };
-    for (let j = 0; j < wys; j++) { const v = 1 - (j + .5) / wys, a = Math.round(r(v)); for (let i = -a; i < a; i++) { const s = Math.sqrt(Math.max(0, 1 - (i + .5) * (i + .5) / (a * a + .1))), cz = ulamek(v * 7), k = s * 4.4 - (cz < .3 ? 1.7 : cz > .72 ? .7 : 0) - Math.abs(v - .45) * 2 + (B4[(y - wys + j & 3) << 2 | x + i & 3] - .5) * .8; p(['#a03d1b', '#c65a28', '#e38140', '#f2aa62', '#ecd2a2', '#fdf6e2'][miedzy(0, Math.round(k + .5), 5)], x + i, y - wys + j); } }
-    p('#28180f', x - Math.round(6 * sk), y - wys - 1, Math.round(12 * sk), 2); p('#28180f', x - Math.round(6 * sk), y, Math.round(12 * sk), 2); const u = Math.round(4 * sk); p('#28180f', x - u, y - wys - 6, 1, 5); p('#28180f', x + u - 1, y - wys - 6, 1, 5); p('#28180f', x - u, y - wys - 7, u * 2);
+    const { x, y } = lampion(), sk = U.waski ? .8 : 1, P = [.112, .15, .171, .177, .171, .153, .121, .072], NOGI = Math.round(11 * sk), wys = Math.round(31 * sk), dno = y - NOGI, r = v => { const q = v * 7, i = Math.min(6, Math.floor(q)); return (P[i] + (P[i + 1] - P[i]) * (q - i)) * 92 * sk; };
+    const drut = (x0, y0, x1, y1, k) => { const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)); for (let i = 0; i <= n; i++) { const a = Math.round(x0 + (x1 - x0) * i / n), b = Math.round(y0 + (y1 - y0) * i / n); p('#170e09', a + 1, b); p(k, a, b); } }, s = v => Math.round(v * sk);
+    for (let i = -s(15); i <= s(16); i++) for (let j = -2; j <= 2; j++) if (i * i / (s(15) * s(15)) + j * j / 5 < 1 && (i + j & 1)) p('#3c2415', x + i, y - 2 + j);
+    drut(x - s(4), dno, x - s(13), y - s(3), '#918b7d'); drut(x + s(4), dno, x + s(13), y - s(3), '#918b7d'); drut(x, dno, x + s(2), y + 1, '#d8c9a8'); [[-13, -3], [13, -3], [2, 1]].forEach(([a, b]) => p('#170e09', x + s(a), y + (b > 0 ? 2 : s(b) + 1), 2));
+    p('#5f5b52', x - s(7), dno, s(14), 1);
+    for (let j = 0; j < wys; j++) { const v = (wys - j - .5) / wys, a = Math.round(r(v)); for (let i = -a; i < a; i++) { const o = (i + .5) / (a + .2), luk = Math.sqrt(Math.max(0, 1 - o * o)), zebro = ulamek((v + .035 * (1 - luk)) * (U.waski ? 7 : 9)), sw = luk * 4.3 - (zebro < .24 ? .85 : 0) - Math.abs(v - .36) * 2.3 + (B4[(dno - wys + j & 3) << 2 | x + i & 3] - .5) * .9; p(['#a03d1b', '#c65a28', '#e38140', '#f2aa62', '#ecd2a2', '#fdf6e2'][miedzy(0, Math.round(sw + 1), 5)], x + i, dno - wys + j); } }
+    p('#734624', x - s(4), dno - wys, s(8), 1);
   }
   const lampka = document.createElement('canvas'); lampka.className = 'lampka'; lampka.setAttribute('aria-hidden', 'true'); sala.append(lampka);
   function rysujLampke() {
-    if (!U) return; const { px, lampa: { x, y, dl } } = U, w = dl + 4, wys = 21, g = lampka.getContext('2d'), k = (c, a, b, s, h) => { g.fillStyle = c; g.fillRect(a, b, s === undefined ? 1 : s, h || 1); }, m = w / 2, L = CIEMNO() ? 0 : zar;
-    lampka.width = w; lampka.height = wys; lampka.style.cssText = 'left:' + (x - m) * px + 'px;top:' + (y - 16) * px + 'px;width:' + w * px + 'px;height:' + wys * px + 'px';
-    k('#170e09', m - 6, 0, 12, 5); k('#a87a22', m - 5, 1, 10, 3); k('#d9aa38', m - 5, 1, 10, 1); k('#5c3b12', m - 4, 2); k('#5c3b12', m + 3, 2);
-    k('#170e09', m - 2, 5, 4, 5); k('#d9aa38', m - 1, 5, 1, 5); k('#a87a22', m, 5, 1, 5);
-    const PAS = [['#f7d65f', 4], ['#f7d65f', 2], ['#d9aa38', 1], ['#d9aa38', 1], ['#a87a22', 1], ['#a87a22', 1], ['#734624', 1]], JASNIEJ = { '#734624': '#a87a22', '#a87a22': '#d9aa38', '#d9aa38': '#f7d65f', '#f7d65f': '#fdf6e2' }, CIEMNIEJ = { '#f7d65f': '#d9aa38', '#d9aa38': '#a87a22', '#a87a22': '#734624', '#734624': '#55321b' };
-    k('#170e09', 5, 9, w - 10); PAS.forEach(([c, o], j) => { k('#170e09', o - 1 + (j ? 0 : 1), 10 + j, w - 2 * o + 2 - (j ? 0 : 2)); for (let i = o; i < w - o; i++) { const u = (i + .5) / w, b = j === 1 && (u > .14 && u < .4 || u > .46 && u < .5) || j === 2 && u > .18 && u < .3 || j === 4 && u > .1 && u < .78 && R4(i, j, .4), c2 = b ? JASNIEJ[c] : u > .9 || u < .05 || u > .78 && R4(i, j, .5) ? CIEMNIEJ[c] : c; k(c2, i, 10 + j); } });
-    k('#28180f', 1, 17, w - 2); if (L > .1) { k(L > .6 ? '#fdf6e2' : '#f7d65f', 3, 17, w - 6); for (let i = 4; i < w - 4; i++) if ((i & 1) === 0) k('rgb(247 214 95 / ' + (.75 * L).toFixed(2) + ')', i, 18); }
+    if (!U) return; const { px, lampa: { x, y, dl } } = U, w = dl + 12, wys = LAMPKA_H, g = lampka.getContext('2d'), k = (c, a, b, s, h) => { g.fillStyle = c; g.fillRect(a, b, s === undefined ? 1 : s, h || 1); }, m = w / 2, L = CIEMNO() ? 0 : zar, C = '#170e09', [Z1, Z2, Z3, Z4] = ['#f7d65f', '#d9aa38', '#a87a22', '#734624'];
+    lampka.width = w; lampka.height = wys; lampka.style.cssText = 'left:' + (x - m) * px + 'px;top:' + (y - wys) * px + 'px;width:' + w * px + 'px;height:' + wys * px + 'px';
+    const RAM = [], R = Math.round(dl * .3); for (let i = 0; i <= 40; i++) { const u = i / 40; RAM.push([2 + u * (R - 2), 6.5 - Math.sin(u * Math.PI * .9) * 3.2 + u * 4.2]); } for (let i = 0; i <= 16; i++) { const a = i / 16 * 5.2; RAM.push([R + 1 - Math.sin(a) * -2.1, 8.6 - Math.cos(a) * 2.1 + 1]); }
+    [C, Z2].forEach((kol, nr) => RAM.forEach(([a, b]) => [-1, 1].forEach(s => { const X = Math.round(m - .5 + s * a), Y = Math.round(b); if (nr) k(s < 0 && b < 7 ? Z1 : kol, X, Y); else k(kol, X - 1, Y - 1, 3, 3); })));
+    const MUSZLA = ['....0000....', '..00u00u00..', '.0uts00stu0.', '0utsutu0stu0', '0tsuttut0st0', '0stuttuts0t0', '.0stuttuts0.', '..0stuuts0..', '...00tt00...'], BM = { 0: C, u: Z1, t: Z2, s: Z3 }; MUSZLA.forEach((r, j) => [...r].forEach((q, i) => { const e = i < 6 ? q : r[11 - i]; if (e !== '.') k(j > 0 && e === '0' && i > 1 && i < 10 && j < 7 ? Z4 : BM[e], m - 6 + i, j); }));
+    k(C, m - 2, 8, 4, 4); k(Z2, m - 1, 8, 1, 4); k(Z3, m, 8, 1, 4);
+    const x0 = 6, sz = dl, PAS = [[Z1, 5], [Z1, 2], [Z2, 1], [Z2, 0], [Z2, 0], [Z3, 0], [Z3, 0], [Z4, 0]], JASNIEJ = { [Z4]: Z3, [Z3]: Z2, [Z2]: Z1, [Z1]: '#fdf6e2' }, CIEMNIEJ = { [Z1]: Z2, [Z2]: Z3, [Z3]: Z4, [Z4]: '#55321b' };
+    PAS.forEach(([c, o], j) => { k(C, x0 + o - 1, 11 + j, sz - 2 * o + 2, 2); }); PAS.forEach(([c, o], j) => { for (let i = o; i < sz - o; i++) { const u = (i + .5) / sz, b = j === 1 && u > .16 && u < .42 || j === 2 && u > .18 && u < .3; k(b ? JASNIEJ[c] : u > .92 || u < .04 || u > .8 && R4(i, j, .5) ? CIEMNIEJ[c] : c, x0 + i, 12 + j); } });
+    for (let i = 5; i < sz / 2 - 3; i += 5) [-1, 1].forEach(s => { [[0, 17], [1, 16], [2, 15]].forEach(([a, b]) => { const X = Math.round(m - .5 + s * (i + a)); k(Z4, X, b); k(Z1, X, b - 1); }); });
+    [-1, 1].forEach(s => { const X = s < 0 ? 0 : w - 6; k(C, X + 1, 12, 4, 7); k(C, X, 13, 6, 5); k(Z2, X + 1, 13, 4, 5); k(Z3, X + 1, 16, 4, 2); k(Z1, X + 2, 14, 1, 1); k(C, s < 0 ? 5 : w - 6, 14, 1, 3); k(Z2, s < 0 ? 5 : w - 6, 15); });
+    k(C, x0 - 1, 20, sz + 2, 2); for (let i = 0; i < sz - 1; i += 2) { k(Z1, x0 + i + (sz & 1 ? 0 : .5 | 0), 20); k(Z3, x0 + i, 21); }
+    if (L > .1) { k(L > .6 ? '#fdf6e2' : Z1, x0 + 2, 22, sz - 4); for (let i = 3; i < sz - 3; i += 2) k('rgb(247 214 95 / ' + (.75 * L).toFixed(2) + ')', x0 + i, 23); } else k('#28180f', x0 + 1, 22, sz - 2);
   }
   const ptak = document.createElement('canvas'); ptak.className = 'ptak'; ptak.setAttribute('aria-hidden', 'true'); sala.append(ptak);
   const KACZKA = [[.03, [0, .024, -.004], [1, .82, 1.25], 'z', 0], [.013, [0, .036, -.041], [.72, .8, 1], 'z', 0], [.019, [.021, .027, -.008], [.42, .55, .95], 'c', 0], [.019, [-.021, .027, -.008], [.42, .55, .95], 'c', 0], [.0205, [0, .059, .013], [1, 1, 1], 'j', 1], [.0112, [0, .0555, .034], [1.08, .52, 1], 'p', 1], [.0036, [.0118, .0645, .0255], [1, 1, 1], 'o', 1], [.0036, [-.0118, .0645, .0255], [1, 1, 1], 'o', 1],
