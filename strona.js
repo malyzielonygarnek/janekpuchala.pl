@@ -6,7 +6,7 @@
   const zapas = {}, pamiec = { czytaj: function (k) { let v = null; try { v = localStorage.getItem(k); } catch (e) {   } return v === null && k in zapas ? zapas[k] : v; }, zapisz: function (k, v) { zapas[k] = String(v); try { localStorage.setItem(k, v); } catch (e) {   } } };
   H.classList.add('js');
   $$('.przelacz-ruch').forEach(function (b) { if (H.dataset.ruch === 'mniej') $('span', b).textContent = 'więcej ruchu'; b.addEventListener('click', function () { const na = H.dataset.ruch === 'mniej' ? 'zwykly' : 'mniej'; let trwale = false; pamiec.zapisz('ruch', na); try { trwale = localStorage.getItem('ruch') === na; } catch (e) {   } location.href = location.pathname + (na === 'mniej' && !trwale ? '?ruch=mniej' : ''); }); });
-  const GLOWNA = location.pathname.replace(/\/zwykla\/?$/, '/');
+  const GLOWNA = location.pathname.replace(/\/(zwykla|me)\/?$/, '/');
   if (H.classList.contains('zwykla') && location.protocol === 'https:' && GLOWNA === '/') history.replaceState(null, '', '/zwykla' + location.hash);
   $$('.przelacz-wersje').forEach(function (b) {
     b.addEventListener('click', function () { const na = H.classList.contains('zwykla') ? 'salon' : 'zwykla'; pamiec.zapisz('wersja', na); location.href = GLOWNA + (na === 'zwykla' ? '?zwykla' : ''); });
@@ -70,8 +70,10 @@
   }
   const ksf = $('.ks-prawa'); if (ksf) ksf.addEventListener('submit', function (e) { e.preventDefault(); location.href = MAIL.split('?')[0] + '?subject=' + encodeURIComponent('Dopisz mnie do newslettera') + '&body=' + encodeURIComponent('Hej Janek, dopisz mnie, proszę: ' + $('input', ksf).value); });
   const sala = function (id) { const s = id && document.getElementById(id); return s && s.classList.contains('sala') ? s : null; };
+  const wMe = function () { return /^\/me\/?$/.test(location.pathname); }, ladnie = location.protocol === 'https:' && GLOWNA === '/'; let naMe = false;
+  const zMe = function () { if (wMe()) { naMe = false; history.replaceState(null, '', '/#o-mnie'); } };
   const cel = function () {
-    let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {} if (/^haslo-/.test(id) && document.getElementById(id)) { haslo = id; return 'slownik'; } if (id === 'okno' && !sala(id)) { id = 'naprzeciwko'; history.replaceState(null, '', '#' + id); } return id === 'pokoj' || sala(id) ? id : '';
+    if (wMe() && location.hash.length < 2) return 'o-mnie'; let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {} if (/^haslo-/.test(id) && document.getElementById(id)) { haslo = id; return 'slownik'; } if (id === 'okno' && !sala(id)) { id = 'naprzeciwko'; history.replaceState(null, '', '#' + id); } return id === 'pokoj' || sala(id) ? id : '';
   }; let haslo = '';
   ulozStos();
   if (H.classList.contains('zwykla')) {
@@ -109,6 +111,8 @@
   async function trasa(o) {
     const id = cel(), moj = ++zeton, zin = tu && tu.classList.contains('esej') ? tu.id : '', s = sala(id), st = s ? (s.dataset.sala || id) : (id === 'pokoj' ? 'wejscie' : 'gazetka'), pierwsza = o && o.pierwsza, wstecz = !klik && !pierwsza; klik = false;
     if (!id && location.hash.length > 1) history.replaceState(null, '', location.pathname + location.search);
+    if (window.Licznik) window.Licznik.sala(id); else addEventListener('load', function () { if (window.Licznik) window.Licznik.sala(id); }, { once: true });
+    naMe = id === 'o-mnie' && ladnie; if (naMe) history.replaceState(null, '', '/me');
     if (id === 'wierzba' && !pierwsza) { const w = $('.wroc', s), k = H.classList.contains('z-gazetka'); w.setAttribute('href', k ? '#' : '#pokoj'); $('.dl', w).textContent = k ? ' do kartki' : ' do salonu'; }
     zdejmijPochylenie(); if (id !== 'pokoj') poWejsciu = ''; dalej(null); nad = null; document.title = NAZWY[id] || NAZWY['']; if (okno.open) okno.close();
     if (tu) { przewiniete.set(tu.id, scrollY); czytaj(null); tu.classList.remove('tu'); tu = null; }
@@ -265,12 +269,12 @@
     addEventListener('pointerup', function () { if (!p) return; const n = p[2]; p = null; if (n) { li.style.zIndex = 1; setTimeout(function () { delete a.dataset.niesiona; }, 0); } });
   });
   let klawiatura = false; ['keydown', 'pointerdown'].forEach(function (n) { addEventListener(n, function () { klawiatura = n === 'keydown'; }, true); });
-  addEventListener('hashchange', function () { trasa(); });
-  addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href^="#"]')) klik = true; }, true);
+  addEventListener('hashchange', function () { trasa(); }); addEventListener('popstate', function () { if (wMe() !== naMe) trasa(); });
+  addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href^="#"]')) { klik = true; zMe(); } }, true);
   addEventListener('keydown', function (e) {
     if (tu && tu.id === 'co-u-mnie' && stos.ma && !H.classList.contains('film') && !okno.open && !e.ctrlKey && !e.metaKey && !e.altKey && !(e.target.closest && e.target.closest('input, textarea, [contenteditable]')) && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); zdejmij(e.key === 'ArrowRight' ? 1 : -1); return; }
     if (e.key !== 'Escape' || okno.open) return; if (H.classList.contains('rozglada') && mamSalon && S().nachylony()) { zPowrotem(); return; } klik = true;
-    if (tu) location.hash = $('.wroc', tu).hash; else if (location.hash) location.hash = '';
+    zMe(); if (tu) location.hash = $('.wroc', tu).hash; else if (location.hash) location.hash = '';
   });
   let poObrocie = 0;
   addEventListener('resize', function () { const obrocony = innerWidth !== szer, m = innerWidth + 'x' + innerHeight; szer = innerWidth; clearTimeout(poObrocie); poObrocie = setTimeout(function () { if (innerWidth + 'x' + innerHeight !== m) dispatchEvent(new Event('resize')); }, 450);
