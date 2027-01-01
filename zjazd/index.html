@@ -24,7 +24,7 @@
   #scena { position: absolute; left: 0; top: 0; width: 3200px; height: 2000px; transform-origin: 0 0; }
   #scena > * { position: absolute; left: 0; top: 0; }
   #jasny, #napis { will-change: opacity; }
-  #ciemny, #jasny, #napis { image-rendering: pixelated; }
+  #ciemny, #jasny, #napis, #postac, #cien { image-rendering: pixelated; }
   #ciemny, #jasny { width: 3200px; height: 2000px; }
 
   #deski { top: 1604px !important; width: 3200px; height: 396px; overflow: hidden; }
@@ -66,11 +66,11 @@
 </style>
 </head>
 <body>
-<div id="kadr"><div id="scena" role="img" aria-label="Pusty, stary teatr z balkonami. Janek stoi z popcornem na krawędzi sceny."><img id="ciemny" src="teatr-ciemny.png" alt=""><img id="jasny" src="teatr-jasny.png" alt=""><div id="mrok"></div><canvas id="napis"></canvas><div id="flesz"></div><div id="deski"><img id="cien" src="postac.webp" alt=""></div><img id="postac" src="postac.webp" alt=""></div></div>
+<div id="kadr"><div id="scena" role="img" aria-label="Pusty, stary teatr z balkonami. Na krawędzi sceny stoi narysowany Janek w brązowej kurtce i krawacie, z butelką wody w ręce."><img id="ciemny" src="teatr-ciemny.png" alt=""><img id="jasny" src="teatr-jasny.png" alt=""><div id="mrok"></div><canvas id="napis"></canvas><div id="flesz"></div><div id="deski"><img id="cien" src="postac.png" alt=""></div><img id="postac" src="postac.png" alt=""></div></div>
 <canvas id="kurtyna" aria-hidden="true"></canvas>
 <a class="wroc" href="../"><i aria-hidden="true"></i>salon</a>
-<h1 aria-live="polite"><span class="fani">ZJAZD <br class="tel">WSZYSTKICH <br class="komp"><em>FANÓW</em> <br class="tel">JANKA PUCHAŁY</span><span class="hejterzy">ZJAZD <br class="tel"><em>HEJTERÓW</em> <br>JANKA PUCHAŁY</span></h1>
-<fieldset><legend class="tylko-czytnik">Czyj zjazd</legend><label><input class="tylko-czytnik" type="radio" name="zjazd" id="fani" autocomplete="off" checked>fani</label><label><input class="tylko-czytnik" type="radio" name="zjazd" id="hejterzy" autocomplete="off">hejterzy</label></fieldset>
+<h1 aria-live="polite"><span class="fani">ZJAZD <br class="tel">WSZYSTKICH <br class="komp"><em>FANÓW</em> <br class="tel">JANKA PUCHAŁY</span><span class="hejterzy">ZJAZD <br class="tel">WSZYSTKICH <br class="komp"><em>HEJTERÓW</em> <br class="tel">JANKA PUCHAŁY</span></h1>
+<fieldset><legend class="tylko-czytnik">Czyj zjazd</legend><label><input class="tylko-czytnik" type="radio" name="zjazd" id="fani" autocomplete="off">fani</label><label><input class="tylko-czytnik" type="radio" name="zjazd" id="hejterzy" autocomplete="off" checked>hejterzy</label></fieldset>
 <script>
 (function () {
   const K = document.querySelector('#kurtyna'), g = K.getContext('2d'), PX = 4, KROKI = 32, CZAS = 3000;
@@ -78,14 +78,14 @@
   const RASTER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], CZERWIEN = [[24, 5, 6], [70, 12, 13], [124, 22, 20], [170, 36, 29], [212, 66, 46]], ZLOTO = [[115, 70, 36], [168, 122, 34], [217, 170, 56], [247, 214, 95], [247, 214, 95]], ez = v => v * v * (3 - 2 * v);
   const $ = s => document.querySelector(s);
   
-  const POSTAC = [1612, 1726, 566], PORECZ = 556, SK = .74, RZADKI = '#a8321c', KROJ = '800 100px "Inter Zjazd", "Arial Narrow", Arial, sans-serif';
+  const POSTAC = [1612, 1722, 604], PORECZ = 556, SK = .74, RZADKI = '#a8321c', KROJ = '800 100px "Inter Zjazd", "Arial Narrow", Arial, sans-serif';
   let T = null;
   const waski = () => innerWidth / innerHeight < 1.05, los = n => { const s = Math.sin(n * 91.7 + 3.1) * 43758.5; return s - Math.floor(s); };
   function uloz() {
     const k = Math.max(innerWidth / 3200, innerHeight / 2000); $('#scena').style.transform = `translate(${(innerWidth - 3200 * k) / 2}px,${innerHeight - 2000 * k}px) scale(${k})`;
-    const h = POSTAC[2], w = h * 599 / 1542, l = POSTAC[0] - w / 2, g = POSTAC[1] - h; for (const e of [$('#postac'), $('#cien')]) { e.style.width = w + 'px'; e.style.height = h + 'px'; } $('#postac').style.left = l + 'px'; $('#postac').style.top = g + 'px'; $('#cien').style.left = l + 'px'; $('#cien').style.top = g - 1604 + 'px';
+    const h = POSTAC[2], w = h * 85 / 151, l = POSTAC[0] - w / 2, g = POSTAC[1] - h; for (const e of [$('#postac'), $('#cien')]) { e.style.width = w + 'px'; e.style.height = h + 'px'; } $('#postac').style.left = l + 'px'; $('#postac').style.top = g + 'px'; $('#cien').style.left = l + 'px'; $('#cien').style.top = g - 1604 + 'px';
     
-    const WN = $('#fani').checked ? ['WSZYSTKICH FANÓW', 'JANKA PUCHAŁY'] : ['HEJTERÓW', 'JANKA PUCHAŁY'], szer = Math.min(1240, (innerWidth / k - 50) / SK), rz = 98, wys = 2 * rz + 20, gora = 690, M = 200, N = $('#napis'), d = .25;
+    const WN = $('#fani').checked ? ['WSZYSTKICH FANÓW', 'JANKA PUCHAŁY'] : ['WSZYSTKICH HEJTERÓW', 'JANKA PUCHAŁY'], szer = Math.min(1240, (innerWidth / k - 50) / SK), rz = 98, wys = 2 * rz + 20, gora = 690, M = 200, N = $('#napis'), d = .25;
     N.width = Math.round((szer + 2 * M) * SK * d); N.height = Math.round((wys + 2 * M) * SK * d); N.style.width = N.width / d + 'px'; N.style.height = N.height / d + 'px'; N.style.left = 1600 - (szer / 2 + M) * SK + 'px'; N.style.top = gora - M * SK + 'px'; T = { WN, rz, szer, wys, M, d, lan: (gora - PORECZ) / SK, c: N.getContext('2d') };
   }
   
