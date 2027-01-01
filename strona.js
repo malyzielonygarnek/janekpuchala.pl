@@ -23,8 +23,13 @@
     if (ramka) obok = [1, -1].map(function (k) { const s = new Image(); s.src = zestaw[(nr + k + zestaw.length) % zestaw.length].href; return s; });
     const kiedy = foto ? $('time', li).textContent : ''; $('.stempel-poczty', okno).textContent = kiedy; $('.r-lewa', okno).innerHTML = foto ? $('.stopka', li).innerHTML : $('figcaption', li).innerHTML; $('#kartka-tresc').value = ''; $('.wyslij', okno).dataset.temat = foto ? 'Kartka: zdjęcie z ' + kiedy : 'Kartka: ' + ($('figcaption b', li) || $('time', li)).textContent; odwroc(false);
   }
+  function miary() {
+    $$('.miara', awers).forEach(function (m) { m.remove(); }); const rowno = !!zestaw[nr].closest('.projekt, .rama'); okno.classList.toggle('rowno', rowno); if (!rowno) return;
+    zestaw.forEach(function (a) { const m = document.createElement('figcaption'); m.className = 'miara'; m.inert = true; m.setAttribute('aria-hidden', 'true'); m.innerHTML = $('figcaption', a.closest('li')).innerHTML; $$('a', m).forEach(function (x) { x.removeAttribute('href'); x.classList.replace('otworz', 'otworz-miara'); }); awers.append(m); });
+    $('.licz', okno).style.setProperty('--znaki', String(zestaw.length).length * 2 + 3); obok = zestaw.map(function (a) { const s = new Image(); s.src = doSali(a) ? $('img', a).src : a.href; return s; });
+  }
   let klawisze = false; addEventListener('keydown', function () { klawisze = true; }, true); addEventListener('pointerdown', function () { klawisze = false; }, true); okno.tabIndex = -1;
-  function wezDoReki(i) { zdjete = [i, scrollY]; pokazObraz(i); okno.showModal(); (klawisze ? $(zestaw.length < 2 ? '.zamknij' : '.nast', okno) : okno).focus(); }
+  function wezDoReki(i) { zdjete = [i, scrollY]; pokazObraz(i); miary(); okno.showModal(); (klawisze ? $(zestaw.length < 2 ? '.zamknij' : '.nast', okno) : okno).focus(); }
   ODB.concat(RAM).forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || !okno.showModal || doSali(a) && !H.classList.contains('zwykla') && !matchMedia('(hover: none)').matches) return; e.preventDefault(); if (a.dataset.niesiona || stos.niesiona) return;
@@ -90,7 +95,7 @@
     s.classList.toggle('kotwica', kot); s.classList.toggle('plynie', !kot);
     s.style.setProperty('--x', (p ? p.x : innerWidth / 2) + 'px'); s.style.setProperty('--y', (p ? p.y : innerHeight * .78) + 'px'); if (p) s.style.setProperty('--m', p.m.toFixed(2) + 'px');
     if (s.id === 'wierzba' && window.Wierzba) window.Wierzba.uloz();
-    H.classList.toggle('stoi', esej ? H.classList.contains('kartkuje') : kot || st === 'teksty'); dalejCzeka();
+    H.classList.toggle('stoi', esej ? H.classList.contains('kartkuje') : kot || st === 'teksty');
   }
   let ks = null; const naKsiazke = function () { return !!window.Ksiazka && innerHeight >= 520 && pamiec.czytaj('czytanie') !== 'ciagiem'; };
   function czytaj(s, miejsce) {
@@ -104,17 +109,19 @@
   if (polka) sala('teksty').addEventListener('wheel', function (e) { if (e.ctrlKey || !tu || !tu.classList.contains('plynie') || Math.abs(e.deltaX) >= Math.abs(e.deltaY) || polka.scrollWidth <= polka.clientWidth + 2) return; e.preventDefault(); if (e.timeStamp - ostKolko < 220) return; ostKolko = e.timeStamp; const w = polka.firstElementChild.offsetWidth + 18; polka.scrollBy({ left: e.deltaY > 0 ? w : -w, behavior: spokoj.matches ? 'auto' : 'smooth' }); }, { passive: false });
   $$('.jak-zin').forEach(function (b) { b.addEventListener('click', function () { pamiec.zapisz('czytanie', 'zin'); if (tu) { czytaj(tu); const n = $('.naprzod', tu); if (n) n.focus(); } }); });
   function otworzTom() { const t = $('.tom'), w = $('.wieko', t); if (spokoj.matches || !w || !w.animate) return; t.classList.add('otwiera'); const a = w.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(0deg)', offset: .28 }, { transform: 'rotateY(-180deg)' }], { duration: 1050, easing: 'steps(13, end)', fill: 'both' }); a.onfinish = function () { t.classList.remove('otwiera'); a.cancel(); }; }
-  const KOLEJ = ['co-u-mnie', 'teksty', 'okno', 'naprzeciwko', 'warsztat', 'praca', 'kontakt', 'o-mnie', 'slownik', 'ksiega', 'glosnik'].filter(sala), dal = $('.dalej-sale a');
-  function dalejCzeka() { const blok = tu && tu.id === 'naprzeciwko' && tu.classList.contains('kotwica'); dal.parentNode.classList.toggle('czeka', (innerWidth < 861 || !!tu && tu.classList.contains('plynie')) && (blok ? window.Naprzeciwko.postep < .97 : document.documentElement.scrollHeight - innerHeight - scrollY > 80)); }
-  addEventListener('scroll', dalejCzeka, { passive: true }); addEventListener('resize', dalejCzeka); addEventListener('przewija', dalejCzeka);
-  function dalej(s) { if (s) dalejCzeka(); const i = s ? KOLEJ.indexOf(s.dataset.sala || s.id) : -1; dal.parentNode.classList.toggle('jest', i >= 0 && !s.classList.contains('esej')); if (i < 0) return; const n = KOLEJ[(i + 1) % KOLEJ.length]; dal.href = '#' + n; dal.textContent = (i === KOLEJ.length - 1 ? 'od początku: ' : 'dalej: ') + $('h2', document.getElementById(n)).textContent.trim() + ' →'; }
+  const pig = $('.pigulka'), pigG = $('button', pig);
+  function pigOtworz(tak) { pig.classList.toggle('otwarta', tak); pigG.setAttribute('aria-expanded', String(tak)); }
+  function pigulka(s) { const a = s && !s.classList.contains('esej') ? $('a[href="#' + (s.dataset.sala || s.id) + '"]', pig) : null; pigOtworz(false); pig.classList.toggle('jest', !!a); $$('a', pig).forEach(function (x) { if (x === a) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); }); if (a) pigG.textContent = a.textContent; }
+  pigG.addEventListener('click', function () { pigOtworz(!pig.classList.contains('otwarta')); });
+  document.addEventListener('pointerdown', function (e) { if (!pig.contains(e.target)) pigOtworz(false); }, true); pig.addEventListener('click', function (e) { if (e.target.closest('a')) pigOtworz(false); }); pig.addEventListener('focusout', function (e) { if (e.relatedTarget && !pig.contains(e.relatedTarget)) pigOtworz(false); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && pig.classList.contains('otwarta')) { e.stopImmediatePropagation(); pigOtworz(false); pigG.focus(); } }, true);
   async function trasa(o) {
     const id = cel(), moj = ++zeton, zin = tu && tu.classList.contains('esej') ? tu.id : '', s = sala(id), st = s ? (s.dataset.sala || id) : (id === 'pokoj' ? 'wejscie' : 'gazetka'), pierwsza = o && o.pierwsza, wstecz = !klik && !pierwsza; klik = false;
     if (!id && location.hash.length > 1) history.replaceState(null, '', location.pathname + location.search);
     if (window.Licznik) window.Licznik.sala(id); else addEventListener('load', function () { if (window.Licznik) window.Licznik.sala(id); }, { once: true });
     naMe = id === 'o-mnie' && ladnie; if (naMe) history.replaceState(null, '', '/me');
     if (id === 'wierzba' && !pierwsza) { const w = $('.wroc', s), k = H.classList.contains('z-gazetka'); w.setAttribute('href', k ? '#' : '#pokoj'); $('.dl', w).textContent = k ? ' do kartki' : ' do salonu'; }
-    zdejmijPochylenie(); if (id !== 'pokoj') poWejsciu = ''; dalej(null); nad = null; document.title = NAZWY[id] || NAZWY['']; if (okno.open) okno.close();
+    zdejmijPochylenie(); if (id !== 'pokoj') poWejsciu = ''; pigulka(null); nad = null; document.title = NAZWY[id] || NAZWY['']; if (okno.open) okno.close();
     if (tu) { przewiniete.set(tu.id, scrollY); czytaj(null); tu.classList.remove('tu'); tu = null; }
     const zKartki = id === 'pokoj' && !pierwsza && H.classList.contains('z-gazetka'); if (zKartki) obchod = null;
     H.classList.toggle('z-gazetka', id === ''); H.classList.toggle('rozglada', id === 'pokoj'); if (!s) H.classList.add('stoi'); pokazKlawisze();
@@ -124,7 +131,7 @@
       if (moj !== zeton) return;
     }
     if (id === 'pokoj') { if (mamSalon) { S().chodz(true); znaki(); if (poWejsciu === 'kanapa') naprawde(); else if (poWejsciu) S().doRzeczy(poWejsciu); } poWejsciu = ''; if (!pierwsza) { wraca = true; (klawiatura && skad === 'wierzba' && $('.rzecz[data-rzecz="rama"]', poleZ) || $('#mala')).focus({ preventScroll: true }); wraca = false; } }
-    else if (s) { s.classList.add('tu'); tu = s; ustaw(s, st); czytaj(s); dalej(s); requestAnimationFrame(dalejCzeka); if (id === 'slownik') { otworzTom(); $$('.haslo.wskazane').forEach(function (h) { h.classList.remove('wskazane'); }); if (haslo) { const h = document.getElementById(haslo); haslo = ''; h.classList.add('wskazane'); h.scrollIntoView({ block: 'center' }); } } if (id === 'co-u-mnie') ulozStos(); scrollTo(0, wstecz && przewiniete.get(id) || 0); if (!pierwsza) (klawiatura && zin && $('.zin a[href="#' + zin + '"]', s) || $('h2', s)).focus({ preventScroll: true }); }
+    else if (s) { s.classList.add('tu'); tu = s; pigulka(s); ustaw(s, st); czytaj(s); if (id === 'slownik') { otworzTom(); $$('.haslo.wskazane').forEach(function (h) { h.classList.remove('wskazane'); }); if (haslo) { const h = document.getElementById(haslo); haslo = ''; h.classList.add('wskazane'); h.scrollIntoView({ block: 'center' }); } } if (id === 'co-u-mnie') ulozStos(); scrollTo(0, wstecz && przewiniete.get(id) || 0); if (!pierwsza) (klawiatura && zin && $('.zin a[href="#' + zin + '"]', s) || $('h2', s)).focus({ preventScroll: true }); }
     else if (!pierwsza && skad) { const a = $('#gazetka .u-spis a[href="#' + skad + '"]'); if (a) a.focus({ preventScroll: true }); }
     if (id) skad = id === 'pokoj' ? id : st;
   }

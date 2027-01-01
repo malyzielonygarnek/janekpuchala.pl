@@ -35,7 +35,13 @@
 
   header { border-bottom: 1px solid var(--linia); }
   .pasek { max-width: 1180px; margin: 0 auto; padding: 26px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-  .logo { font: 400 36px/36px var(--serif); letter-spacing: -.025em; text-decoration: none; color: var(--naglowek); }
+  .logo { display: inline-flex; align-items: center; gap: 12px; font: 400 27px/36px var(--serif); letter-spacing: -.01em; text-decoration: none; color: var(--naglowek); }
+  .logo:hover { color: var(--daty); }
+  .uchylone { flex: none; width: 24px; height: 28px; background: url(../img/uchylone.png) 0 0 / 48px 28px no-repeat; image-rendering: pixelated; }
+  @media (prefers-reduced-motion: no-preference) { .logo:is(:hover, :focus-visible) .uchylone { background-position: -24px 0; } }
+  .guziki { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stopka { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .stopka img { image-rendering: pixelated; }
   nav { display: flex; gap: 28px; }
   nav a { text-decoration: none; opacity: .7; padding: 14px 6px; margin: -14px -6px; }
   nav a:hover { opacity: 1; }
@@ -82,7 +88,7 @@
 
   @media screen and (max-width: 760px) {
     .pasek { flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px; }
-    .logo { font-size: 30px; }
+    .logo { font-size: 24px; }
     nav { flex-wrap: wrap; gap: 10px 18px; }
     main { padding: 44px 20px 0; }
     .glowa { flex-direction: column; align-items: flex-start; }
@@ -147,9 +153,9 @@
 
 <header>
   <div class="pasek">
-    <a class="logo" href="../index.html">Janek Puchała<img class="kaczka" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAABoCAYAAAAdHLWhAAABvklEQVR42u3aMS8DcRwG4DtEwmKwMDAZGgODxSgSWxMjiYHB1sQHkApmm6QfwOAb9AMYLQaLdK6BxWAhkQij3EXCuf9dr+d5Nkl7mnvz+7359xpFAAAAAEAZ4tAXXG41P/K8/7bTjcXyZcQtEBAC0kGFdY5OMkECQkA6KFTnPHRvEn/PNld0kgkSEALi2w56vdvNdI5Z7TyV+gGdgxAQAqqtsaxvuG5ND7STTBACQkD16aCJxYu4ys+DTBACQkCR50ED6iTfxSEgBKSDfuv9pR+0g0Yn52vVQY2ZqcT96T0+xybIikNAkedBf3K4sZDYqUeb6//6hqY7xgRZcQiIcOegdOcUbWlrb6hu6En7LNPrnYOsOASkg6rTQcPWOVk76afOMUFWHALSQeV1UNbOaTTmS71BvV4/6PW299s6yIpDQERhngcVLWvn7Jy/ZXr95cF4pv8fupNMkBWHgJyDomC/SXAOynfuMUFWHALSQeV10rA//8nbMSbIikNAOqg46U7SOSbIikNAlNVBed2friU6bO74Kq7S9UyQFYeAiGrzm4R0R1TteiYIAQmI+nSQzjFBAkJAAAAAAAAAUEufSYZpin1N3bwAAAAASUVORK5CYII=" width="52" height="52" alt=""></a>
-    <nav class="male" aria-label="links">
-      <a href="https://www.linkedin.com/in/janpuchala">LinkedIn</a><a href="mailto:cv@janekpuchala.pl">Email</a>
+    <a class="logo" href="../index.html"><i class="uchylone" aria-hidden="true"></i>back to the living room<img class="kaczka" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAABoCAYAAAAdHLWhAAABvklEQVR42u3aMS8DcRwG4DtEwmKwMDAZGgODxSgSWxMjiYHB1sQHkApmm6QfwOAb9AMYLQaLdK6BxWAhkQij3EXCuf9dr+d5Nkl7mnvz+7359xpFAAAAAEAZ4tAXXG41P/K8/7bTjcXyZcQtEBAC0kGFdY5OMkECQkA6KFTnPHRvEn/PNld0kgkSEALi2w56vdvNdI5Z7TyV+gGdgxAQAqqtsaxvuG5ND7STTBACQkD16aCJxYu4ys+DTBACQkCR50ED6iTfxSEgBKSDfuv9pR+0g0Yn52vVQY2ZqcT96T0+xybIikNAkedBf3K4sZDYqUeb6//6hqY7xgRZcQiIcOegdOcUbWlrb6hu6En7LNPrnYOsOASkg6rTQcPWOVk76afOMUFWHALSQeV1UNbOaTTmS71BvV4/6PW299s6yIpDQERhngcVLWvn7Jy/ZXr95cF4pv8fupNMkBWHgJyDomC/SXAOynfuMUFWHALSQeV10rA//8nbMSbIikNAOqg46U7SOSbIikNAlNVBed2friU6bO74Kq7S9UyQFYeAiGrzm4R0R1TteiYIAQmI+nSQzjFBAkJAAAAAAAAAUEufSYZpin1N3bwAAAAASUVORK5CYII=" width="52" height="52" alt=""></a>
+    <nav class="male" aria-label="contact">
+      <a href="mailto:cv@janekpuchala.pl">Email</a>
     </nav>
   </div>
 </header>
@@ -160,10 +166,16 @@
       <h1>Janek Puchała</h1>
       <p class="podtytul"><span class="ekran">Creative Technologist</span><span class="druk">Creative Technologist · B2B SaaS &amp; AI prototyping · ex-UX</span> · Kraków, Poland · <a href="mailto:cv@janekpuchala.pl">cv@janekpuchala.pl</a><span class="druk"> · <a href="https://www.linkedin.com/in/janpuchala">linkedin.com/in/janpuchala</a> · <a href="https://janekpuchala.pl">janekpuchala.pl</a></span></p>
     </div>
+    <div class="guziki">
+    <a class="pdf male" href="https://www.linkedin.com/in/janpuchala" rel="me">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zM4.6 9.2v10.2h3.2V9.2zM6.2 4.3a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 0 0 0-3.7zM9.9 9.2v10.2h3.2v-5.3c0-1.5.6-2.4 1.9-2.4s1.7.9 1.7 2.5v5.2h3.2v-5.8c0-3-1.5-4.5-3.8-4.5-1.5 0-2.5.7-3 1.6V9.2z"/></svg>
+      LinkedIn
+    </a>
     <a class="pdf male" href="janek-puchala-cv.pdf" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
       Download PDF
     </a>
+    </div>
   </div>
 
   <section class="historie" id="historie">
@@ -200,7 +212,7 @@
       <div class="firma">
         <div class="firma-glowa"><h3>TrueLoyal</h3><p class="meta">formerly TINT · 2 yrs 5 mos</p></div>
         <div class="rola">
-          <p class="daty">Feb 2025 — Present</p>
+          <p class="daty">Feb 2025 to Present</p>
           <div>
             <p class="tytul">Product Manager</p>
             <ul>
@@ -216,7 +228,7 @@
           </div>
         </div>
         <div class="rola">
-          <p class="daty">Aug 2024 — Feb 2025 · 7 mos</p>
+          <p class="daty">Aug 2024 to Feb 2025 · 7 mos</p>
           <div>
             <p class="tytul">Product Designer</p>
             <ul>
@@ -231,7 +243,7 @@
       <div class="firma">
         <div class="firma-glowa"><h3>Future Processing</h3><p class="meta">Full-time · 3 yrs 4 mos · Gliwice, Poland</p></div>
         <div class="rola">
-          <p class="daty">Sep 2022 — Aug 2024 · 2 yrs</p>
+          <p class="daty">Sep 2022 to Aug 2024 · 2 yrs</p>
           <div>
             <p class="tytul">UX/UI Designer</p>
             <ul>
@@ -244,14 +256,14 @@
           </div>
         </div>
         <div class="rola">
-          <p class="daty">May 2021 — Sep 2022 · 1 yr 5 mos</p>
+          <p class="daty">May 2021 to Sep 2022 · 1 yr 5 mos</p>
           <div>
             <p class="tytul">Junior UX/UI Designer</p>
             <ul>
               <li>Discovery workshops, lo-fi and hi-fi mockups (file management, loans, insurance, internal tools), design system.</li>
               <li>In-depth interviews, surveys, audits and usability tests. Promoted to mid-level after 15 months.</li>
             </ul>
-            <p class="opis cytat"><i>“Very easy to work with; good communication skills; lots of good input during brainstorming sessions; very eager to come up with a new solution but at the same time, he can defend his ideas by supporting them with research or just right arguments.”</i> — 360 feedback, 2022</p>
+            <p class="opis cytat"><i>“Very easy to work with; good communication skills; lots of good input during brainstorming sessions; very eager to come up with a new solution but at the same time, he can defend his ideas by supporting them with research or just right arguments.”</i> (360 feedback, 2022)</p>
           </div>
         </div>
       </div>
@@ -266,7 +278,7 @@
       <div class="firma">
         <div class="firma-glowa"><h3>Krakow University of Economics</h3><p class="meta">Uniwersytet Ekonomiczny w Krakowie</p></div>
         <div class="rola">
-          <p class="daty">Oct 2024 — Oct 2026</p>
+          <p class="daty">Oct 2024 to Oct 2026</p>
           <div>
             <p class="tytul">MA, Marketing and Market Communication</p>
             <p class="opis"><b>Thesis: Consumer Loyalty Strategies in Light of Gen Z Customer Expectations.</b> Finding: advocacy is driven by innovation, co-creation and brand values, not discounts.</p>
@@ -277,14 +289,14 @@
       <div class="firma">
         <div class="firma-glowa"><h3>AGH University of Krakow</h3></div>
         <div class="rola">
-          <p class="daty">Sep 2023 — Feb 2024</p>
+          <p class="daty">Sep 2023 to Feb 2024</p>
           <div>
             <p class="tytul">MA, Sociology</p>
             <p class="opis">Specialization: e-business.</p>
           </div>
         </div>
         <div class="rola">
-          <p class="daty">2019 — 2022</p>
+          <p class="daty">2019 to 2022</p>
           <div>
             <p class="tytul">BA, Social Informatics</p>
             <p class="opis">Interface and service design · Qualitative and quantitative research · Usability testing · Databases · Web technologies · Data mining</p>
@@ -299,18 +311,6 @@
     <h2 class="male">Community</h2>
     <div class="firmy">
       <div class="firma krotka">
-        <div class="firma-glowa"><h3>Grupa Robocza</h3><p class="meta">Interdisciplinary project collective · Poland</p></div>
-        <div class="rola">
-          <p class="daty">2020 — 2024</p>
-          <div>
-            <p class="tytul">Working expeditions</p>
-            <ul>
-              <li>Yearly expeditions in 2020, 2021, 2022 and 2024, talking about the things design never has time for.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="firma krotka">
         <div class="firma-glowa"><h3>Events &amp; meetups</h3></div>
         <div class="rola">
           <p class="daty">Ongoing</p>
@@ -318,6 +318,18 @@
             <p class="tytul">Design community</p>
             <ul>
               <li>Attended UX Camp four times, in Copenhagen and Berlin; regular at design meetups.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="firma krotka">
+        <div class="firma-glowa"><h3>Grupa Robocza</h3><p class="meta">Interdisciplinary project collective · Poland</p></div>
+        <div class="rola">
+          <p class="daty">2020 to 2024</p>
+          <div>
+            <p class="tytul">Working expeditions</p>
+            <ul>
+              <li>Yearly expeditions in 2020, 2021, 2022 and 2024, talking about the things design never has time for.</li>
             </ul>
           </div>
         </div>
@@ -331,7 +343,7 @@
     <div class="firmy">
       <div class="firma">
         <div class="rola">
-          <p class="daty">Sep 2025 — Jan 2027</p>
+          <p class="daty">Sep 2025 to Jan 2027</p>
           <div><p class="tytul">Theatre workshops</p><p class="opis">Three semesters of acting classes (third in progress), warsztaty-teatralne.pl, Kraków.</p></div>
         </div>
         <div class="rola">
@@ -355,7 +367,7 @@
 </main>
 
 <footer>
-  <div class="pasek male"><span>© 2026 — Janek Puchała</span><span>janekpuchala.pl</span></div>
+  <div class="pasek male"><a class="stopka" href="../index.html"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGgAAABoCAYAAAAdHLWhAAABvklEQVR42u3aMS8DcRwG4DtEwmKwMDAZGgODxSgSWxMjiYHB1sQHkApmm6QfwOAb9AMYLQaLdK6BxWAhkQij3EXCuf9dr+d5Nkl7mnvz+7359xpFAAAAAEAZ4tAXXG41P/K8/7bTjcXyZcQtEBAC0kGFdY5OMkECQkA6KFTnPHRvEn/PNld0kgkSEALi2w56vdvNdI5Z7TyV+gGdgxAQAqqtsaxvuG5ND7STTBACQkD16aCJxYu4ys+DTBACQkCR50ED6iTfxSEgBKSDfuv9pR+0g0Yn52vVQY2ZqcT96T0+xybIikNAkedBf3K4sZDYqUeb6//6hqY7xgRZcQiIcOegdOcUbWlrb6hu6En7LNPrnYOsOASkg6rTQcPWOVk76afOMUFWHALSQeV1UNbOaTTmS71BvV4/6PW299s6yIpDQERhngcVLWvn7Jy/ZXr95cF4pv8fupNMkBWHgJyDomC/SXAOynfuMUFWHALSQeV10rA//8nbMSbIikNAOqg46U7SOSbIikNAlNVBed2friU6bO74Kq7S9UyQFYeAiGrzm4R0R1TteiYIAQmI+nSQzjFBAkJAAAAAAAAAUEufSYZpin1N3bwAAAAASUVORK5CYII=" width="32" height="32" alt="">janekpuchala.pl</a></div>
 </footer>
 
 <script src="../licznik.js" defer></script>

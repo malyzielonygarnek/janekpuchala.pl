@@ -386,6 +386,10 @@
     [['#c9a070', 1.02, .13, .075, .12], ['#b85c34', 1.24, .12, .06, .1], ['#e9ddc4', 1.47, .13, .08, .13], ['#7d3f63', 1.74, .12, .062, .1], ['#a87a44', 1.97, .13, .075, .12], ['#dcd2bb', 2.24, .12, .07, .11]].forEach(function (d) { doniczka(d[0], d[1], P, d[2], d[3], d[4]); });
     rosnie = 'parapet'; sansewieria(1.02, P + .11, .13, .5, 9, 3); sercowe(1.24, P + .1, .12, .36, 9, 4); zamia(1.47, P + .12, .13, .52, 6, 5); sercowe(1.74, P + .1, .12, .44, 10, 6); sansewieria(1.97, P + .11, .13, .46, 8, 7); sercowe(2.24, P + .1, .12, .4, 9, 8); rosnie = '';
     kaczka(2.40, P, .12, 1.9, 2, { grupa: 'patrzy', jas: 1.7 }); [-1, 1].forEach(function (b) { dodaj('kolor', new T.IcosahedronGeometry(.0034, 1), '#161f19', M(2.40, P, .12, 1.9, 0, 0, 2).multiply(M(b * .0155, .0635, .0235)), { grupa: 'patrzy' }); });
+    if (window.Pora && window.Pora.snieg) {
+      const cz = function (geo, hex, py, pz, sy) { dodaj('kolor', geo, hex, M(2.40, P, .12, 1.9, 0, 0, 2).multiply(M(0, .07, .011, 0, -.24)).multiply(M(0, py, pz, 0, 0, 0, 1, sy, 1)), { grupa: 'patrzy', jas: 1.3 }); };
+      cz(new T.SphereGeometry(.0185, 12, 6, 0, PI * 2, 0, PI / 2), '#d04a3c', .003, 0, 1.15); cz(new T.CylinderGeometry(.0198, .0198, .0075, 12), '#fdf6e2', .002, 0, 1); cz(new T.IcosahedronGeometry(.0078, 1), '#fdf6e2', .028, 0, 1);
+    }
     przesun = 0; [.06, .115].forEach(function (x) { wal('kolor', '#28503f', ZACH + x, 0, H, .07, .017, .017, 7); }); pud('kolor', '#28503f', ZACH + .035, ZACH + .14, 1.42, 1.47, .045, .095);
     przesun = .68;
     wal('kolor', '#28503f', .46, 0, .02, 1.36, .13, .13, 14); wal('kolor', '#2f5f4a', .46, .02, 1.42, 1.36, .012, .012, 6);
@@ -635,6 +639,11 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
     for (let a = 0; a < sz; a += 2) { const i = Math.floor(a / sz * N), d = 2 + Math.floor(hasz(i, 3) * 6 + hasz(a >> 1, i) * 5), l = a / G - OG.w / 2, r = l + 2 / G; [[0, d, pap], [d, d + 1, tusz]].forEach(function (q) { const g = -OG.h - q[0] / G, e = -OG.h - q[1] / G; p.push(l, g, 0, l, e, 0, r, e, 0, l, g, 0, r, e, 0, r, g, 0); for (let n = 0; n < 6; n++) k.push.apply(k, q[2]); }); }
     const st = new T.BufferGeometry(); st.setAttribute('position', new T.Float32BufferAttribute(p, 3)); wieszaj(st, gladki, k, baza);
     [[0, 0, .25, .18, 0, [.3, 1.35, 2.9]], [.0, .024, .09, .012, .001, tusz], [.032, -.012, .145, .024, .001, tusz]].forEach(function (b) { wieszaj(new T.PlaneGeometry(b[2], b[3]), gladki, b[5], NIEB().multiply(M(b[0], b[1], b[4])), 'niebieska'); });
+    [['.publicznie', 3.175, 1.46, .23, .0314, [2.3, 1.45, .06], 'niebieska'], ['.prywatnie', 4.018, 1.62, .18, .045, [.55, 1.2, .5], 'zielona', .05]].forEach(function (q) {
+      if (document.querySelector('.karteczki') ? !document.querySelector('.karteczki ' + q[0]) : q[0] !== '.prywatnie') return;
+      const m = M(q[1], q[2], D - (q[7] || .0286), PI - .137, 0, q[4]), tlo = q[5];
+      [[0, 0, .25, q[3], 0, tlo], [0, .024, .09, .012, .001, tusz], [.012, -.012, .11, .024, .001, tusz]].forEach(function (b) { wieszaj(new T.PlaneGeometry(b[2], b[3]), gladki, b[5], m.clone().multiply(M(b[0], b[1], b[4])), q[6]); });
+    });
   }
   function paski() {
     let s = null; try { s = JSON.parse(localStorage.getItem('paski')); } catch (e) {   } const o = (s && Array.isArray(s.o) ? s.o : []).concat(s && +s.k ? [] : [2, 5]);

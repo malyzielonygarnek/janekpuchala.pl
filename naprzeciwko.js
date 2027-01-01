@@ -62,31 +62,61 @@ window.Naprzeciwko = (function () {
     '...ttttttttt..',
     '....ssssss....');
   const kula = obrazek('..kkkk..', '.llllkk.', 'llllllkj', 'llllllkj', 'lllllkkj', 'kllllkjj', '.kkkkjj.', '..jjjj..');
-  const kotSiedzi = obrazek(
-    '....1........1..........',
-    '....11......11..........',
-    '....111....111..........',
-    '....1111111111..........',
-    '...111111111111.........',
-    '...111111111111.........',
-    '...111111111111.........',
-    '...111111111111.........',
-    '...111111111111.........',
-    '....1111111111..........',
-    '.....11111111...........',
-    '......1111111...........',
-    '.....111111111..........',
-    '....11111111111.........',
-    '....111111111111........',
-    '....1111111111111.......',
-    '....1111111111111.......',
-    '....11111111111111......',
-    '....11111111111111......',
-    '....11.11111111111......',
-    '....11.111111111111.....',
-    '....11.111111111111.....',
-    '....11.11.111111111.....',
-    '...1111111111111111.....');
+  const KOTY = {
+    kulka: { imie: 'Kulka', ogon: ['b', 'b'], powieka: 'b', siedzi: obrazek(
+    '....b........p',
+    '....bb......pp',
+    '....bbb....ppp',
+    '....bbbbbkpppp',
+    '...bbbbbbkppppp',
+    '...bbbbbbkppppp',
+    '...bbbbbbkppppp',
+    '...bbbbbkkppppp',
+    '...bbbkkEEkkkpp',
+    '....kkkkkkkkkk',
+    '.....Dkkkkkkb',
+    '......Dkkkkkb',
+    '.....kkkkkkbbb',
+    '....kkkkkkkbbpp',
+    '....kkkkkkkbppbb',
+    '....kkkkkkbbppbbb',
+    '....kkkkkkbppbbbp',
+    '....kkDkkkbppbbppb',
+    '....kkDkkkbbbbppbb',
+    '....kk.kkkkbbppbbb',
+    '....kk.kkkkbppbbbpp',
+    '....kk.kkkkbppbbppb',
+    '....kk.kk.Dbppbbppb',
+    '...kkkDkkkkDbbbppbb') },
+    marcysia: { imie: 'Marcysia', ogon: ['d', 'b'], powieka: 'd', siedzi: obrazek(
+    '....d........d',
+    '....de......ed',
+    '....dee....eed',
+    '....debebbebed',
+    '...deebebbebeed',
+    '...deeeebbeeeed',
+    '...bdeeeeeeeedb',
+    '...dbeefffeeebd',
+    '...deeffEEffeed',
+    '....eefjjjjfee',
+    '.....dffjjffd',
+    '......dfffffd',
+    '.....dfffdbddb',
+    '....dffffdbddbd',
+    '....dffffdbddbdd',
+    '....dffffddbddbdd',
+    '....bbfbbddbddbdd',
+    '....dffdfddbddbddb',
+    '....ddfddddbddbddb',
+    '....bb.bbddbddbddb',
+    '....dd.dddbddbddbdd',
+    '....dd.dddbddbddbdd',
+    '....bb.bb.bddbddbdd',
+    '...fffdfffddbddbddb') } };
+  const KTORY = (() => {
+    const z = (location.search.match(/[?&]kot=(kulka|marcysia)\b/) || [])[1]; if (z) return KOTY[z];
+    let k; try { k = localStorage.getItem('kot') === 'kulka' ? 'marcysia' : 'kulka'; localStorage.setItem('kot', k); } catch (e) { k = Math.random() < .5 ? 'kulka' : 'marcysia'; } return KOTY[k];
+  })();
   const ramiarz = obrazek(
     '...bbbbb....',
     '..bbbbbbbf..',
@@ -222,7 +252,7 @@ window.Naprzeciwko = (function () {
     gasnie(g, s) { if (!s.jest) { ZWYKLE.ciemne(g, { r: 0 }); return; } pokoj(g, ['j', 'h', 'g', 'f'], 12, 4); p(g, 'b', 12, 0, 1, 3); p(g, 'q', 8, 3, 9, 3); p(g, 'k', 9, 6, 7, 1); p(g, 'd', 23, 7, 11, 9); p(g, 'x', 24, 8, 9, 7); p(g, '4', 24, 12, 9, 3); p(g, 'd', 20, 23, 17, 9); p(g, 'c', 20, 27, 17, 1); p(g, '3', 5, 20, 1, 12); p(g, '3', 3, 21, 5, 2); p(g, '4', 2, 24, 7, 2); },
     akwarium(g, s) { p(g, '0', 0, 0, 40, 32); blask(g, 20, 17, 26, ['F', 'x', 'w', '#0d1420']); p(g, 'b', 6, 8, 28, 2); p(g, 'x', 7, 10, 26, 14); p(g, 'y', 7, 10, 26, 3); p(g, 'F', 7, 10, 26, 1); p(g, 's', 7, 22, 26, 2); [[10, 15, 1, 7], [11, 17, 1, 5], [28, 13, 1, 9], [27, 16, 1, 6], [30, 18, 1, 4]].forEach(l => p(g, '6', ...l)); const x = 13 + (s.ryba || 0); p(g, 'q', x, 15, 3, 2); p(g, 'r', x + 3, 14, 1, 1); p(g, 'r', x + 3, 17, 1, 1); p(g, 'u', 24 - (s.ryba >> 1 || 0), 19, 2, 1); p(g, 'b', 5, 24, 30, 2); p(g, '0', 7, 26, 26, 6); },
     choinka(g, s) { pokoj(g, ['h', 'g', 'f', 'e'], 15, 12); p(g, 'd', 27, 6, 9, 8); p(g, 'x', 28, 7, 7, 6); p(g, 'l', 30, 9, 3, 1); p(g, 'd', 26, 21, 13, 11); p(g, 'c', 26, 26, 13, 1); p(g, 'e', 25, 20, 15, 1); p(g, 'I', 29, 17, 4, 3); p(g, 'l', 31, 17, 1, 3); p(g, '5', 35, 15, 3, 5); for (let i = 0; i < 22; i++) { const w = 1 + (i % 7) + Math.floor(i / 7) * 2; p(g, i % 7 > 4 ? '3' : '4', 15 - w, 6 + i, w * 2 + 1, 1); } p(g, 'd', 14, 28, 3, 4); p(g, 'u', 14, 3, 3, 3); p(g, 'l', 15, 4); [[14, 9], [12, 13], [17, 12], [11, 18], [16, 17], [19, 19], [9, 25], [13, 23], [18, 24], [21, 26], [15, 27]].forEach((q, i) => p(g, (i + (s.lampki || 0)) % 3 === 0 ? 'l' : ['u', 'I', 'F'][i % 3], q[0], q[1])); p(g, 'o', 4, 28, 6, 4); p(g, 'u', 6, 28, 1, 4); p(g, 'x', 20, 29, 5, 3); p(g, 'l', 22, 29, 1, 3); },
-    kot(g, s) { blask(g, 28, 4, 36, ['j', 'i', 'h', 'g']); p(g, 'b', 19, 0, 2, 32); g.drawImage(kotSiedzi, 6, 8); if (!s.mruga) { const d = s.patrzy || 0; p(g, 'u', 11 + d, 14, 2, 2); p(g, 'u', 17 + d, 14, 2, 2); } if (s.ogon) { p(g, '1', 22, 29, 7, 3); p(g, '1', 28, 26, 2, 4); } else { p(g, '1', 22, 29, 10, 3); p(g, '1', 31, 30, 3, 2); } p(g, 'p', 34, 26, 5, 6); p(g, 'o', 34, 26, 5, 1); [[36, 19, 1, 7], [34, 20, 2, 3], [37, 18, 2, 3], [35, 16, 2, 3]].forEach(l => p(g, '4', ...l)); p(g, 'I', 35, 15, 2, 2); p(g, 'I', 38, 17, 2, 2); },
+    kot(g, s) { blask(g, 28, 4, 36, ['j', 'i', 'h', 'g']); p(g, 'b', 19, 0, 2, 32); g.drawImage(KTORY.siedzi, 6, 8); const [futro, prega] = KTORY.ogon; if (!s.mruga) { const d = s.patrzy || 0; [11, 17].forEach(x => { p(g, KTORY.powieka, x + d, 13, 2, 1); p(g, 'u', x + d, 14, 2, 2); }); } else [11, 17].forEach(x => p(g, 'b', x, 15, 2, 1)); if (s.ogon) { p(g, futro, 22, 29, 7, 3); p(g, futro, 28, 26, 2, 4); p(g, prega, 25, 29, 1, 3); p(g, prega, 28, 27, 2, 1); } else { p(g, futro, 22, 29, 10, 3); p(g, futro, 31, 30, 3, 2); [25, 28].forEach(x => p(g, prega, x, 29, 1, 3)); p(g, prega, 31, 30, 1, 2); } p(g, 'p', 34, 26, 5, 6); p(g, 'o', 34, 26, 5, 1); [[36, 19, 1, 7], [34, 20, 2, 3], [37, 18, 2, 3], [35, 16, 2, 3]].forEach(l => p(g, '4', ...l)); p(g, 'I', 35, 15, 2, 2); p(g, 'I', 38, 17, 2, 2); },
   };
   const WASKIE = {
     ciemne(g) { p(g, K.v, 0, 0, 16, 32); for (let y = 0; y < 32; y++) p(g, '#16213d', 11 - (y >> 2), y, 3, 1); },
@@ -392,6 +422,7 @@ window.Naprzeciwko = (function () {
     const pali = o.pr ? o.pr.wl : o.kot || o.jasne && o.s.jest !== false, ekran = o.pr ? o.pr.scena === 'ostatnia-brama' : SWIATLO[o.typ] === chlodna; if (o.balkon) czapa(g, o.x - 3, o.y + 22, o.w + 6, ZIMNY, .1); else czapa(g, o.x - 2, o.y + OH - 1, o.w + 4, !pali ? ZIMNY : ekran ? ['l', 'z'] : ['l', 'j'], .1);
   }
   const TRAM = { w: 176, h: 50, x: null, kier: 1, kiedy: 0, widac: 0, obrazki: null };
+  const NUMER = [[135, 2], [55, 15]], CZTERNASTKA = obrazek('.u.u.u', 'uu.u.u', '.u.uuu', '.u...u', 'uuu..u');
   function narysujTramwaj() {
     const c = plotnoN(TRAM.w, TRAM.h), g = pedzel(c), r = los(3), nos = 150;
     [[0, 47], [51, 47], [102, 48]].forEach(([x, w], n) => {
@@ -399,12 +430,15 @@ window.Naprzeciwko = (function () {
       for (let i = 0; i < 3; i++) { const X = x + 3 + i * 15; if (n === 2 && i === 2) continue; blask(g, X + 6, 13, 17, ['l', 'k', 'j', 'i'], X, 15, 12, 12); if (r() < .72) { const k = r() < .5 ? 'b' : 'd', s = X + 2 + Math.floor(r() * 6); p(g, k, s, 19, 3, 3); p(g, k, s - 1, 22, 5, 5); } if (r() < .3) { p(g, 'c', X + 8, 20, 3, 3); p(g, '3', X + 7, 23, 5, 4); } }
       const d = x + (n === 2 ? 26 : 18); p(g, '#0a0f1c', d - 1, 13, 13, 28); blask(g, d + 5, 14, 24, ['l', 'k', 'j', 'h'], d, 15, 11, 24); p(g, '#0a0f1c', d + 5, 15, 1, 24); p(g, 'x', d, 38, 11, 2);
     });
+    blask(g, 60, 13, 17, ['l', 'k', 'j', 'i'], 54, 15, 12, 12);
     [47, 98].forEach(x => { p(g, '0', x, 12, 4, 29); p(g, 'A', x + 1, 13, 1, 27); p(g, 'A', x + 3, 13, 1, 27); });
     [[9, 14], [60, 14], [124, 14]].forEach(([x, w]) => { p(g, '0', x, 41, w, 3); p(g, 'A', x + 2, 41, 3, 3); p(g, 'A', x + w - 5, 41, 3, 3); });
-    g.clearRect(nos - 4, 7, 6, 4); g.clearRect(nos - 2, 11, 4, 5); g.clearRect(nos - 1, 16, 4, 6); p(g, 'y', nos - 12, 15, 9, 13); p(g, 'z', nos - 9, 16, 2, 11); p(g, 'x', nos - 4, 22, 3, 6); p(g, 'q', nos - 13, 11, 8, 2); p(g, 'u', nos - 11, 11, 1, 2); p(g, 'u', nos - 8, 11, 1, 2);
+    g.clearRect(nos - 4, 7, 6, 4); g.clearRect(nos - 2, 11, 4, 5); g.clearRect(nos - 1, 16, 4, 6); p(g, 'y', nos - 12, 15, 9, 13); p(g, 'z', nos - 9, 16, 2, 11); p(g, 'x', nos - 4, 22, 3, 6);
     p(g, 'l', nos - 3, 36, 3, 2); p(g, 'I', 0, 36, 1, 3); p(g, '#4a5c86', 70, 6, 14, 1); for (let i = 0; i < 5; i++) { p(g, '#4a5c86', 72 + i, 5 - i, 1, 1); p(g, '#4a5c86', 81 - i, 5 - i, 1, 1); } p(g, '#7f93bd', 72, 0, 10, 1);
     for (let x = 0; x < TRAM.w; x++) for (let y = 43; y < TRAM.h; y++) { const a = x < nos ? .5 - (y - 43) * .07 : .75 - (x - nos) * .032; if (a > 0 && raster(x, y, a)) p(g, x < nos ? 'd' : a > .4 ? 'h' : 'e', x, y); }
-    const l = plotnoN(TRAM.w, TRAM.h), q = pedzel(l); q.translate(TRAM.w, 0); q.scale(-1, 1); q.drawImage(c, 0, 0); return { '1': c, '-1': l };
+    const l = plotnoN(TRAM.w, TRAM.h), q = pedzel(l); q.translate(TRAM.w, 0); q.scale(-1, 1); q.drawImage(c, 0, 0);
+    [[g, 1], [pedzel(l), -1]].forEach(([q, k]) => { q.setTransform(1, 0, 0, 1, 0, 0); NUMER.forEach(([x, y]) => { const X = k > 0 ? x : TRAM.w - x - 11; p(q, '#4a5c86', X, y, 11, 9); p(q, '0', X + 1, y + 1, 9, 7); q.drawImage(CZTERNASTKA, X + 2, y + 2); }); });
+    return { '1': c, '-1': l };
   }
   const widacUlice = () => !!U && S + U.h > U.grunt + 14;
   function jedzTramwaj() {
@@ -493,7 +527,7 @@ window.Naprzeciwko = (function () {
   function ramaOkna(U) {
     const c = plotnoN(U.w, U.h + 8), g = pedzel(c), H1 = U.h + 8, b = Math.round(U.glowna.b), lin = (x, y, w, h, kol, pion) => { const q = g.createLinearGradient(x, y, pion ? x : x + w, pion ? y + h : y); kol.forEach((k, i) => q.addColorStop(i / (kol.length - 1), K[k] || k)); g.fillStyle = q; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
     const bryla = (x, y, rx, ry, kol) => { const q = g.createRadialGradient(x - rx * .5, y - ry * .3, 1, x - rx * .2, y, rx * 1.2); kol.forEach((k, i) => q.addColorStop(i / (kol.length - 1), K[k])); g.fillStyle = q; for (let j = Math.ceil(-ry); j <= ry; j++) { const w = rx * Math.sqrt(1 - (j / ry) ** 2); g.fillRect(Math.round(x - w), Math.round(y + j), Math.round(2 * w), 1); } };
-    const kaczuszka = (x, y, s) => { bryla(x - 27 * s, y - 23 * s, 9 * s, 6 * s, ['t', 's', 'e']); bryla(x - 3 * s, y - 16 * s, 25 * s, 16 * s, ['u', 't', 's', 'e', 'c']); bryla(x + 23 * s, y - 37 * s, 8 * s, 4 * s, ['q', 'p', 'n']); bryla(x + 9 * s, y - 40 * s, 13.5 * s, 13.5 * s, ['u', 't', 's', 'e']); const o = Math.max(2, Math.round(3.4 * s)); p(g, '0', Math.round(x + 16 * s), Math.round(y - 45 * s), o, o); };
+    const kaczuszka = (x, y, s) => { bryla(x - 27 * s, y - 23 * s, 9 * s, 6 * s, ['t', 's', 'e']); bryla(x - 3 * s, y - 16 * s, 25 * s, 16 * s, ['u', 't', 's', 'e', 'c']); bryla(x + 23 * s, y - 37 * s, 8 * s, 4 * s, ['q', 'p', 'n']); bryla(x + 9 * s, y - 40 * s, 13.5 * s, 13.5 * s, ['u', 't', 's', 'e']); if (U.zima) { bryla(x + 5 * s, y - 52 * s, 12 * s, 8 * s, ['I', 'H', 'm']); bryla(x + 5 * s, y - 47.5 * s, 13.5 * s, 3.4 * s, ['l', 'j', 'h']); bryla(x + s, y - 62 * s, 4.6 * s, 4.6 * s, ['l', 'j', 'h']); } const o = Math.max(2, Math.round(3.4 * s)); p(g, '0', Math.round(x + 16 * s), Math.round(y - 45 * s), o, o); };
     const zaslona = x0 => { for (let x = Math.round(x0); x < U.w; x++) p(g, ['1', '2', '2', '3', '2', '1', '0'][(x - Math.round(x0) >> 1) % 14 >> 1], x, 0, 1, H1); };
     if (U.pion) { lin(0, 0, U.glowna.a, H1, ['e', 'g', 'f']); lin(b, 0, U.w - b, H1, ['f', 'e', 'd']); kaczuszka(29, H1 + 2, .6); return c; }
     const { X, Y, m } = rzut(U.w, U.h), W2 = ['e', 'g', 'g', 'f'], y0 = Y(.935, 0), yp = Y(.885, 0), yk = Y(.885, .24); let e = 0;
@@ -546,11 +580,11 @@ window.Naprzeciwko = (function () {
     if (q.pusty) return; const t = document.createElement('span'), n = q.li.querySelector('b').textContent; t.className = 'szyldzik'; t.setAttribute('aria-hidden', 'true'); t.textContent = n; (q.a || q.li).append(t);
     if (q.a) { const alt = q.a.querySelector('img').alt; q.a.setAttribute('aria-label', alt.startsWith(n) ? alt : n + ', ' + alt[0].toLowerCase() + alt.slice(1)); }
   });
-  const kotek = document.createElement('li'), oKocie = document.createElement('button'); kotek.className = 'kotek'; oKocie.type = 'button'; oKocie.className = 'okno-kota'; oKocie.setAttribute('aria-label', 'czarny kot w oknie'); kotek.append(oKocie); if (PR[1]) PR[1].li.after(kotek); else lista.append(kotek);
+  const kotek = document.createElement('li'), oKocie = document.createElement('button'); kotek.className = 'kotek'; oKocie.type = 'button'; oKocie.className = 'okno-kota'; oKocie.setAttribute('aria-label', KTORY.imie + ', kot w oknie'); kotek.append(oKocie); if (PR[1]) PR[1].li.after(kotek); else lista.append(kotek);
   oKocie.addEventListener('click', async () => { if (spokoj.matches) return; for (const v of [true, false, true, false]) { KOT.mruga = v; pokaz(); await spij(v ? 420 : 160); } });
   let prost = []; const wspolne = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)), naSzybie = (r, s) => ({ x: r.x, y: r.y - s * U.px, w: r.w, h: r.h });
   function miejsce(r, w, h, L, s) {
-    const W = innerWidth, t = document.querySelector('.dalej-sale').getBoundingClientRect(), nazwa = sala.querySelector('header h2').getBoundingClientRect(), O = [{ x: 0, y: 0, w: W, h: 84, f: .4 }, { x: nazwa.x - 10, y: 0, w: nazwa.width + 20, h: nazwa.bottom + 8, f: 9 }, { x: t.x, y: t.y, w: t.width, h: t.height, f: 1.5 }].concat([...znakSzyba.children].map(z => { const q = z.getBoundingClientRect(); return { x: q.x - 20, y: q.y - 12, w: q.width + 40, h: q.height + 24, f: 9 }; })); let naj = null;
+    const W = innerWidth, nazwa = document.querySelector('.pigulka').getBoundingClientRect(), O = [{ x: 0, y: 0, w: W, h: 84, f: .4 }, { x: nazwa.x - 10, y: 0, w: nazwa.width + 20, h: nazwa.bottom + 8, f: 9 }].concat([...znakSzyba.children].map(z => { const q = z.getBoundingClientRect(); return { x: q.x - 20, y: q.y - 12, w: q.width + 40, h: q.height + 24, f: 9 }; })); let naj = null;
     L.forEach((c, k) => {
       const q = { x: Math.max(10, Math.min(W - w - 10, r.x + c[0])), y: Math.max(8, Math.min(innerHeight - h - 10, r.y + c[1])), w: w, h: h }; q.ile = k * 60 + (Math.abs(q.x - r.x - c[0]) + Math.abs(q.y - r.y - c[1])) * 3 + wspolne(q, r) * 2.5; prost.map(p => naSzybie(p, s)).concat(O).forEach(p => { q.ile += wspolne(q, p) * (p.f || 1.5); });
       if (!naj || q.ile < naj.ile) naj = q;
@@ -627,7 +661,7 @@ window.Naprzeciwko = (function () {
     if (!U) return; cel = konce(Math.round(v)); opor = null; if (o && o.skok || spokoj.matches || !tu) { cancelAnimationFrame(klatka); klatka = 0; poz = cel; ustawS(cel); stoj(); } else if (cel !== S || klatka) ruszaj('cel', o && o.ms || 110);
   }
   function uzyto() { if (przewijal) return; przewijal = true; sala.classList.add('przewijal'); }
-  const zeStrony = e => e.target.closest && e.target.closest('#naprzeciwko, .dalej-sale, #lancuszek, #scena');
+  const zeStrony = e => e.target.closest && e.target.closest('#naprzeciwko, .pigulka, #lancuszek, #scena');
   addEventListener('wheel', e => {
     if (!wolno() || e.ctrlKey || !zeStrony(e) || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; e.preventDefault(); const t = performance.now(), swieze = t - ostKolko > 260, od = konce(jak === 'cel' && klatka ? cel : S), d = e.deltaY * (e.deltaMode === 1 ? 18 : e.deltaMode ? innerHeight : 1) / U.px; ostKolko = t;
     if (konce(od + d) === od) { if (swieze && !opor && S === od) uderz(od, 4); return; } uzyto(); opor = null; cel = konce(od + d); if (spokoj.matches) jedzDo(cel); else ruszaj('cel', 55);
@@ -704,6 +738,6 @@ window.Naprzeciwko = (function () {
     plotno: plotno, okno: malujOkno, balkon: balkon, luna: luna, sasiedzi: SAS, ustaw: ustaw, mrugaj: mrugaj, przes: przes, warstwy: () => WAR, stan: () => ({ uklad: U, projekty: PR, maluj: maluj }), kot: () => { const k = U && U.okna.find(o => o.kot); return k ? [k.x + 2, k.y + 2, OW - 4, OH - 4, 12 + (KOT.patrzy || 0)] : null; },
     przewin: (v, o) => { if (U) jedzDo(v * U.zakres, o); }, przewinO: (px, o) => { if (U) jedzDo((jak === 'cel' && klatka ? cel : S) + px, o); }, doPietra: (n, o) => { if (U) jedzDo((1 - n / PIETER) * U.zakres, o); }, get postep() { return dane().postep; }, get pietro() { return dane().pietro; }, get przewijal() { return przewijal; }, odKasety: q => U ? odKasety(q, S) : 0, get s() { return S; }, get uklad() { return U; },
     neon: { ustaw: ustawNeon, mignij: mignijNeon, jasno: tak => { if (NEON.jasny === !!tak) return; NEON.jasny = !!tak; neonOdNowa(); } },
-    znak: (n, z) => { ZNAKI[n] = z; if (nazwaZnaku() === n) wybierzZnak(); }, odmaluj: (x, y, w, h) => { if (U) odmaluj(x, y, w, h); }, pokaz: pokaz, ktos: KTOS, noc: NOC, pora: PORA, przemaluj: przemaluj, pedzel: { p: p, kolo: kolo, blask: blask, raster: raster, obrazek: obrazek, K: K, spij: spij, spokoj: spokoj },
+    znak: (n, z) => { ZNAKI[n] = z; if (nazwaZnaku() === n) wybierzZnak(); }, odmaluj: (x, y, w, h) => { if (U) odmaluj(x, y, w, h); }, pokaz: pokaz, ktos: KTOS, tram: TRAM, noc: NOC, pora: PORA, przemaluj: przemaluj, pedzel: { p: p, kolo: kolo, blask: blask, raster: raster, obrazek: obrazek, K: K, spij: spij, spokoj: spokoj },
   };
 })();
