@@ -7,6 +7,8 @@
 <title>Zjazd · Janek Puchała</title>
 <script>try { if (/[?&]ruch=mniej/.test(location.search) || localStorage.getItem('ruch') === 'mniej') document.documentElement.dataset.ruch = 'mniej'; } catch (e) {}</script>
 <style>
+  @font-face { font-family: "Inter Zjazd"; font-weight: 100 900; src: url(../fonty/inter-latin.woff2) format("woff2"); }
+  @font-face { font-family: "Inter Zjazd"; font-weight: 100 900; src: url(../fonty/inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA; }
   @font-face { font-family: "Poltawski Nowy"; font-weight: 400 700; font-display: swap; src: url(../fonty/poltawski-nowy-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F; }
   @font-face { font-family: "Poltawski Nowy"; font-weight: 400 700; font-display: swap; src: url(../fonty/poltawski-nowy-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
 
@@ -17,8 +19,19 @@
   :focus-visible, fieldset:has(:focus-visible) { outline: 3px solid #f7d65f; outline-offset: 4px; }
   .tylko-czytnik { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  .sala { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
-  canvas { position: fixed; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+
+  #kadr { position: fixed; inset: 0; overflow: hidden; }
+  #scena { position: absolute; left: 0; top: 0; width: 3200px; height: 2000px; transform-origin: 0 0; }
+  #scena > * { position: absolute; left: 0; top: 0; }
+  #jasny, #napis { will-change: opacity; }
+  #ciemny, #jasny, #napis { image-rendering: pixelated; }
+  #ciemny, #jasny { width: 3200px; height: 2000px; }
+
+  #deski { top: 1604px !important; width: 3200px; height: 396px; overflow: hidden; }
+  #cien { position: absolute; filter: brightness(0); opacity: .72; transform-origin: 46% 99%; transform: translate(6px, -6px) scaleY(.52) skewX(-34deg); }
+  #flesz { top: 1604px !important; width: 3200px; height: 396px; background: radial-gradient(ellipse 560px 260px at 1600px 120px, rgb(255 236 200 / .42), rgb(255 226 180 / .16) 50%, rgb(255 226 180 / 0)); mix-blend-mode: screen; }
+  #mrok { width: 3200px; height: 1604px; background: radial-gradient(ellipse 620px 760px at 1612px 1420px, rgb(6 3 2 / .78), rgb(6 3 2 / .45) 55%, rgb(6 3 2 / 0)); }
+  #kurtyna { position: fixed; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
 
 
   .wroc { position: absolute; left: 22px; top: 24px; z-index: 1; padding: .42em 1.1em .46em; color: #28180f; font-size: 21px; text-decoration: none; transform: rotate(-1.6deg); filter: drop-shadow(1px 0 0 #161f19) drop-shadow(-1px 0 0 #161f19) drop-shadow(0 1px 0 #161f19) drop-shadow(0 -1px 0 #161f19); }
@@ -28,13 +41,11 @@
   .wroc i { display: inline-block; width: 24px; height: 28px; margin: -9px .42em -7px -.15em; vertical-align: middle; background: url(../img/uchylone.png) 0 0 / 48px 28px no-repeat; image-rendering: pixelated; }
 
 
-  h1 { position: absolute; left: 50%; top: 26px; translate: -50% 0; border: 15px solid #28180f; border-image: url(lampki.png) 5 round; image-rendering: pixelated; background: #fdf6e2; background-clip: padding-box; color: #28180f; font-size: clamp(24px, min(4.5vw, 8.2vh), 84px); line-height: 1.12; letter-spacing: .05em; text-align: center; white-space: nowrap; padding: .1em .5em; }
-  h1 .tel { display: none; }
-  h1 em { font-style: normal; color: #a03d1b; }
+  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   body:not(:has(#hejterzy:checked)) .hejterzy, body:has(#hejterzy:checked) .fani { display: none; }
 
 
-  fieldset { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); translate: -50% 0; display: flex; }
+  fieldset { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); translate: -50% 0; display: flex; background: #161f19; }
   label { padding: 12px 52px 12px 16px; cursor: pointer; }
   label + label { padding: 12px 16px 12px 52px; }
   label:has(:checked) { color: #f7d65f; }
@@ -43,48 +54,105 @@
   fieldset::after { width: 28px; height: 36px; margin: -18px 0 0 -4px; background: #d9aa38; box-shadow: inset 4px 4px 0 #f7d65f, inset -4px -4px 0 #a87a22; }
   fieldset:has(#hejterzy:checked)::after { translate: 52px 0; }
 
-  @media (max-width: 760px) { .wroc { left: 12px; top: 14px; font-size: 19px; } h1 { top: 74px; font-size: 6.6vw; border-width: 13px; } h1 .tel { display: inline; } h1 .komp { display: none; } }
+  @media (max-width: 760px) { .wroc { left: 12px; top: 14px; font-size: 19px; } }
 
-  @media (max-height: 520px) and (min-width: 560px) { h1 { left: auto; right: 20px; top: 14px; translate: none; font-size: 21px; border-width: 10px; } fieldset { left: auto; right: 12px; bottom: 6px; translate: none; } .wroc { top: 14px; left: 14px; font-size: 18px; } h1 .tel { display: none; } h1 .komp { display: inline; } }
+  @media (max-height: 520px) and (min-width: 560px) { fieldset { left: auto; right: 12px; bottom: 6px; translate: none; } .wroc { top: 14px; left: 14px; font-size: 18px; } }
 
 
-  .gra :is(h1, fieldset) { visibility: hidden; }
+  .gra fieldset { visibility: hidden; }
   @media (prefers-reduced-motion: no-preference) {
-    :root:not([data-ruch="mniej"]) { & .wroc:is(:hover, :focus-visible) i { background-position: -24px 0; } & .zapal h1 { animation: zapal .5s steps(1) backwards; } & fieldset::after { transition: translate .16s steps(3); } }
+    :root:not([data-ruch="mniej"]) { & .wroc:is(:hover, :focus-visible) i { background-position: -24px 0; } & fieldset::after { transition: translate .16s steps(3); } }
   }
-  @keyframes zapal { 0% { filter: brightness(.12); } 30% { filter: none; } 50% { filter: brightness(.3); } 70% { filter: none; } }
 </style>
 </head>
 <body>
-<img class="sala" src="sala.jpg?v=2" width="3120" height="2080" alt="Ogromna sala kinowa z pięcioma balkonami. Wszystkie fotele są puste, a na dole stoi mały Janek z popcornem.">
-<canvas aria-hidden="true"></canvas>
+<div id="kadr"><div id="scena" role="img" aria-label="Pusty, stary teatr z balkonami. Janek stoi z popcornem na krawędzi sceny."><img id="ciemny" src="teatr-ciemny.png" alt=""><img id="jasny" src="teatr-jasny.png" alt=""><div id="mrok"></div><canvas id="napis"></canvas><div id="flesz"></div><div id="deski"><img id="cien" src="postac.webp" alt=""></div><img id="postac" src="postac.webp" alt=""></div></div>
+<canvas id="kurtyna" aria-hidden="true"></canvas>
 <a class="wroc" href="../"><i aria-hidden="true"></i>salon</a>
 <h1 aria-live="polite"><span class="fani">ZJAZD <br class="tel">WSZYSTKICH <br class="komp"><em>FANÓW</em> <br class="tel">JANKA PUCHAŁY</span><span class="hejterzy">ZJAZD <br class="tel"><em>HEJTERÓW</em> <br>JANKA PUCHAŁY</span></h1>
 <fieldset><legend class="tylko-czytnik">Czyj zjazd</legend><label><input class="tylko-czytnik" type="radio" name="zjazd" id="fani" autocomplete="off" checked>fani</label><label><input class="tylko-czytnik" type="radio" name="zjazd" id="hejterzy" autocomplete="off">hejterzy</label></fieldset>
-<script>(function () {
-  const K = document.querySelector('canvas'), g = K.getContext('2d'), sala = document.querySelector('.sala'), PX = 4, KROKI = 32, CZAS = 3000;
+<script>
+(function () {
+  const K = document.querySelector('#kurtyna'), g = K.getContext('2d'), PX = 4, KROKI = 32, CZAS = 3000;
   const spokoj = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.ruch === 'mniej';
   const RASTER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], CZERWIEN = [[24, 5, 6], [70, 12, 13], [124, 22, 20], [170, 36, 29], [212, 66, 46]], ZLOTO = [[115, 70, 36], [168, 122, 34], [217, 170, 56], [247, 214, 95], [247, 214, 95]], ez = v => v * v * (3 - 2 * v);
+  const $ = s => document.querySelector(s);
+  
+  const POSTAC = [1612, 1726, 566], PORECZ = 556, SK = .74, RZADKI = '#a8321c', KROJ = '800 100px "Inter Zjazd", "Arial Narrow", Arial, sans-serif';
+  let T = null;
+  const waski = () => innerWidth / innerHeight < 1.05, los = n => { const s = Math.sin(n * 91.7 + 3.1) * 43758.5; return s - Math.floor(s); };
+  function uloz() {
+    const k = Math.max(innerWidth / 3200, innerHeight / 2000); $('#scena').style.transform = `translate(${(innerWidth - 3200 * k) / 2}px,${innerHeight - 2000 * k}px) scale(${k})`;
+    const h = POSTAC[2], w = h * 599 / 1542, l = POSTAC[0] - w / 2, g = POSTAC[1] - h; for (const e of [$('#postac'), $('#cien')]) { e.style.width = w + 'px'; e.style.height = h + 'px'; } $('#postac').style.left = l + 'px'; $('#postac').style.top = g + 'px'; $('#cien').style.left = l + 'px'; $('#cien').style.top = g - 1604 + 'px';
+    
+    const WN = $('#fani').checked ? ['WSZYSTKICH FANÓW', 'JANKA PUCHAŁY'] : ['HEJTERÓW', 'JANKA PUCHAŁY'], szer = Math.min(1240, (innerWidth / k - 50) / SK), rz = 98, wys = 2 * rz + 20, gora = 690, M = 200, N = $('#napis'), d = .25;
+    N.width = Math.round((szer + 2 * M) * SK * d); N.height = Math.round((wys + 2 * M) * SK * d); N.style.width = N.width / d + 'px'; N.style.height = N.height / d + 'px'; N.style.left = 1600 - (szer / 2 + M) * SK + 'px'; N.style.top = gora - M * SK + 'px'; T = { WN, rz, szer, wys, M, d, lan: (gora - PORECZ) / SK, c: N.getContext('2d') };
+  }
+  
+  function swiec(t) {
+    if (!T) return; const { WN, rz, szer, wys, M, d, lan, c } = T, og01 = (a, b) => { const v = Math.max(0, Math.min(1, (t - a) / (b - a))); return v * v * (3 - 2 * v); }, og = og01(.2, .9), pan = og01(.22, .6), czer = og01(.5, .78) * (t > .55 && t < .72 ? [1, .6, 1, .8][Math.round(t * 32) % 4] : 1), nieb = og01(.62, .9), mix = (a, b, v) => `rgb(${a.map((q, i) => Math.round(q + (b[i] - q) * v)).join()})`, sr = szer / 2;
+    $('#jasny').style.opacity = og; $('#postac').style.filter = `brightness(${.82 + .3 * og}) contrast(${1 + .06 * og})`; $('#flesz').style.opacity = .35 + .65 * og;
+    c.setTransform(d * SK, 0, 0, d * SK, 0, 0); c.clearRect(0, 0, szer + 2 * M, wys + 2 * M); c.translate(M, M); c.lineJoin = c.lineCap = 'round';
+    const neonH = 128, neonW = Math.min(szer * .62, 660), nl = sr - neonW / 2, schod = [[-8, -4], [nl - 78, -4], [nl - 78, -52], [nl - 40, -52], [nl - 40, -104], [nl - 6, -104], [nl - 6, -152], [szer - nl + 6, -152], [szer - nl + 6, -104], [szer - nl + 40, -104], [szer - nl + 40, -52], [szer - nl + 78, -52], [szer - nl + 78, -4], [szer + 8, -4]], sciezka = P => { c.beginPath(); P.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); };
+    
+    c.fillStyle = 'rgba(8,4,2,.5)'; c.fillRect(18, 0, szer + 4, wys + 34); c.save(); c.translate(20, 14); sciezka(schod); c.fill(); c.restore();
+    
+    for (const x of [46, szer - 46]) { c.fillStyle = '#1c100a'; c.fillRect(x - 18, -lan - 12, 36, 24); c.fillStyle = '#e0b560'; c.fillRect(x - 14, -lan - 9, 28, 6); for (let y = -lan + 8, n = 0; y < 0; y += 14, n++) { c.strokeStyle = n % 2 ? '#a8803c' : '#f3cf7c'; c.lineWidth = 4.5; c.beginPath(); c.ellipse(x, y, n % 2 ? 2 : 7, 10, 0, 0, 7); c.stroke(); } }
+    
+    sciezka(schod); c.closePath(); c.fillStyle = '#1b1a24'; c.fill(); c.fillStyle = 'rgba(255,255,255,.05)'; c.fillRect(nl - 2, -148, szer - 2 * nl + 4, 5);
+    
+    c.fillStyle = '#1b1a24'; c.fillRect(-12, -8, szer + 24, wys + 34); c.fillStyle = '#6b4a24'; c.fillRect(-5, -5, szer + 10, wys + 10);
+    const g2 = c.createLinearGradient(0, 0, 0, wys); g2.addColorStop(0, mix([88, 78, 58], [238, 224, 178], pan)); g2.addColorStop(.45, mix([104, 92, 68], [255, 248, 216], pan)); g2.addColorStop(1, mix([84, 74, 54], [236, 219, 168], pan)); c.fillStyle = g2; c.fillRect(0, 0, szer, wys);
+    const kol = Math.round(szer / 150), pole = szer / kol; for (let i = 0; i < kol; i++) for (let j = 0; j < 4; j++) { const v = los(i * 5 + j * 13 + 2) - .5; c.fillStyle = v > 0 ? `rgba(255,255,240,${v * .3})` : `rgba(120,84,30,${-v * .22})`; c.fillRect(i * pole, 10 + j * rz / 2, pole, rz / 2); }
+    c.fillStyle = 'rgba(52,38,22,.62)'; for (let i = 1; i < kol; i++) c.fillRect(i * pole - 1.5, 0, 3, wys); for (let j = 0; j <= 4; j++) c.fillRect(0, 8 + j * rz / 2, szer, j % 2 ? 2 : 5);
+    
+    WN.forEach((s, j) => { const y0 = 14 + j * rz, wl = rz * .74, sk = wl / 72.7, zw = .68; c.font = KROJ; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+      const L = [...s].map((l, i) => l === ' ' ? rz * .42 : c.measureText(l).width * sk * zw + rz * (.10 + .09 * los(i * 11 + j * 29 + s.length))), raz = L.reduce((a, b) => a + b, 0), zm = Math.min(1, (szer - 36) / raz); let x = sr - raz * zm / 2;
+      [...s].forEach((l, i) => { if (l !== ' ') { c.save(); c.translate(x + L[i] * zm / 2, y0 + rz / 2 + wl / 2 + (los(i * 7 + j * 31) - .5) * 4); c.rotate((los(i * 3 + j * 17 + 5) - .5) * .034); c.scale(sk * zw * zm, sk); c.fillStyle = 'rgba(70,44,16,.35)'; c.fillText(l, 4, 3); c.fillStyle = '#120d0c'; c.fillText(l, 0, 0); c.restore(); } x += L[i] * zm; }); });
+    
+    const sz = neonH / 72.7; c.font = KROJ; c.textAlign = 'center'; const ZL = [...'ZJAZD'], zs = ZL.map(l => c.measureText(l).width), zk = Math.min(1, (neonW - 30) / (zs.reduce((a, b) => a + b, 0) * sz + 4 * 16)); let zx = sr - (zs.reduce((a, b) => a + b, 0) * sz * zk + 4 * 16) / 2; const NE = ZL.map((l, i) => { const p = [l, zx + zs[i] * sz * zk / 2]; zx += zs[i] * sz * zk + 16; return p; });
+    const litera = (l, x, f) => { c.save(); c.translate(x, -14); c.scale(sz * zk, sz); f(l); c.restore(); };
+    for (const [l, x] of NE) { litera(l, x + 5, q => { c.fillStyle = '#090507'; c.fillText(q, 0, 2.5); }); if (czer > .05) { c.save(); c.shadowColor = `rgba(255,44,24,${.9 * czer})`; c.shadowBlur = 46 * d; litera(l, x, q => { c.fillStyle = mix([84, 16, 14], [226, 40, 26], czer); c.fillText(q, 0, 0); }); c.restore(); } litera(l, x, q => { c.strokeStyle = mix([120, 34, 28], [255, 158, 124], czer); c.lineWidth = 5; c.strokeText(q, 0, 0); c.fillStyle = mix([84, 16, 14], [226, 36, 24], czer); c.fillText(q, 0, 0); }); }
+    
+    const rurka = P => { sciezka(P); c.save(); if (nieb > .05) { c.shadowColor = `rgba(70,150,255,${nieb})`; c.shadowBlur = 34 * d; } c.strokeStyle = mix([38, 52, 78], [64, 140, 226], nieb); c.lineWidth = 9; c.stroke(); c.restore(); c.strokeStyle = mix([58, 74, 100], [206, 238, 250], nieb); c.lineWidth = 3.4; c.stroke(); }; rurka(schod); rurka([[-8, wys + 7], [szer + 8, wys + 7]]);
+    
+    const n = Math.round(szer / 34), moc = x => Math.max(0, Math.min(1, (t - .2 - Math.abs(x - sr) / szer * .9) / .2)), Z = Array.from({ length: n }, (_, i) => szer * (i + .5) / n), yz = wys + 26; c.fillStyle = '#2a170d'; c.fillRect(-12, wys + 14, szer + 24, 14);
+    for (const x of Z) { const v = moc(x); c.fillStyle = mix([112, 80, 42], [255, 226, 150], v); c.beginPath(); c.arc(x, yz, 7.5, 0, 7); c.fill(); if (v > .4) { c.fillStyle = '#fffbe8'; c.beginPath(); c.arc(x, yz, 4, 0, 7); c.fill(); } }
+    c.globalCompositeOperation = 'lighter'; for (const x of Z) { const v = moc(x); if (v < .03) continue; const g3 = c.createRadialGradient(x, yz, 0, x, yz, 36); g3.addColorStop(0, `rgba(255,180,80,${.5 * v})`); g3.addColorStop(1, 'rgba(255,140,40,0)'); c.fillStyle = g3; c.fillRect(x - 36, yz - 36, 72, 72); }
+    c.globalCompositeOperation = 'destination-over'; if (pan > .05) { c.save(); c.shadowColor = `rgba(255,220,150,${.5 * pan})`; c.shadowBlur = 80 * d; c.fillStyle = '#1b1a24'; c.fillRect(0, 10, szer, wys); c.restore(); } c.globalCompositeOperation = 'source-over';
+  }
+
   let t = spokoj ? 1 : 0;
+  
   function rysuj() {
-    const n = Math.ceil(innerWidth / PX), h = Math.ceil(innerHeight / PX); if (K.width !== n || K.height !== h) { K.width = n; K.height = h; }
-    const im = g.createImageData(n, h), d = im.data, pol = n / 2, a = Math.min(1, t / .8), b = Math.max(0, (t - .45) / .55), eg = 1 - .93 * ez(a), yg = h * (1 - .58 * ez(a) * (.35 + .65 * a)), gora = -h * .11 * ez(b), faldy = Math.max(7, Math.round(pol / 15));
+    const FR0 = Math.max(7, Math.min(13, Math.round(innerHeight / PX * .05))), n = Math.ceil(innerWidth / PX), h = Math.ceil(innerHeight / PX); if (K.width !== n || K.height !== h) { K.width = n; K.height = h; }
+    const im = g.createImageData(n, h), d = im.data, pol = n / 2, a = Math.min(1, t / .8), b = Math.max(0, (t - .45) / .55), eg = 1 - .93 * ez(a), dh = h - FR0, yg = dh * (1 - .58 * ez(a) * (.35 + .65 * a)), gora = -h * .11 * ez(b), faldy = Math.max(7, Math.round(pol / 15));
     for (let y = 0; y < h; y++) {
       const yy = y - gora, e = t ? 1 - (1 - eg) * Math.pow(Math.min(1, yy / yg), .62 + .5 * (1 - a)) : 1;
       for (let x = 0; x < n; x++) {
         const q = 1 - Math.abs(x + .5 - pol) / pol; if (q > e) continue;
-        const dol = yg + (h * 1.02 - yg) * (1 - Math.pow(Math.min(1, q / eg), 1.7)), nad = dol - yy; if (t && nad < 0) continue;
+        const dol = yg + (dh - yg) * (1 - Math.pow(Math.min(1, q / eg), 1.7)), nad = dol - yy; if (nad < 0) continue;
         const c = q / Math.max(e, .001), f = c * faldy + .22 * Math.sin(yy / h * 5 + c * 4) * a, waski = e * pol < 14, brzeg = t && (e - q) * pol < 2.5, lamowka = !waski && (nad < 4.5 || brzeg);
         let j = .4 + .34 * Math.sin(f * 6.283) + .1 * Math.sin(f * 2.7 + 1.3) - .14 * yy / h; if (!t && Math.abs(x + .5 - pol) < 1) j = 0; if (lamowka) j += .25;
         j = Math.max(0, Math.min(.999, j)) * 4; const k = j | 0, z = (lamowka ? ZLOTO : CZERWIEN)[k + (j - k > (RASTER[(y & 3) * 4 + (x & 3)] + .5) / 16 ? 1 : 0)], i = (y * n + x) * 4; d[i] = z[0]; d[i + 1] = z[1]; d[i + 2] = z[2]; d[i + 3] = 255;
       }
     }
-    g.putImageData(im, 0, 0);
+    const klad = (x, y, z) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= n || y >= h) return; const i = (y * n + x) * 4; d[i] = z[0]; d[i + 1] = z[1]; d[i + 2] = z[2]; d[i + 3] = 255; }, ruch = t > 0 && t < 1 ? Math.sin(t * 40) * 1.6 : 0;
+    const KON = new Int16Array(n).fill(-1); for (let x = 0; x < n; x++) for (let y = h - 1; y > 0; y--) if (!d[(y * n + x) * 4 + 3] && d[((y - 1) * n + x) * 4 + 3]) { KON[x] = y; break; }
+    for (let x = 0; x < n; x++) { const y = KON[x]; if (y < 0) continue; const l = KON[Math.max(0, x - 2)], p = KON[Math.min(n - 1, x + 2)], strom = l < 0 || p < 0 ? 9 : Math.abs(l - p) / 4; if (strom > 1.9) continue; const FR = FR0 * Math.min(1, Math.max(.35, 1.5 - strom * .6)) | 0;      
+      const s = ((x % 3) + 3) % 3, dl = FR - (s === 2 ? FR : 0) - (x * 7 % 5 === 0 ? 1 : 0); klad(x, y, ZLOTO[2]); klad(x, y + 1, ZLOTO[0]);      
+      for (let k = 2; k < dl; k++) klad(x + ruch * k / FR, y + k, ZLOTO[s === 0 ? (k < 4 ? 2 : 3) : (k > FR - 4 ? 0 : 1)]);
+    }
+    if (t) for (const str of [-1, 1]) { const cx = Math.round(pol + str * (pol * (1 - eg) + 1)), cy = Math.round(yg + gora), R = Math.max(3, Math.round(FR0 * .3)), dl = Math.round(FR0 * 1.45);      
+      for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) if (x * x + y * y <= R * R + 1) klad(cx + x, cy + y, ZLOTO[x + y < -R * .5 ? 4 : x + y > R * .7 ? 0 : 2]);
+      for (let x = -R + 1; x < R; x++) { klad(cx + x, cy + R + 1, ZLOTO[0]); klad(cx + x, cy + R + 2, ZLOTO[3]); }
+      for (let y = 0; y < dl; y++) { const sz = R - 1 + Math.round(y / dl * 2.4); for (let x = -sz; x <= sz; x++) if (y < dl - (Math.abs(x) % 2)) klad(cx + x + ruch * y / dl, cy + R + 3 + y, ZLOTO[(x & 1) ? 0 : x < 0 ? 3 : 2]); } }
+    g.putImageData(im, 0, 0); swiec(t);
   }
-  addEventListener('resize', rysuj); rysuj(); if (spokoj) return;
+  addEventListener('resize', () => { uloz(); rysuj(); }); document.addEventListener('change', () => { uloz(); swiec(t); }); uloz(); rysuj(); Promise.all([document.fonts.load(KROJ, `ZJAZD`), document.fonts.load(KROJ, `Ł`)]).then(() => swiec(t)); if (spokoj) return;
   document.body.classList.add('gra');
   function start() { const t0 = performance.now() + 450; (function krok(teraz) { const nowe = Math.round(Math.max(0, Math.min(1, (teraz - t0) / CZAS)) * KROKI) / KROKI; if (nowe !== t) { t = nowe; rysuj(); } if (t < 1) requestAnimationFrame(krok); else { document.body.classList.remove('gra'); document.body.classList.add('zapal'); } })(t0 - 450); }
-  if (sala.complete) start(); else { sala.onload = sala.onerror = start; }
+  Promise.all([...document.querySelectorAll('#scena img')].map(o => o.decode().catch(() => 0))).then(start);      
 })();</script>
 </body>
 </html>
