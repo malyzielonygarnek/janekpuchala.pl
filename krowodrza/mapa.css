@@ -32,6 +32,8 @@ a { color: var(--rdza); text-underline-offset: 3px; }
 #krowa.lewo canvas { scale: -1 1; }
 
 .guzik { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 15px 2px; border: 0; background: var(--papier); color: var(--ciemne); font-weight: 600; text-decoration: none; position: relative; box-shadow: 0 0 0 2px var(--ciemne); }
+.uchylone { flex: none; width: 24px; height: 28px; margin: 2px 8px 0 -4px; background: url(uchylone.png) 0 0 / 48px 28px no-repeat; image-rendering: pixelated; }      /* znak powrotu, ten sam co na stronie */
+@media (prefers-reduced-motion: no-preference) { .guzik:is(:hover, :focus-visible) > .uchylone { background-position: -24px 0; } }
 .guzik:active { translate: 2px 2px; }
 .guzik.glowny { background: var(--zolta); }
 .link { border: 0; background: none; padding: 10px 0; color: var(--rdza); text-decoration: underline; text-underline-offset: 3px; }
