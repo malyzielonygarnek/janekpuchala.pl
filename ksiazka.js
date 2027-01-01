@@ -67,6 +67,9 @@ window.Ksiazka = (function () {
     });
     let d0 = null; bryla.addEventListener('touchstart', function (e) { d0 = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
     bryla.addEventListener('touchend', function (e) { if (!d0) return; const t = e.changedTouches[0], dx = t.clientX - d0[0], dy = t.clientY - d0[1]; d0 = null; if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) idz(dx < 0 ? 1 : -1); }, { passive: true });
+    const obok = function (e) {
+      const s = ster.getBoundingClientRect(); if (e.target.closest('.bryla, .ster, a, button') || e.clientX > s.left - 28 && e.clientX < s.right + 28 && e.clientY > s.top - 10) return; const w = art.querySelector('.wroc'); if (w) w.click();
+    }; K.addEventListener('click', obok);
     const klaw = function (e) { if (e.ctrlKey || e.metaKey || e.altKey || (e.target.closest && e.target.closest('[contenteditable], input, textarea'))) return; if (/^(ArrowRight|PageDown)$/.test(e.key)) { e.preventDefault(); idz(1); } if (/^(ArrowLeft|PageUp)$/.test(e.key)) { e.preventDefault(); idz(-1); } };
     if (o.miejsce !== undefined) zakladki.set(id, o.miejsce); addEventListener('keydown', klaw); uloz();
     if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(function () { if (zywa) uloz(); });
