@@ -658,7 +658,7 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
     });
   }
   function paski() {
-    let s = null; try { s = JSON.parse(localStorage.getItem('paski')); } catch (e) {   } const o = (s && Array.isArray(s.o) ? s.o : []).concat(s && +s.k ? [] : [2, 5]);
+    let s = null; try { s = JSON.parse(localStorage.getItem('paski')); } catch (e) {   } const o = (s && Array.isArray(s.o) ? s.o : []).concat(s && +s.k ? [] : [1, 5]);
     siatki.kartki.forEach(function (m) { if (o.indexOf(m.userData.pasek) >= 0 || m.userData.pasek === 'niebieska' && gdzie === 'o-mnie' && !ruch) m.visible = false; }); const w = o.join() + siatki.kartki[0].visible; if (w !== wziete) { wziete = w; renderer.shadowMap.needsUpdate = true; }
   }
   function wejscie(pion) { return pion ? { p: [3.0, 1.6, 4.4], l: [2.5, 1.0, 1.2], fov: 66 } : { p: [3.0, 1.58, 4.5], l: [2.95, 1.12, 1.5], fov: 60 }; }
@@ -880,7 +880,9 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
   }
   function katy(p, l) { const x = l[0] - p[0], y = l[1] - p[1], z = l[2] - p[2]; return { yaw: Math.atan2(-x, -z), pitch: Math.atan2(y, Math.hypot(x, z)) }; }
   function ustawPoze(k) { const a = katy(k.p, k.l); poza.p.set(k.p[0], k.p[1], k.p[2]); poza.yaw = a.yaw; poza.pitch = a.pitch; poza.fov = k.fov; doRys = true; }
-  function widoczne() { Object.values(GRUPY).forEach(function (g) { (siatki[g] || []).forEach(function (m) { m.visible = !(GRUPY[gdzie] === g && (!ruch || gdzie === 'naprzeciwko' || gdzie === 'o-mnie')); }); }); paski(); (siatki.korytarz || []).forEach(function (m) { m.visible = gdzie === 'korytarz'; }); siatki.zonkile.forEach(function (m) { m.visible = gdzie !== 'o-mnie' || W0 > H0; }); if (W0 < H0 && gdzie !== 'ksiega') siatki.ksiega.forEach(function (m) { m.visible = false; }); mruga = ''; ustawBlok(); doRys = true; }
+  let golaSciana = false;
+  function widoczne() { const gola = gdzie === 'o-mnie'; if (gola !== golaSciana) { golaSciana = gola; renderer.shadowMap.needsUpdate = true; }
+    Object.values(GRUPY).forEach(function (g) { (siatki[g] || []).forEach(function (m) { m.visible = !(GRUPY[gdzie] === g && (!ruch || gdzie === 'naprzeciwko' || gdzie === 'o-mnie')); }); }); paski(); (siatki.korytarz || []).forEach(function (m) { m.visible = gdzie === 'korytarz'; }); siatki.zonkile.forEach(function (m) { m.visible = gdzie !== 'o-mnie' || W0 > H0; }); if (W0 < H0 && gdzie !== 'ksiega') siatki.ksiega.forEach(function (m) { m.visible = false; }); mruga = ''; ustawBlok(); doRys = true; }
   function swiatlo() {
     const s = { 'co-u-mnie': [1.98, 1.5, 3.9, 1.0], teksty: [3.0, 1.75, 4.2, .75], warsztat: [2.2, 2.2, 3.62, .85], 'o-mnie': [1.6, 2.2, 2.4, .5], slownik: [1.6, 1.5, 4.2, .55], praca: [3.0, 1.9, 1.3, .5], kontakt: [3.4, 1.9, 4.3, .9], ksiega: [2.7, 1.5, 4.4, .8], okno: [3.3, 1.9, 1.2, .5], naprzeciwko: [3.3, 1.9, 1.2, .1], korytarz: [3.3, 2.15, D + 1.5, .95] }[gdzie];
     if (s) { reflektor.position.set(s[0], s[1], s[2]); reflektor.intensity = s[3] * (ciemno ? .3 : 1); } else reflektor.intensity = 0;

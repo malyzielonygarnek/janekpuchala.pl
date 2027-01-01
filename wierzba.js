@@ -29,11 +29,11 @@ window.Wierzba = (function () {
     const kol = [cel, cel + 1, cel - 1].find(k => k === cel || k > 2 && szer(k) >= 160 ? n > 1 && (n - 1) % k === 0 : false) || cel, sz0 = szer(kol), passe = piks(miedzy(7, sz0 * .062, 17));
     const szR = Math.round(sz0 / t2) * t2, foto = naEkran(szR - 2 * (12 * t2 + passe)), wysR = Math.round((foto * 7 / 6 + 2 * (12 * t2 + passe) + passe * .3) / t2) * t2;
     const K = STARSZE.map(l => { const r = $('.ramka', l).dataset.ramka, mat = Math.max(1, (szR - foto) / 2 - GR(r) * t2); return { l, r, mat, dol: wysR - foto * 7 / 6 - mat - 2 * GR(r) * t2 }; });
-    const RZ = rzedy(n, kol), etyk = waski ? 25 : 27, odst = waski ? 34 : Math.round(miedzy(40, VH * .072, 62)); let y = yz + ZH + pod + (waski ? 58 : Math.round(miedzy(58, VH * .1, 92))), osie = [], ktore = 0;
+    const RZ = rzedy(n, kol), odst = waski ? 40 : Math.round(miedzy(44, VH * .072, 62)); let y = yz + ZH + pod + (waski ? 58 : Math.round(miedzy(58, VH * .1, 92))), osie = [], ktore = 0;
     RZ.forEach(ile => {
       const x0 = (W - ile * szR - (ile - 1) * odstep) / 2;
       for (let i = 0; i < ile; i++) { const k = K[ktore++], s = k.l.style; s.left = naEkran(x0 + i * (szR + odstep)) + 'px'; s.top = naEkran(y) + 'px'; s.width = szR + 'px'; s.setProperty('--wys', wysR + 'px'); s.setProperty('--mat', k.mat + 'px'); s.setProperty('--dol', k.dol + 'px'); WYMIARY.set(k.l, [k.r, Math.round(szR / t2), Math.round(wysR / t2), t2]); }
-      osie.push([(y + wysR / 2) / px, wysR / px]); y += wysR + etyk + odst;
+      osie.push([(y + wysR / 2) / px, wysR / px]); y += wysR + odst;
     });
     const prog = naPx(Math.max(VH - podloga, sam ? yz + ZH + pod + glowa : y - odst + Math.max(waski ? 84 : 116, glowa))), razem = Math.abs(prog + podloga - VH) < 3 * px ? VH : prog + podloga;
     if (sam) yz = naPx(Math.max(yz, Math.min((prog - pod - ZH) / 2 + (waski ? 6 : 14), prog - glowa - pod - ZH)));

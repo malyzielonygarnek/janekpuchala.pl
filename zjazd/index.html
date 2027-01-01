@@ -20,12 +20,16 @@
   .sala { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
 
-  .wroc { position: absolute; left: 22px; top: 20px; z-index: 1; padding: 10px 14px 10px 10px; margin: 0 -10px; background: #161f19; color: inherit; text-underline-offset: 4px; }
-  .wroc i { display: inline-block; width: 24px; height: 28px; margin: -9px .42em -7px 0; vertical-align: middle; background: url(../img/uchylone.png) 0 0 / 48px 28px no-repeat; image-rendering: pixelated; }
+
+  .wroc { position: absolute; left: 22px; top: 24px; z-index: 1; padding: .42em 1.1em .46em; color: #28180f; font-size: 21px; text-decoration: none; transform: rotate(-1.6deg); filter: drop-shadow(1px 0 0 #161f19) drop-shadow(-1px 0 0 #161f19) drop-shadow(0 1px 0 #161f19) drop-shadow(0 -1px 0 #161f19); }
+  .wroc::before { content: ""; position: absolute; z-index: -1; inset: 0; background: #f6e6c4; clip-path: polygon(0 0, 2.5% 12%, 0 25%, 2.5% 38%, 0 50%, 2.5% 63%, 0 75%, 2.5% 88%, 0 100%, 100% 100%, 97.5% 88%, 100% 75%, 97.5% 63%, 100% 50%, 97.5% 38%, 100% 25%, 97.5% 12%, 100% 0); }
+  .wroc::after { content: ""; position: absolute; inset: -5px -4px; }
+  .wroc:hover::before { background: #d9aa38; }
+  .wroc i { display: inline-block; width: 24px; height: 28px; margin: -9px .42em -7px -.15em; vertical-align: middle; background: url(../img/uchylone.png) 0 0 / 48px 28px no-repeat; image-rendering: pixelated; }
 
 
-  h1 { position: absolute; left: 50%; top: 26px; translate: -50% 0; border: 15px solid #28180f; border-image: url(lampki.png) 5 round; image-rendering: pixelated; background: #fdf6e2; background-clip: padding-box; color: #28180f; font-size: clamp(20px, min(3vw, 5.4vh), 46px); line-height: 1.15; letter-spacing: .05em; text-align: center; white-space: nowrap; padding: .1em .5em; }
-  h1 b { display: block; font-weight: inherit; }
+  h1 { position: absolute; left: 50%; top: 26px; translate: -50% 0; border: 15px solid #28180f; border-image: url(lampki.png) 5 round; image-rendering: pixelated; background: #fdf6e2; background-clip: padding-box; color: #28180f; font-size: clamp(24px, min(4.5vw, 8.2vh), 84px); line-height: 1.12; letter-spacing: .05em; text-align: center; white-space: nowrap; padding: .1em .5em; }
+  h1 .tel { display: none; }
   h1 em { font-style: normal; color: #a03d1b; }
   body:not(:has(#hejterzy:checked)) .hejterzy, body:has(#hejterzy:checked) .fani { display: none; }
 
@@ -39,9 +43,9 @@
   fieldset::after { width: 28px; height: 36px; margin: -18px 0 0 -4px; background: #d9aa38; box-shadow: inset 4px 4px 0 #f7d65f, inset -4px -4px 0 #a87a22; }
   fieldset:has(#hejterzy:checked)::after { translate: 52px 0; }
 
-  @media (max-width: 760px) { .wroc { left: 16px; top: 8px; } h1 { top: 62px; font-size: 6vw; } }
+  @media (max-width: 760px) { .wroc { left: 12px; top: 14px; font-size: 19px; } h1 { top: 74px; font-size: 6.6vw; border-width: 13px; } h1 .tel { display: inline; } h1 .komp { display: none; } }
 
-  @media (max-height: 520px) and (min-width: 560px) { h1 { left: auto; right: 20px; top: 14px; translate: none; font-size: 19px; border-width: 10px; } fieldset { left: auto; right: 12px; bottom: 6px; translate: none; } .wroc { top: 6px; } }
+  @media (max-height: 520px) and (min-width: 560px) { h1 { left: auto; right: 20px; top: 14px; translate: none; font-size: 21px; border-width: 10px; } fieldset { left: auto; right: 12px; bottom: 6px; translate: none; } .wroc { top: 14px; left: 14px; font-size: 18px; } h1 .tel { display: none; } h1 .komp { display: inline; } }
 
 
   .gra :is(h1, fieldset) { visibility: hidden; }
@@ -55,7 +59,7 @@
 <img class="sala" src="sala.jpg?v=2" width="3120" height="2080" alt="Ogromna sala kinowa z pięcioma balkonami. Wszystkie fotele są puste, a na dole stoi mały Janek z popcornem.">
 <canvas aria-hidden="true"></canvas>
 <a class="wroc" href="../"><i aria-hidden="true"></i>salon</a>
-<h1 aria-live="polite"><span class="fani"><b>ZJAZD WSZYSTKICH </b><b><em>FANÓW</em> JANKA</b></span><span class="hejterzy"><b>ZJAZD <em>HEJTERÓW</em> </b><b>JANKA PUCHAŁY</b></span></h1>
+<h1 aria-live="polite"><span class="fani">ZJAZD <br class="tel">WSZYSTKICH <br class="komp"><em>FANÓW</em> <br class="tel">JANKA PUCHAŁY</span><span class="hejterzy">ZJAZD <br class="tel"><em>HEJTERÓW</em> <br>JANKA PUCHAŁY</span></h1>
 <fieldset><legend class="tylko-czytnik">Czyj zjazd</legend><label><input class="tylko-czytnik" type="radio" name="zjazd" id="fani" autocomplete="off" checked>fani</label><label><input class="tylko-czytnik" type="radio" name="zjazd" id="hejterzy" autocomplete="off">hejterzy</label></fieldset>
 <script>(function () {
   const K = document.querySelector('canvas'), g = K.getContext('2d'), sala = document.querySelector('.sala'), PX = 4, KROKI = 32, CZAS = 3000;
