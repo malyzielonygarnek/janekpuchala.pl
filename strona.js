@@ -97,17 +97,16 @@
     if (s.id === 'wierzba' && window.Wierzba) window.Wierzba.uloz();
     H.classList.toggle('stoi', esej ? H.classList.contains('kartkuje') : kot || st === 'teksty');
   }
-  let ks = null; const naKsiazke = function () { return !!window.Ksiazka && innerHeight >= 520 && pamiec.czytaj('czytanie') !== 'ciagiem'; };
+  let ks = null; const naKsiazke = function () { return !!window.Ksiazka && innerHeight >= 520; };
   function czytaj(s, miejsce) {
     if (ks) { ks.zamknij(); ks = null; } H.classList.toggle('kartkuje', false); wTekscie = miejsce || 0;
-    if (s && s.classList.contains('esej') && naKsiazke()) { H.classList.add('kartkuje', 'stoi'); ks = window.Ksiazka.otworz(s, { miejsce: miejsce, spokoj: function () { return spokoj.matches; }, ciagiem: function () { pamiec.zapisz('czytanie', 'ciagiem'); czytaj(s); ustaw(s, stacja); scrollTo(0, 0); $('.jak-zin', s).focus(); } }); }
+    if (s && s.classList.contains('esej') && naKsiazke()) { H.classList.add('kartkuje', 'stoi'); ks = window.Ksiazka.otworz(s, { miejsce: miejsce, spokoj: function () { return spokoj.matches; } }); }
   }
   let wTekscie = 0, szer = innerWidth; const tekst = function () { const g = $('.strona-zina > header', tu).getBoundingClientRect().bottom + scrollY; return [g - 24, $('.strona-zina > footer', tu).getBoundingClientRect().top + scrollY - g]; };
   addEventListener('scroll', function () { if (!tu || ks || innerWidth !== szer || !tu.classList.contains('esej')) return; const q = tekst(); wTekscie = scrollY + innerHeight > document.documentElement.scrollHeight - 4 ? 1 : Math.max(0, Math.min(.999, (scrollY - q[0]) / q[1])); }, { passive: true });
   function przeloz() { const zKsiazki = !!ks, m = zKsiazki ? ks.miejsce() : wTekscie; czytaj(tu, m); ustaw(tu, stacja); if (zKsiazki) { const q = tekst(); scrollTo(0, m ? q[0] + m * q[1] : 0); } }
   const polka = $('#teksty .ziny'); let ostKolko = 0;
   if (polka) sala('teksty').addEventListener('wheel', function (e) { if (e.ctrlKey || !tu || !tu.classList.contains('plynie') || Math.abs(e.deltaX) >= Math.abs(e.deltaY) || polka.scrollWidth <= polka.clientWidth + 2) return; e.preventDefault(); if (e.timeStamp - ostKolko < 220) return; ostKolko = e.timeStamp; const w = polka.firstElementChild.offsetWidth + 18; polka.scrollBy({ left: e.deltaY > 0 ? w : -w, behavior: spokoj.matches ? 'auto' : 'smooth' }); }, { passive: false });
-  $$('.jak-zin').forEach(function (b) { b.addEventListener('click', function () { pamiec.zapisz('czytanie', 'zin'); if (tu) { czytaj(tu); const n = $('.naprzod', tu); if (n) n.focus(); } }); });
   function otworzTom() { const t = $('.tom'), w = $('.wieko', t); if (spokoj.matches || !w || !w.animate) return; t.classList.add('otwiera'); const a = w.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(0deg)', offset: .28 }, { transform: 'rotateY(-180deg)' }], { duration: 1050, easing: 'steps(13, end)', fill: 'both' }); a.onfinish = function () { t.classList.remove('otwiera'); a.cancel(); }; }
   const pig = $('.pigulka'), pigG = $('button', pig);
   function pigOtworz(tak) { pig.classList.toggle('otwarta', tak); pigG.setAttribute('aria-expanded', String(tak)); }

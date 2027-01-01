@@ -38,11 +38,12 @@ window.Wierzba = (function () {
     const prog = naPx(Math.max(VH - podloga, sam ? yz + ZH + pod + glowa : y - odst + Math.max(waski ? 84 : 116, glowa))), razem = Math.abs(prog + podloga - VH) < 3 * px ? VH : prog + podloga;
     if (sam) yz = naPx(Math.max(yz, Math.min((prog - pod - ZH) / 2 + (waski ? 6 : 14), prog - glowa - pod - ZH)));
     if (karta) karta.style.top = naEkran(obok ? yz + ZH - 26 * t - kh : yz + ZH + 30) + 'px';
+    const obokOst = RZ.length > 1 && RZ[RZ.length - 1] === 1 ? (W - szR) / 2 / px : 0;
     const s = sala.style; s.setProperty('--px', px + 'px'); s.setProperty('--ts', t2 + 'px'); s.height = razem + 'px';
     const zs = zlota.style; zs.left = zx + 'px'; zs.top = yz + 'px'; zs.setProperty('--t', t + 'px'); zs.setProperty('--w', wz + 'px'); zs.setProperty('--h', hz + 'px');
     const w = Math.ceil(W / px), h = Math.ceil(Math.max(razem, prog + podloga) / px); if (plotno.width !== w || plotno.height !== h) { plotno.width = w; plotno.height = h; } plotno.style.width = w * px + 'px'; plotno.style.height = h * px + 'px';
-    ostatni = stan(); U = { W, VH, kh, px, w, h, waski, osie, prog: Math.round(prog / px), rama: [zx / px, yz / px, (zx + ZW) / px, (yz + ZH) / px], ekran: Math.ceil(VH / px), lampa: { x: Math.round(W / 2 / px), y: Math.round(yz / px) - nadRama, dl: Math.round(miedzy(34, ZW / px * .34, 58)) } };
-    rysujLampke(); rysujKaczke(); namaluj(); STARSZE.forEach(l => { blisko.unobserve(l); blisko.observe(l); });
+    ostatni = stan(); U = { W, VH, kh, px, w, h, waski, osie, obokOst, prog: Math.round(prog / px), rama: [zx / px, yz / px, (zx + ZW) / px, (yz + ZH) / px], ekran: Math.ceil(VH / px), lampa: { x: Math.round(W / 2 / px), y: Math.round(yz / px) - nadRama, dl: Math.round(miedzy(34, ZW / px * .34, 58)) } };
+    postawZin(); rysujLampke(); rysujKaczke(); namaluj(); STARSZE.forEach(l => { blisko.unobserve(l); blisko.observe(l); });
   }
   if (karta) new ResizeObserver(() => { if (U && kartaH()) uloz(); }).observe(karta);
   const WYMIARY = new Map(), blisko = new IntersectionObserver(W => W.forEach(w => { const m = WYMIARY.get(w.target); if (w.isIntersecting && m && window.Ramy) { blisko.unobserve(w.target); window.Ramy.naWymiar($('.ramka', w.target), ...m); } }), { rootMargin: '70% 0px' });
@@ -98,11 +99,25 @@ window.Wierzba = (function () {
     }
     pedzel.putImageData(im, 0, od); if (gestosc < 1) return;
     if (od < 14) { const c = Math.round(rama[0] + (rama[2] - rama[0]) * (U.waski ? .24 : .17)), e = Math.round(rama[0] + rama[2]) - c, [k1, k2, k3] = noc || mrok < 1 ? ['#55321b', '#734624', '#734624'] : ['#a87a22', '#d9aa38', '#f7d65f']; [c, e].forEach(x => { for (let y = 9; y < rama[1] + 4; y++) { p('#28180f', x + 1, y); p(y % 3 ? k1 : k2, x, y); } p(k2, x - 1, 7, 3, 3); p(k3, x - 1, 7, 2, 1); }); }
-    if (do_ > prog - 24) { liscie(); rysujLampion(); rysujLawke(); }
+    if (do_ > prog - 46) { rysujStolik(); liscie(); rysujLampion(); rysujLawke(); }
   }
   const p = (k, x, y, w, h) => { pedzel.fillStyle = k; pedzel.fillRect(x, y, w === undefined ? 1 : w, h === undefined ? 1 : h); };
-  let noc = false; const lawka = () => { const s = Math.round(miedzy(U.waski ? 78 : 84, U.w * .24, 132)); return { x: Math.round(U.w / 2) + (U.waski ? 8 : 0), y: U.prog + (U.waski ? 4 : 7), w: s }; };
-  const lampion = () => { const l = lawka(); return { x: l.x - Math.round(l.w / 2) - (U.waski ? 16 : 29), y: U.prog + (U.waski ? 16 : 20) }; };
+  let noc = false; const lawka = () => { const s = Math.round(miedzy(U.waski ? 78 : 84, U.w * .24, 132)); return { x: Math.round(U.w / 2) + (U.waski ? stolik() ? -8 : 8 : 0), y: U.prog + (U.waski ? 4 : 7), w: s }; };
+  const zin = $('.na-stoliku'), stolik = () => { if (!zin || !U.obokOst) return null; const w = U.waski ? 32 : 46; return { x: Math.round(U.waski ? Math.max(w / 2 + 2, U.obokOst / 2) : U.obokOst - w / 2 - 9), y: U.prog - (U.waski ? 25 : 30), w }; };
+  function postawZin() {
+    if (!zin) return; const s = stolik(); zin.hidden = !s; if (!s) return; const sz = Math.round(U.waski ? miedzy(58, (U.obokOst - 9) * U.px, 76) : 31 * U.px), wy = Math.round(sz / .7);
+    zin.style.cssText = '--zw:' + sz + 'px;left:' + Math.round(s.x * U.px - sz / 2) + 'px;top:' + Math.round((s.y + 3) * U.px - wy) + 'px;width:' + sz + 'px;height:' + wy + 'px';
+  }
+  function rysujStolik() {
+    const s = stolik(); if (!s) return; const { x, y, w } = s, a = w / 2, dno = U.prog + 4, D = ['#c99a60', '#b17d45', '#935f31', '#734624', '#55321b'];
+    for (let j = y + 6; j < U.prog - 9; j++) for (let i = -a + 7; i < a + 3; i++) if ((i + j & 1) && !(i + j & 2)) p('#161f19', x + i, j);
+    for (let i = -a + 2; i < a + 2; i++) if (i & 1) p('#3c2415', x + i, dno + 1);
+    const noga = (od, do_, c1, c2) => { for (let j = y + 6; j <= dno; j++) { const q = (j - y - 6) / (dno - y - 6), X = Math.round(x + od + (do_ - od) * q); p('#170e09', X + 2, j); p(c1, X, j); p(c2, X + 1, j); } };
+    noga(0, 0, D[4], '#3c2415'); noga(-a + 7, -a + 3, D[2], D[3]); noga(a - 9, a - 5, D[3], D[4]);
+    p(D[3], x - a + 5, y + 5, w - 10, 3); p(D[4], x - a + 5, y + 7, w - 10, 1);
+    for (let j = 0; j < 5; j++) { const r = Math.round(a * Math.sqrt(1 - Math.pow((j - 2) / 3, 2))); for (let i = -r; i < r; i++) { const v = Math.abs(i / a + .3) * 2.1 + (R4(x + i, y + j, .5) ? .45 : 0); p(D[miedzy(0, Math.floor(v), 3)], x + i, y + j); } if (j > 1) p(j < 4 ? D[3] : D[4], x - r, y + j + 1, 2 * r); }
+  }
+  const lampion = () => { const l = lawka(), s = stolik(); if (s) return { x: U.waski ? Math.min(U.w - 14, l.x + Math.round(l.w / 2) + 15) : s.x - s.w / 2 - 24, y: U.prog + (U.waski ? 16 : 20) }; return { x: l.x - Math.round(l.w / 2) - (U.waski ? 16 : 29), y: U.prog + (U.waski ? 16 : 20) }; };
   const lampionWokol = (x, y, lx) => { const c = noc ? 2.4 : 1, dy = y - U.prog + 2, dx = x - lx, d = (dx * dx / 2600 + dy * dy / (dy < 0 ? 1500 : 700)) / c; return d > 6 ? 0 : (c > 1 ? 1.7 : 1.35) * Math.exp(-d); };
   const cienLawki = (x, y, l) => { const a = (x - l.x) / (l.w * .56), b = (y - l.y - 33) / 5, d = a * a + b * b; return d < 1 ? .38 : d < 1.35 ? .66 : 1; };
   function liscie() {

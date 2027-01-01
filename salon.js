@@ -363,6 +363,7 @@
     'k-spacer': { x: 3.352, y: 1.222, krzywo: -.016, kolor: '#f3a08c', plik: 'idz-na-spacer' }, 'k-farmer': { x: 3.446, y: 1.214, krzywo: -.12, kolor: '#b9e0a0', plik: 'think-like-a-farmer' }, 'k-badyle': { x: 3.54, y: 1.218, krzywo: -.05, kolor: '#f3a08c', plik: 'podlej-badyle' },
   }, KARTKA = .088;
   const mKartki = function (n) { return M(KARTKI[n].x, KARTKI[n].y, .016, 0, 0, KARTKI[n].krzywo); };
+  const ZINY = { ile: 5, sz: .28, wys: .4, krok: .302, pas: .15 };
   const REGAL = { x0: 3.97, z0: 3.42, z1: 5.0, y: .80, gora: 1.44, wys: 1.9 };
   function zbuduj() {
     pud('parkiet', '#ffffff', 0, W, -.05, 0, 0, D, { uv: .72 });
@@ -605,16 +606,16 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
     rosnie = 'pnacze'; [[4.02, 1.05, .2, 52], [4.1, .62, -.3, 53], [4.19, 1.3, .1, 54], [4.29, .8, -.2, 55]].forEach(function (v) { pnacze(v[0], r.wys + .03, r.z0 - .035, v[1], v[2], -.06, v[3], SR); pret('kolor', '#5d7b40', [4.1, r.wys + .15, 3.54], [v[0], r.wys + .03, r.z0 - .035], .004); }); rosnie = '';
     doniczka('#fdf6e2', 4.14, r.wys, 4.12, .1, .15); doniczka('#e58a9d', 4.15, r.wys, 4.42, .08, .13); rosnie = 'regal'; sercowe(4.14, r.wys + .14, 4.12, .4, 12, 41); sercowe(4.15, r.wys + .12, 4.42, .34, 10, 42);
     rosnie = 'pnacze'; pnacze(3.99, r.wys + .02, 4.18, .55, -1, .4, 43);        pnacze(4.0, r.wys + .02, 3.98, .42, -1, -.6, 44); pnacze(3.98, r.wys + .02, 4.7, .5, -1, .5, 45); rosnie = '';
-    const slowo = nazwaSali('teksty', 'teksty'), G = 420, SZ = .315, KROK = .345, PAS = .17;
-    for (let i = 0; i < 4; i++) {
-      const c = (r.z0 + r.z1) / 2 + (i - 1.5) * KROK, o = { grupa: 'zin' + i };
-      dodaj('kolor', new T.BoxGeometry(.012, .45, SZ), '#ecd2a2', M(4.08, r.y + .225, c), o);
-      dodaj('zin:' + i, new T.PlaneGeometry(SZ, .45), '#ffffff', M(4.073, r.y + .225, c, -PI / 2), o); if (SZKIC) continue;
+    const slowo = nazwaSali('teksty', 'teksty'), G = 420, { ile: ILE, sz: SZ, wys: WYS, krok: KROK, pas: PAS } = ZINY;
+    for (let i = 0; i < ILE; i++) {
+      const c = (r.z0 + r.z1) / 2 + (i - (ILE - 1) / 2) * KROK, o = { grupa: 'zin' + i };
+      dodaj('kolor', new T.BoxGeometry(.012, WYS, SZ), '#ecd2a2', M(4.08, r.y + WYS / 2, c), o);
+      dodaj('zin:' + i, new T.PlaneGeometry(SZ, WYS), '#ffffff', M(4.073, r.y + WYS / 2, c, -PI / 2), o); if (SZKIC) continue;
       NAPISY['nadruk' + i] = plotno(Math.round(SZ * G), Math.round(PAS * G), function (g, w, h) {
         g.fillStyle = '#f6e6c4'; g.fillRect(0, 0, w, h); g.fillStyle = '#a03d1b'; g.font = '700 ' + Math.round(h * 1.16) + 'px "Poltawski Nowy", Georgia, serif'; g.textBaseline = 'alphabetic';
-        const ile = [0, 1, 2, 3].map(function (k) { return Math.floor(slowo.length / 4) + ([0, 3, 1, 2].indexOf(k) < slowo.length % 4 ? 1 : 0); }), od = ile.slice(0, i).reduce(function (a, b) { return a + b; }, 0), L = slowo.substr(od, ile[i]).split(''), sz = L.map(function (l) { return g.measureText(l).width; }), luz = (w - sz.reduce(function (a, b) { return a + b; }, 0)) / (L.length + 1); let x = luz; L.forEach(function (l, k) { g.fillText(l, x, h * .9); x += sz[k] + luz; });
+        const ile = Array.from({ length: ILE }, function (_, k) { return Math.floor(slowo.length / ILE) + ([4, 0, 3, 1, 2].indexOf(k) < slowo.length % ILE ? 1 : 0); }), od = ile.slice(0, i).reduce(function (a, b) { return a + b; }, 0), L = slowo.substr(od, ile[i]).split(''), sz = L.map(function (l) { return g.measureText(l).width; }), luz = (w - sz.reduce(function (a, b) { return a + b; }, 0)) / (L.length + 1); let x = luz; L.forEach(function (l, k) { g.fillText(l, x, h * .9); x += sz[k] + luz; });
       });
-      dodaj('nadruk' + i, new T.PlaneGeometry(SZ, PAS), kolor('#ffffff').multiplyScalar(1.25), M(4.0722, r.y + .45 - PAS / 2, c, -PI / 2), o);
+      dodaj('nadruk' + i, new T.PlaneGeometry(SZ, PAS), kolor('#ffffff').multiplyScalar(1.25), M(4.0722, r.y + WYS - PAS / 2, c, -PI / 2), o);
     }
     pud('kolor', C, r.x0 + .3, r.x0 + .39, r.y, r.gora, r.z0, r.z1); pud('kolor', C2, r.x0 + .02, r.x0 + .3, r.gora - .004, r.gora, r.z0, r.z1);
   }
@@ -813,7 +814,7 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
         m.userData.mat = w.mat; m.castShadow = !swieci; m.receiveShadow = !(w.mat === 'swiec' || w.mat === 'noc' || w.mat === 'papier'); m.frustumCulled = false;
         scena.add(m); (siatki[w.grupa] || (siatki[w.grupa] = [])).push(m); delete wiadra[k];
       });
-      [0, 1, 2, 3].forEach(function (i) { siatki.ziny = (siatki.ziny || []).concat(siatki['zin' + i]); }); ogloszenie(); await oddech();
+      for (let i = 0; i < ZINY.ile; i++) { siatki.ziny = (siatki.ziny || []).concat(siatki['zin' + i]); } ogloszenie(); await oddech();
       zawias = new T.Group(); zawias.position.set(3.94, 0, D + .01); scena.add(zawias); ['drzwi', 'kartki'].forEach(function (g) { (siatki[g] || []).forEach(function (m) { m.position.set(-3.94, 0, -D - .01); zawias.add(m); }); }); (siatki.korytarz || []).forEach(function (m) { m.castShadow = false; m.visible = false; });
       lampa('#ffd49a', 2.3, 6.2, LAMPA.x + .2, 1.24, LAMPA.z + .2, 512); lampa('#ffb058', 1.9, 5.6, 3.98, .84, 2.68, 512); lampa('#ffbd70', 1.6, 5.2, 1.06, 1.15, 5.16, 512);
       lampa('#ffdca8', .7, 3.0, 3.8, 1.5, .55, 0); lampa('#ffc888', .42, 3.2, 3.2, 1.95, 4.5, 0);
@@ -846,7 +847,7 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
   }
   function przechyl(m, kat, y, z) { const b = m.userData.baza || (m.userData.baza = m.position.clone()), C = Math.cos(kat), S = Math.sin(kat); m.rotation.x = kat; m.position.set(b.x, b.y + y - y * C + z * S, b.z + z - y * S - z * C); }
   const GESTY = {
-    teksty: [9, 85, function (n) { for (let i = 0; i < 4; i++) siatki['zin' + i].forEach(function (m) { m.position.y = [0, .018, .032, .018][n - i] || 0; }); }],
+    teksty: [9, 85, function (n) { for (let i = 0; i < ZINY.ile; i++) siatki['zin' + i].forEach(function (m) { m.position.y = [0, .018, .032, .018][n - i] || 0; }); }],
     kontakt: [13, 75, function (n) { siatki.kartki.forEach(function (m) { const i = m.userData.pasek; if (typeof i === 'number') przechyl(m, [0, .14, .34, .4, .22, .08][n - i] || 0, OG.gora - OG.h, D - .023); }); }],
     kanapa: [8, 75, function (n) { siatki.poducha.forEach(function (m) { m.position.y = [0, .022, .04, .026, .006, 0][n] || 0; }); siatki.okulary.forEach(function (m) { m.position.y = [0, .02, .052, .068, .058, .03, 0, .008][n] || 0; }); }],
   }, trwa = {};
@@ -854,7 +855,7 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
     const na = function (m, x, y, z, g, l) { const v = w3(x, y, z).applyMatrix4(m); return [v.x, v.y, v.z, g, l]; }, E = EKRANY[k], b = BRYLY[k];
     if (E) { const m = M(E.x, E.y, E.z, E.ry); return [1, -1].map(function (s) { return na(m, -.02, E.h / 2 - .015, s * (E.w / 2 - .015)); }); }
     if (k === 'kanapa') { const m = M(2.57, .606, 2.43, .2, -.62, 0, .72); return [na(m, .098, .09, .01, 'okulary'), na(m, -.03, .09, .01, 'okulary'), na(M(2.56, .53, 2.38, -.4, .06), .22, .07, .18, 'poducha')]; }
-    if (k === 'teksty') return [[3, .15], [0, -.15], [2, .15], [1, .15]].map(function (q) { return [4.06, REGAL.y + .438, (REGAL.z0 + REGAL.z1) / 2 + (q[0] - 1.5) * .345 + q[1], 'zin' + q[0]]; });
+    if (k === 'teksty') return [[4, .13], [0, -.13], [3, .13], [1, .13], [2, .13]].map(function (q) { return [4.06, REGAL.y + ZINY.wys - .012, (REGAL.z0 + REGAL.z1) / 2 + (q[0] - (ZINY.ile - 1) / 2) * ZINY.krok + q[1], 'zin' + q[0]]; });
     if (k === 'kontakt') return [[OG.lewa - OG.w + .01, OG.gora, D - .06], [OG.lewa - .01, OG.gora - .01, D - .06], [OG.lewa - OG.w + .01, OG.gora - OG.h, D - .06]];
     if (k === 'rama') return [[-1, 1], [1, -1], [1, 1]].map(function (q) { return [W - .06, WIERZBA.y + q[1] * .275, WIERZBA.z + q[0] * .34]; });
     if (KARTKI[k]) return [[KARTKI[k].x + KARTKA * .42, KARTKI[k].y + KARTKA * .42, .03]];
@@ -1066,7 +1067,7 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
   function kierunek(x, y, z) {
     const a = Math.atan2(-(x - poza.p.x), -(z - poza.p.z)) - poza.yaw; return -Math.atan2(Math.sin(a), Math.cos(a));
   }
-  const BRYLY = { 'co-u-mnie': [1.22, .38, 3.2, 2.76, .78, 4.06], teksty: [3.9, 0, 3.42, 4.4, 1.92, 4.83], praca: [3.5, .55, .4, 4.4, 1.32, 2.1], kontakt: [3.02, 0, 5.5, 4.02, 2.12, 5.64], slownik: [.8, .28, 3.94, 1.56, 1.15, 4.66], glosnik: [3.92, .8, 4.83, 4.12, 1.02, 5.0], ksiega: [2.32 + STOLEK, .4, 3.78, 2.74 + STOLEK, .56, 4.12],
+  const BRYLY = { 'co-u-mnie': [1.22, .38, 3.2, 2.76, .78, 4.06], teksty: [3.9, 0, 3.42, 4.4, 1.92, 4.96], praca: [3.5, .55, .4, 4.4, 1.32, 2.1], kontakt: [3.02, 0, 5.5, 4.02, 2.12, 5.64], slownik: [.8, .28, 3.94, 1.56, 1.15, 4.66], glosnik: [3.92, .8, 4.83, 4.12, 1.02, 5.0], ksiega: [2.32 + STOLEK, .4, 3.78, 2.74 + STOLEK, .56, 4.12],
     okno: [2.5 + OX, 1.38, -.02, 2.94 + OX, 1.54, .04], kot: [2.56 + OX, 1.56, -.2, 2.92 + OX, 1.94, 0], rama: [W - .16, WIERZBA.y - .32, WIERZBA.z - .38, W + .02, WIERZBA.y + .44, WIERZBA.z + .38], zdjecie: [3.86, .85, 1.22, 4.36, 1.26, 1.82], muzyka: [3.84, .88, .58, 4.28, 1.2, 1.04], kanapa: [ZACH, .2, 1.75, 2.92, .95, 2.76], stol: [1.08, .6, .8, 2.4, .8, 1.58],
     karteczki: [3.28, 1.14, 0, 3.61, 1.3, .03], badyle: [.93 + OX, .89, .02, 2.36 + OX, 1.55, .3] };
   if (!document.getElementById('glosnik')) delete BRYLY.glosnik;
