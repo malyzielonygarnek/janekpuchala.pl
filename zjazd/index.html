@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Zjazd · Janek Puchała</title>
+<script>try { if (/[?&]ruch=mniej/.test(location.search) || localStorage.getItem('ruch') === 'mniej') document.documentElement.dataset.ruch = 'mniej'; } catch (e) {}</script>
+<style>
+  @font-face { font-family: "Poltawski Nowy"; font-weight: 400 700; font-display: swap; src: url(../fonty/poltawski-nowy-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+  @font-face { font-family: "Poltawski Nowy"; font-weight: 400 700; font-display: swap; src: url(../fonty/poltawski-nowy-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+
+  :root { --noc: #161f19; --krem: #f6e6c4; --papier: #fdf6e2; --ciemne: #28180f; --rdza: #a03d1b; --mosiadz: #d9aa38; --stary-mosiadz: #a87a22; --zolta: #f7d65f; --bok: 128px; --wys: clamp(220px, 100svh - 246px - var(--pismo) * 2.33, 700px); --szer: min(var(--wys) * 1.5, 100vw - var(--bok) * 2 - 40px); --pismo: clamp(30px, min(6.4svh, 4.5vw), 60px); }
+  * { box-sizing: border-box; }
+  html { height: 100%; background: #0c110e; }
+  body { margin: 0; min-height: 100svh; display: grid; grid-template-rows: auto auto 1fr 64px; justify-items: center; align-items: start; gap: 16px; padding-top: 24px; overflow-x: clip; color: var(--krem); font: 600 18px/1.2 "Poltawski Nowy", Palatino, Georgia, serif; }
+  h1, p, figure, fieldset { margin: 0; padding: 0; border: 0; }
+  :focus-visible, fieldset:has(:focus-visible) { outline: 3px solid var(--zolta); outline-offset: 4px; }
+  .tylko-czytnik { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .wroc { position: absolute; left: 22px; top: 24px; z-index: 1; padding: 10px 0; color: inherit; text-underline-offset: 4px; }
+  .wroc i { display: inline-block; width: 24px; height: 28px; margin: -9px .42em -7px 0; vertical-align: middle; background: url(../img/uchylone.png) 0 0 / 48px 28px no-repeat; image-rendering: pixelated; }
+
+
+  h1 { border: 20px solid var(--ciemne); border-image: url(lampki.png) 5 round; image-rendering: pixelated; background: var(--papier); background-clip: padding-box; color: var(--ciemne); font-size: var(--pismo); font-weight: 700; line-height: 1; letter-spacing: .05em; text-align: center; white-space: nowrap; }
+  h1 > span { display: block; width: 12.9em; }
+  h1 b { display: block; padding: .17em 0 .13em .05em; font-weight: inherit; }
+  h1 b + b { border-top: 4px solid var(--krem); }
+  h1 em { font-style: normal; color: var(--rdza); }
+  body:not(:has(#hejterzy:checked)) .hejterzy, body:has(#hejterzy:checked) .fani { display: none; }
+
+
+  figure { position: relative; padding: 0 var(--bok); background: #0c110e; }
+  figure img { display: block; width: var(--szer); height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 3%; border: 4px solid #000; }
+  figure i { position: absolute; top: 0; bottom: -12px; left: 0; width: calc(var(--bok) - 8px); background: url(kurtyna.png) right bottom / 192px 800px repeat-x; image-rendering: pixelated; }
+  figure i + i { left: auto; right: 0; scale: -1 1; }
+
+
+  fieldset { display: flex; position: relative; }
+  label { padding: 12px 52px 12px 16px; cursor: pointer; }
+  label + label { padding: 12px 16px 12px 52px; }
+  label:has(:checked) { color: var(--zolta); }
+  fieldset::before, fieldset::after { content: ""; position: absolute; pointer-events: none; left: var(--wajcha); top: 50%; }
+  fieldset { --wajcha: 65px; }
+  fieldset::before { width: 72px; height: 28px; margin-top: -14px; background: var(--ciemne); box-shadow: inset 0 0 0 4px var(--stary-mosiadz); }
+  fieldset::after { width: 28px; height: 36px; margin: -18px 0 0 -4px; background: var(--mosiadz); box-shadow: inset 4px 4px 0 var(--zolta), inset -4px -4px 0 var(--stary-mosiadz); }
+  fieldset:has(#hejterzy:checked)::after { translate: 52px 0; }
+
+  .fotele { align-self: end; justify-self: stretch; height: 64px; background: url(fotele.png) 50% 0 / 144px 96px repeat-x; image-rendering: pixelated; }
+
+
+  @media (max-width: 1000px), (orientation: portrait) {
+    :root { --bok: 20px; --wys: clamp(260px, 100svh - 352px, 620px); --szer: min(var(--wys) * .75, 100vw - 56px); --pismo: min(6.1vw, 44px); }
+    body { gap: 14px; padding-top: 62px; }
+    .wroc { left: 16px; top: 8px; }
+    h1 { border-width: 15px; }
+    figure img { aspect-ratio: 3 / 4; }
+  }
+
+  @media (max-height: 520px) and (min-width: 560px) {
+    :root { --bok: 36px; --wys: calc(100svh - 48px); --szer: min(var(--wys) * 1.1, 46vw); --pismo: min(2.75vw, 30px); }
+    body { grid-template: 1fr auto auto 1fr / auto auto; justify-content: center; column-gap: 20px; row-gap: 16px; padding: 0 12px; }
+    .wroc { position: static; grid-area: 1 / 2; align-self: end; }
+    h1 { grid-area: 2 / 2; border-width: 15px; }
+    figure { grid-area: 1 / 1 / 5 / 2; align-self: center; }
+    figure img { aspect-ratio: 1.1; }
+    fieldset { grid-area: 3 / 2; }
+    .fotele { display: none; }
+  }
+
+
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-ruch="mniej"]) {
+      & .wroc:is(:hover, :focus-visible) i { background-position: -24px 0; }
+      & h1 { animation: zapal .5s .4s steps(1) backwards; }
+      & h1 b { animation: litery .4s steps(8) backwards; }
+      & h1 b + b { animation-delay: .4s; }
+      & figure i { animation: rozsun 2s 1.5s steps(20) backwards; }
+      & fieldset::after { transition: translate .16s steps(3); }
+    }
+  }
+  @keyframes zapal { 0% { filter: brightness(.12); } 30% { filter: none; } 50% { filter: brightness(.3); } 70% { filter: none; } }
+  @keyframes litery { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes rozsun { from { width: 50%; } }
+</style>
+</head>
+<body>
+<a class="wroc" href="../"><i aria-hidden="true"></i>wróć do salonu</a>
+<h1 aria-live="polite"><span class="fani"><b>ZJAZD WSZYSTKICH </b><b><em>FANÓW</em> JANKA</b></span><span class="hejterzy"><b>ZJAZD <em>HEJTERÓW</em> </b><b>JANKA PUCHAŁY</b></span></h1>
+<figure><img src="sala.jpg" width="1400" height="1867" alt="Janek stoi z popcornem przed salą kinową. Wszystkie fotele za nim są puste."><i aria-hidden="true"></i><i aria-hidden="true"></i></figure>
+<fieldset><legend class="tylko-czytnik">Czyj zjazd</legend><label><input class="tylko-czytnik" type="radio" name="zjazd" id="fani" autocomplete="off" checked>fani</label><label><input class="tylko-czytnik" type="radio" name="zjazd" id="hejterzy" autocomplete="off">hejterzy</label></fieldset>
+<div class="fotele" aria-hidden="true"></div>
+</body>
+</html>
