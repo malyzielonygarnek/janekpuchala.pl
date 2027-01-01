@@ -59,7 +59,7 @@
       const L = waski ? w * .56 : Math.min(w * .315, 500), X = o < 0 ? -L + los(i, 1) * 44 : o === 0 ? 0 : los(i, 2) * 26, Y = o < 0 ? los(i, 3) * 70 + (waski ? 30 : 10) : o === 0 ? 0 : los(i, 4) * 18;
       li.style.setProperty('--tx', X.toFixed(1) + 'px'); li.style.setProperty('--ty', Y.toFixed(1) + 'px'); li.style.setProperty('--rot', (o === 0 ? -.8 + los(i, 5) : los(i, 6) * (o < 0 ? 26 : 11)).toFixed(2) + 'deg'); li.style.setProperty('--sk', o < 0 ? (waski ? .5 : .62) : 1);
     });
-    $('.ktora-odbitka').textContent = (stos.n + 1) + ' z ' + N; $('.cofnij').disabled = stos.n === 0; $('.zdejmij').textContent = stos.n === N - 1 ? 'od początku' : 'zdejmij →';
+    $('.ktora-odbitka').textContent = (stos.n + 1) + ' z ' + N; $('.cofnij').disabled = stos.n === 0; $('.zdejmij span').textContent = stos.n === N - 1 ? 'od początku' : 'zdejmij'; $('.zdejmij .strzalka').hidden = stos.n === N - 1;
   }
   function zdejmij(k) { const N = stos.li.length; stos.n = k > 0 && stos.n === N - 1 ? 0 : Math.max(0, Math.min(N - 1, stos.n + k)); ulozStos(); }
   if (lawa) {

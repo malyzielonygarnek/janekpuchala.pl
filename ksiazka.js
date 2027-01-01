@@ -8,7 +8,7 @@ window.Ksiazka = (function () {
     const tresc = Array.from(zrodlo.children).filter(function (e) { return e !== stopka && e !== glowa; }).map(function (e) { return e.outerHTML; }).join('');
     [lewa, prawa, przod, tyl].forEach(function (s) { s.innerHTML = '<div class="okno"><div class="tekst">' + tresc + '</div></div><div class="inne"></div><span class="nr"></span>'; s.setAttribute('aria-hidden', 'true'); });
     lisc.append(przod, tyl); bryla.append(lewa, prawa, lisc);
-    const ster = nowy('div', 'ster', '<button type="button" class="wstecz" aria-label="Poprzednia kartka">←</button><span class="ktora" aria-live="polite"></span><button type="button" class="naprzod" aria-label="Następna kartka">→</button><button type="button" class="ciagiem">czytaj jednym ciągiem</button>');
+    const ster = nowy('div', 'ster', '<button type="button" class="wstecz" aria-label="Poprzednia kartka"><i class="strzalka lewa"></i></button><span class="ktora" aria-live="polite"></span><button type="button" class="naprzod" aria-label="Następna kartka"><i class="strzalka"></i></button><button type="button" class="ciagiem">czytaj jednym ciągiem</button>');
     K.append(bryla, ster); art.append(K); art.classList.add('w-ksiazce');
     const wst = ster.querySelector('.wstecz'), nap = ster.querySelector('.naprzod'), kt = ster.querySelector('.ktora');
     let W = 0, Hs = 0, dwie = true, przed = 2, n = 0, kon = 0, k = 0, leci = null, zywa = true;
@@ -24,7 +24,7 @@ window.Ksiazka = (function () {
     function dziala(el) { const t = el.dataset.typ; return t === 'koniec' ? el === prawa : t === 'wewn' && !!sub && el === (dwie ? lewa : prawa); }
     function ukryj(e, tak) { if (tak) e.setAttribute('aria-hidden', 'true'); else e.removeAttribute('aria-hidden'); }
     function wewnatrz() {
-      return '<p class="tyt" aria-hidden="true">' + glowa.querySelector('h2').innerHTML + '</p><p aria-hidden="true">' + glowa.querySelector('.podtytul').innerHTML + '</p>' + (sub ? '<div class="guziki">' + (dwie ? '' : '<button type="button" class="guzik tutaj">' + sub.dataset.tutaj + '</button>') + '<a class="guzik na-substack" href="' + sub.getAttribute('href') + '" target="_blank" rel="noopener">' + sub.innerHTML + '</a></div>' : '') + '<p class="stopa" aria-hidden="true">' + glowa.querySelector('.meta').innerHTML + '</p>';
+      return '<p class="tyt" aria-hidden="true">' + glowa.querySelector('h2').innerHTML + '</p><p aria-hidden="true">' + glowa.querySelector('.podtytul').innerHTML + '</p>' + (sub ? '<div class="guziki">' + '<a class="guzik na-substack" href="' + sub.getAttribute('href') + '" target="_blank" rel="noopener">' + sub.innerHTML + '</a></div>' : '') + '<p class="stopa" aria-hidden="true">' + glowa.querySelector('.meta').innerHTML + '</p>';
     }
     function strony() { return dwie ? [2 * k - 1, 2 * k] : [-1, k]; }
     function ile() { return dwie ? kon / 2 : kon; }
@@ -61,7 +61,7 @@ window.Ksiazka = (function () {
     let p0 = null;
     bryla.addEventListener('pointerdown', function (e) { p0 = [e.clientX, e.clientY]; });
     bryla.addEventListener('click', function (e) {
-      if (e.target.closest('.na-substack')) return; if (e.target.closest('.tutaj')) { if (k === 1) { idz(1); nap.focus({ preventScroll: true }); } return; }
+      if (e.target.closest('.na-substack')) return;
       if (e.target.closest('.inne[data-x], .brak') || (e.target.closest('a') && typ(strony()[1]) === 'koniec')) return; e.preventDefault(); e.stopPropagation();
       if (String(getSelection()) || (p0 && Math.hypot(e.clientX - p0[0], e.clientY - p0[1]) > 12)) return; const b = bryla.getBoundingClientRect(); idz(k === 0 || e.clientX > b.left + b.width * (dwie ? .5 : .3) ? 1 : -1);
     });

@@ -43,6 +43,10 @@ h2:focus-visible, h2:focus { outline: none; }
 @starting-style { .salon .sala.tu { opacity: 0; } }
 .salon main { position: relative; }
 .uchylone { display: inline-block; flex: none; width: 24px; height: 28px; margin: -9px .42em -7px -.15em; vertical-align: middle; background: url(img/uchylone.png) 0 0 / 48px 28px no-repeat; image-rendering: pixelated; }
+.strzalka { display: block; width: 68px; height: 38px; margin: 0 auto; background: url(img/strzalka.png) 0 0 / 136px 38px no-repeat; image-rendering: pixelated; }
+.strzalka.lewa { scale: -1 1; }
+.strzalka[hidden] { display: none; }
+@media (hover: hover) { button:not(:disabled, [aria-disabled="true"]):hover > .strzalka { background-position: -68px 0; } }
 @media (prefers-reduced-motion: no-preference) { :root:not([data-ruch="mniej"]) :is(a, button):is(:hover, :focus-visible) > .uchylone { background-position: -24px 0; } }
 .tasma { position: relative; display: inline-block; padding: .42em 1.1em .46em; color: var(--ciemne); font-weight: 600; font-size: 17px; line-height: 1.2; text-decoration: none; transform: rotate(-1.6deg); }
 .tasma::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--krem); clip-path: polygon(0 0, 2.5% 12%, 0 25%, 2.5% 38%, 0 50%, 2.5% 63%, 0 75%, 2.5% 88%, 0 100%, 100% 100%, 97.5% 88%, 100% 75%, 97.5% 63%, 100% 50%, 97.5% 38%, 100% 25%, 97.5% 12%, 100% 0); }
@@ -136,7 +140,7 @@ h2:focus-visible, h2:focus { outline: none; }
 #powiekszenie form { display: flex; justify-content: center; align-items: center; gap: 18px; padding: 34px 14px 0; font-size: 18px; position: relative; z-index: 3; }
 #powiekszenie form button { min-width: 44px; min-height: 44px; font-size: 22px; }
 #powiekszenie .zamknij, #powiekszenie .odwroc-kartke { font-size: 17.5px; text-decoration: underline; text-underline-offset: 4px; }
-#powiekszenie .zamknij { text-decoration: none; white-space: nowrap; }
+#powiekszenie .zamknij { text-decoration: none; white-space: nowrap; margin-left: 8px; }
 #powiekszenie .zamknij span { text-decoration: underline; text-underline-offset: 4px; }
 #powiekszenie form button:hover { color: var(--mosiadz); }
 #powiekszenie form :focus-visible { outline-color: var(--mosiadz); }
@@ -431,10 +435,8 @@ dialog::backdrop { z-index: 50; }
 .koperta .brak { display: inline-block; margin: 2px 0; }
 .ster-stosu { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; color: var(--krem); font-size: 17px; }
 .ster-stosu button { min-height: 44px; padding: 0 6px; font-weight: 600; }
-.ster-stosu .cofnij { font-size: 22px; min-width: 44px; }
-.ster-stosu .zdejmij { background: var(--krem); color: var(--ciemne); padding: 0 16px 2px; min-height: 42px; }
+.ster-stosu .zdejmij { display: inline-flex; align-items: center; gap: 12px; }
 .ster-stosu button:hover { color: var(--zolta); }
-.ster-stosu .zdejmij:hover { background: var(--mosiadz); color: var(--ciemne); }
 .ster-stosu button:disabled { opacity: .35; }
 .ster-stosu .reszta { display: flex; gap: 2px 14px; align-items: center; font-size: 15.5px; }
 .ster-stosu .reszta button { font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
@@ -557,8 +559,6 @@ dialog::backdrop { z-index: 50; }
 .na-substack { display: inline-flex; align-items: center; gap: .5em; min-height: 44px; padding: .5em 1em .56em .8em; background: var(--papier); color: var(--ciemne); font-size: 20px; font-weight: 700; line-height: 1.1; text-decoration: none; }
 .na-substack svg { flex: none; width: .95em; height: .95em; fill: #ff6719; }
 .na-substack:hover { background: var(--zolta); }
-.esej .guzik.tutaj { padding: .62em 1em .72em; background: var(--papier); color: var(--tusz); font-size: 18px; }
-.esej .guzik.tutaj:hover { background: var(--zolta); color: var(--ciemne); }
 .esej .strona-zina > p, .esej .strona-zina > ol, .esej .strona-zina > h3 { margin-inline: auto; width: min(660px, 100% - 60px); font-size: 20px; line-height: 1.62; text-wrap: pretty; hyphens: auto; }
 .esej .strona-zina > p { margin-top: 1em; }
 .esej .strona-zina > header + p { margin-top: 2.2em; }
@@ -631,7 +631,6 @@ dialog::backdrop { z-index: 50; }
 .strona[data-typ="pusta"] .inne { background: repeating-linear-gradient(transparent 0 30px, rgb(115 70 36 / .22) 30px 31px); inset: 60px 46px; }
 .ster { display: flex; align-items: center; justify-content: center; gap: 8px 16px; color: var(--krem); font-size: 17px; }
 .ster button { min-height: 44px; min-width: 44px; }
-.ster :is(.wstecz, .naprzod) { font-size: 24px; }
 .ster button:hover { color: var(--zolta); }
 .ster button[aria-disabled="true"] { opacity: .3; cursor: default; }
 .ktora { min-width: 5.4em; text-align: center; }
@@ -655,7 +654,8 @@ dialog::backdrop { z-index: 50; }
 .salon .plynie .zin span { font-size: max(12px, 1em); }
 @media (max-width: 860px) {
   .ksiazka { gap: 6px; padding-top: 52px; align-content: start; }
-  .ster { font-size: 16px; }
+  .ster { font-size: 16px; flex-wrap: wrap; gap: 0 8px; padding-inline: 10px; }
+  .ktora { min-width: 4.2em; }
   .ciagiem { font-size: 14.5px; }
   .tekst { font-size: 17px; }
   .strona .tyt { font-size: 32px; }
