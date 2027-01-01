@@ -120,7 +120,6 @@
     if (!id && location.hash.length > 1) history.replaceState(null, '', location.pathname + location.search);
     if (window.Licznik) window.Licznik.sala(id); else addEventListener('load', function () { if (window.Licznik) window.Licznik.sala(id); }, { once: true });
     naMe = id === 'o-mnie' && ladnie; if (naMe) history.replaceState(null, '', '/me');
-    if (id === 'wierzba' && !pierwsza) { const w = $('.wroc', s), k = H.classList.contains('z-gazetka'); w.setAttribute('href', k ? '#' : '#pokoj'); $('.dl', w).textContent = k ? ' do kartki' : ' do salonu'; }
     zdejmijPochylenie(); if (id !== 'pokoj') poWejsciu = ''; pigulka(null); nad = null; document.title = NAZWY[id] || NAZWY['']; if (okno.open) okno.close();
     if (tu) { przewiniete.set(tu.id, scrollY); czytaj(null); tu.classList.remove('tu'); tu = null; }
     const zKartki = id === 'pokoj' && !pierwsza && H.classList.contains('z-gazetka'); if (zKartki) obchod = null;

@@ -1203,25 +1203,20 @@ a.zrodlo:hover { color: var(--rdza); }
 @media (prefers-reduced-motion: reduce) { #naprzeciwko :is(.przygas, .kolko path, .lupa) { animation: none !important; } } [data-ruch="mniej"] #naprzeciwko :is(.przygas, .kolko path, .lupa) { animation: none !important; }
 .winda { display: none; }
 #naprzeciwko.kotwica .winda { display: block; position: absolute; pointer-events: auto; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
-.winda::before { content: ""; position: absolute; --o: 8px; inset: var(--o) calc(var(--o) * -1) calc(var(--o) * -1) var(--o); background: var(--siatka); clip-path: var(--rog); }
+.winda::before { content: ""; position: absolute; left: 8px; top: 8px; width: 100%; height: 100%; background: var(--siatka); -webkit-mask: var(--ksztalt) 0 0 / 100% 100%; mask: var(--ksztalt) 0 0 / 100% 100%; }
 .winda canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; image-rendering: pixelated; }
 .winda .beben { image-rendering: auto; }
-.winda > canvas:nth-of-type(n + 2):not(.beben) { visibility: hidden; }
-.winda[data-swieci="g"] > canvas:nth-of-type(2), .winda[data-swieci="d"] > canvas:nth-of-type(3) { visibility: visible; }
-.zgaszone .winda > canvas:nth-of-type(4), .zgaszone .winda[data-swieci="g"] > canvas:nth-of-type(5), .zgaszone .winda[data-swieci="d"] > canvas:nth-of-type(6) { visibility: visible; }
+.zgaszone .winda > canvas:not(.beben), .zgaszone .winda .guzik-windy canvas { filter: brightness(.5); }
 #naprzeciwko.blisko .winda { pointer-events: none; }
-.winda .guzik-windy { position: absolute; border-radius: 50%; }
-.winda .guzik-windy::after { content: ""; position: absolute; inset: min(-10%, calc(50% - 21px)) min(-18%, calc(50% - 21px)); }
-.winda .guzik-windy canvas + canvas { visibility: hidden; }
-.winda .guzik-windy svg { position: absolute; left: 25%; top: 23%; width: 50%; height: 54%; overflow: visible; }
-.winda .guzik-windy.g svg { rotate: 180deg; }
-.winda .guzik-windy path { fill: #a89370; stroke: #0a0706; stroke-width: 2; stroke-linejoin: round; paint-order: stroke; }
-.winda[data-swieci="g"] .g canvas + canvas, .winda[data-swieci="d"] .d canvas + canvas { visibility: visible; }
-.winda[data-swieci="g"] .g path, .winda[data-swieci="d"] .d path { fill: #fdf0b8; stroke: #f7b63f; stroke-width: 2.6; }
-.winda .guzik-windy:hover path { fill: var(--papier); }
-.winda .wcisniety { scale: .92; }
-.winda .wcisniety canvas { filter: brightness(.62); }
-.winda .guzik-windy:focus-visible { outline: 3px solid var(--papier); outline-offset: 3px; box-shadow: 0 0 0 9px var(--noc); }
+.winda .guzik-windy { position: absolute; }
+.winda .guzik-windy::after { content: ""; position: absolute; inset: min(0px, calc(50% - 21px)) min(-12%, calc(50% - 21px)); }
+.winda .guzik-windy canvas + canvas, .winda .wcisniety canvas:first-child { visibility: hidden; }
+.winda .wcisniety canvas + canvas { visibility: visible; }
+.winda .guzik-windy span { position: absolute; left: 0; right: 0; text-align: center; color: var(--krem); font-size: calc(var(--j) * var(--pismo, 18)); font-weight: 700; line-height: 1; white-space: nowrap; text-shadow: 0 1px #170e09; }
+.winda .guzik-windy.g span { bottom: calc(var(--j) * 4.4); } .winda .guzik-windy.d span { top: calc(var(--j) * 2.9); }
+.winda .guzik-windy[aria-disabled="true"] span { color: #c99a60; }
+.winda .guzik-windy:is(:hover, .wcisniety) span, .winda[data-swieci="g"] .g span, .winda[data-swieci="d"] .d span { color: #f7d65f; }
+.winda .guzik-windy:focus-visible { z-index: 1; outline: 3px solid var(--papier); outline-offset: 0; box-shadow: 0 0 0 5px var(--noc); }
 @media print { .winda { display: none !important; } }
 .salon #wierzba { background: var(--noc); overflow: clip; }
 .salon #wierzba.tu { transition: none; }

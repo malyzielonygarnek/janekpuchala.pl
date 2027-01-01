@@ -172,6 +172,14 @@
   }
   const ZIEL = ['#4d7a3e', '#5f8d47', '#3c6738', '#77a254'];
   function doniczka(hex, x, y, z, r, h) { wal('kolor', hex, x, y, y + h, z, r * .78, r, 10); wal('kolor', '#2a1b12', x, y + h - .012, y + h + .002, z, r * .9, r * .9, 10); }
+  function aloes(x, y, z, sk, n, ziarno) {
+    const r = losuj(ziarno);
+    for (let i = 0; i < n; i++) {
+      const t = i / (n - 1), a = i * 2.4 + r() * .3, nach = -1.35 + t * 1.0, dl = sk * (.42 + .2 * Math.sin(t * PI) + r() * .06), sz = sk * .125, p = [x + Math.sin(a) * .012, y, z + Math.cos(a) * .012], m = M(p[0], p[1], p[2], a, nach), K = [[0, 1], [.35, .8], [.7, .42], [1, 0]], w = [];
+      for (let j = 0; j < 3; j++) { const A = K[j], B = K[j + 1], q = function (k, s) { return [s * k[1] * sz / 2, k[1] * sz * (s ? .3 : 0) + dl * .16 * k[0] * k[0], k[0] * dl]; }, d = function (k) { return [0, q(k, 0)[1] - k[1] * sz * .35, k[0] * dl]; }; [-1, 1].forEach(function (s) { w.push(...q(A, 0), ...q(A, s), ...q(B, s), ...q(A, 0), ...q(B, s), ...q(B, 0), ...d(A), ...q(A, s), ...q(B, s), ...d(A), ...q(B, s), ...d(B)); if (j) dodaj('kolor', new T.BoxGeometry(.006, .006, .006), '#ecd2a2', m.clone().multiply(M(...q(A, s)))); }); }
+      const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(w, 3)); g.computeVertexNormals(); dodaj('lisc', g, ['#6f9a6a', '#4f7f5a', '#86ac78'][i % 3], m);
+    }
+  }
   function zamia(x, y, z, sk, n, ziarno) {
     const r = losuj(ziarno);
     for (let i = 0; i < n; i++) {
@@ -384,7 +392,7 @@
     przesun = 0; Object.keys(KARTKI).forEach(function (n) { const k = KARTKI[n]; dodaj('foto:' + n, new T.PlaneGeometry(KARTKA, KARTKA), k.kolor, mKartki(n), { grupa: 'szyba' }); }); dodaj('kolor', new T.PlaneGeometry(.076, .076), '#d8487a', M(2.88, 1.19, .0215, 0, 0, .01), { grupa: 'szyba' });
     const P = .885; przesun = OX;
     [['#c9a070', 1.02, .13, .075, .12], ['#b85c34', 1.24, .12, .06, .1], ['#e9ddc4', 1.47, .13, .08, .13], ['#7d3f63', 1.74, .12, .062, .1], ['#a87a44', 1.97, .13, .075, .12], ['#dcd2bb', 2.24, .12, .07, .11]].forEach(function (d) { doniczka(d[0], d[1], P, d[2], d[3], d[4]); });
-    rosnie = 'parapet'; sansewieria(1.02, P + .11, .13, .5, 9, 3); sercowe(1.24, P + .1, .12, .36, 9, 4); zamia(1.47, P + .12, .13, .52, 6, 5); sercowe(1.74, P + .1, .12, .44, 10, 6); sansewieria(1.97, P + .11, .13, .46, 8, 7); sercowe(2.24, P + .1, .12, .4, 9, 8); rosnie = '';
+    rosnie = 'parapet'; sansewieria(1.02, P + .11, .13, .5, 9, 3); sercowe(1.24, P + .1, .12, .36, 9, 4); zamia(1.47, P + .12, .13, .52, 6, 5); sercowe(1.74, P + .1, .12, .44, 10, 6); sansewieria(1.97, P + .11, .13, .46, 8, 7); sercowe(2.24, P + .1, .12, .4, 9, 8); rosnie = ''; doniczka('#a03d1b', 2.105, P, .175, .046, .075); rosnie = 'parapet'; aloes(2.105, P + .068, .175, .24, 15, 3); rosnie = '';
     kaczka(2.40, P, .12, 1.9, 2, { grupa: 'patrzy', jas: 1.7 }); [-1, 1].forEach(function (b) { dodaj('kolor', new T.IcosahedronGeometry(.0034, 1), '#161f19', M(2.40, P, .12, 1.9, 0, 0, 2).multiply(M(b * .0155, .0635, .0235)), { grupa: 'patrzy' }); });
     if (window.Pora && window.Pora.snieg) {
       const cz = function (geo, hex, py, pz, sy) { dodaj('kolor', geo, hex, M(2.40, P, .12, 1.9, 0, 0, 2).multiply(M(0, .07, .011, 0, -.24)).multiply(M(0, py, pz, 0, 0, 0, 1, sy, 1)), { grupa: 'patrzy', jas: 1.3 }); };

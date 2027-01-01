@@ -116,34 +116,42 @@
     if (f === ktos.dokad && !ktos.etap) obudz(); return 240;
   }
   let kiedyZacheta = 0, kiedyRuch = 0;
-  const MOSIADZ = '#28180f #3f2912 #5b3e15 #785418 #93691d #ad8126 #c59632 #d9aa38 #e7bf48 #f3d162 #fae496 #fdf6e2'.split(' '), BAKELIT = '#0a0706 #170e09 #241710 #35231a #4c3529 #6e5443 #a18a75 #e2d3bb'.split(' '), ZAR = '#170e09 #341a0a #5c300f #8a4c16 #bd7623 #e8a93c'.split(' ');
+  const BRAZ = '#0c110e #170e09 #28180f #3c2415 #55321b #734624 #935f31 #b17d45 #c99a60 #dcb67e'.split(' '), SNIEDZ = '#161f19 #21322a #2c4636 #3d5e48'.split(' '), BAKELIT = '#0a0706 #170e09 #241710 #35231a #4c3529 #6e5443 #a18a75 #e2d3bb'.split(' ');
   function odbitka(w, h, jaki) {
     const c = plotno(w, h), g = pedzel(c), im = g.createImageData(w, h); for (let y = 0, n = 0; y < h; y++) for (let x = 0; x < w; x++, n += 4) { const q = jaki(x, y); if (!q) continue; const i = Math.floor(q[1]), k = parseInt(q[0][miedzy(i + (raster(x, y, q[1] - i) ? 1 : 0), 0, q[0].length - 1)].slice(1), 16); im.data[n] = k >> 16; im.data[n + 1] = k >> 8 & 255; im.data[n + 2] = k & 255; im.data[n + 3] = 255; } g.putImageData(im, 0, 0); return c;
   }
-  function blacha(w, h, q, G) {
-    const S = Array.from({ length: 4096 }, ziarno(77)), gl = t => t * t * (3 - 2 * t), szum = (x, y) => { const X = Math.floor(x), Y = Math.floor(y), a = gl(x - X), b = gl(y - Y), k = (i, j) => S[(X + i) * 57 + (Y + j) * 131 & 4095]; return (k(0, 0) * (1 - a) + k(1, 0) * a) * (1 - b) + (k(0, 1) * (1 - a) + k(1, 1) * a) * b; };
-    const V = new Float32Array(w * h).fill(-1), M = new Uint8Array(w * h), H = h / q, L = G.guziki, [ox, oy, ow, oh] = G.okno, swiatlo = (x, y, d) => (-x * .6 - y * .8) / (d || 1);
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const X = (x + .5) / q, Y = (y + .5) / q, dx = Math.max(7 - X, X - 93, 0), dy = Math.max(7 - Y, Y - H + 7, 0), rog = Math.hypot(dx, dy), e = dx && dy ? 7 - rog : Math.min(X, 100 - X, Y, H - Y), i = y * w + x; if (e <= 0) continue; let v = 5.6 + 1.1 * (.5 - Y / H) + (szum(X * .6, Y * .03) - .5) * 1.7 + (szum(X / 15 + 9, Y / 15) - .5) * 3.2;
-      const pat = Math.max(0, 1 - (e - 4) / 20); v -= pat * pat * (1.3 + 4.4 * szum(X / 7, Y / 7 + 40));
-      L.forEach(gy => { const d = Math.hypot(X - 50, Y - gy) - G.r - 4; if (d > 0) v += Math.max(0, 1 - d / 15) * (1.4 + 1.8 * szum(X / 5 + 20, Y / 5)); if (d > 0 && d < Math.max(1.6, 1.3 / q)) v = 2; });
-      if (e < 4.2) v = (dx && dy ? swiatlo(X < 50 ? -dx : dx, Y < H / 2 ? -dy : dy, rog) > 0 : Math.min(X, Y) < Math.min(100 - X, H - Y)) ? 9.4 : 3; M[i] = 1; if (e < 2) { v = 0; M[i] = 0; }
-      const wo = Math.max(ox - X, X - ox - ow, oy - Y, Y - oy - oh); if (wo < 0) { v = 0; M[i] = 0; } else if (wo < 1.7) v = X > ox + ow || Y > oy + oh ? 10 : 2.4;
-      L.forEach(gy => { const a = X - 50, b = Y - gy, d = Math.hypot(a, b) - G.r; if (d < 0) { v = .6; M[i] = 0; } else if (d < 4) v = 6.2 + 4.6 * swiatlo(a, b, d + G.r) * (d < 1.4 ? -1 : 1); });
-      G.sruby.forEach(([sx, sy, kat]) => { const a = X - sx, b = Y - sy, d = Math.hypot(a, b), s = a * Math.sin(kat) - b * Math.cos(kat); if (d < 9.5 && d > 6.6) v -= 1.6; if (d < 6.6) v = d > 5.4 ? 1.2 : Math.abs(s) < 1.1 ? .4 : s > 0 && s < 2.4 ? 9.6 : 6.8 + 3 * swiatlo(a, b, 6.6); });
-      V[i] = v;
-    }
-    const r = ziarno(12); for (let n = 0; n < 26; n++) { let X = r() * w, Y = r() * h; const kat = n % 3 ? (r() - .5) * .9 : 1.2 + r() * .7, dl = (5 + r() * 15) * q, moc = r() < .6 ? 2.3 : -1.9; for (let k = 0; k < dl; k++) { const i = Math.floor(Y) * w + Math.floor(X); if (X >= 0 && X < w && Y >= 0 && Y < h && M[i] && V[i] > 3.2) V[i] += moc * (1 - k / dl * .6); X += Math.cos(kat); Y += Math.sin(kat); } }
-    return [[0, .84], [L[0], .84], [L[1], .84], [0, .4], [L[0], .4], [L[1], .4]].map(([gy, moc]) => odbitka(w, h, (x, y) => { const i = y * w + x; if (V[i] < 0) return null; const d = gy ? Math.hypot((x + .5) / q - 50, (y + .5) / q - gy) - G.r : 99; return [MOSIADZ, V[i] * moc + (M[i] && d < 38 ? Math.pow(1 - Math.max(0, d) / 38, 1.6) * 4.6 : 0)]; }));
+  const S = Array.from({ length: 4096 }, ziarno(77)), gl = t => t * t * (3 - 2 * t);
+  const szum = (x, y) => { const X = Math.floor(x), Y = Math.floor(y), a = gl(x - X), b = gl(y - Y), k = (i, j) => S[(X + i) * 57 + (Y + j) * 131 & 4095]; return (k(0, 0) * (1 - a) + k(1, 0) * a) * (1 - b) + (k(0, 1) * (1 - a) + k(1, 1) * a) * b; };
+  const swiatlo = (x, y, d) => (-x * .6 - y * .8) / (d || 1);
+  function plyta(w, h, q, jest, farba) {
+    return odbitka(w, h, (x, y) => { const X = (x + .5) / q, Y = (y + .5) / q; if (!jest(X, Y)) return null; const o = 1.3 / q, b = 3.4 / q, na = (a, c) => X + a > 0 && X + a < 100 && Y + c > 0 && Y + c < h / q && jest(X + a, Y + c);
+      const k = !na(-o, 0) || !na(o, 0) || !na(0, -o) || !na(0, o) ? -1 : !na(-b, 0) || !na(0, -b) ? 2 : !na(b, 0) || !na(0, b) ? 1 : 0; return farba(X, Y, k); });
   }
-  function bakelit(D, pali) {
-    return odbitka(D, D, (x, y) => { const a = (x + .5) / D * 2 - 1, b = (y + .5) / D * 2 - 1, r = Math.hypot(a, b); if (r > 1) return null; const s = (-a * .6 - b * .8) / (r || 1), n = Math.max(0, s * r * .75 + Math.sqrt(1 - r * r * .8) * .66); return [pali && r < .8 ? ZAR : BAKELIT, r > .92 ? .2 : pali && r < .8 ? .5 + 4.1 * Math.pow(1 - r / .8, .8) : r > .72 && r < .85 && s > .8 ? 6 : .2 + 3.6 * n * n]; });
+  const wOknie = (X, Y, [ox, oy, ow, oh]) => Math.max(ox - X, X - ox - ow, oy - Y, Y - oy - oh);
+  function odlew(w, h, q, G) {
+    const H = h / q, jest = (X, Y) => Math.abs(X - 50) < (Y < 7 ? 24 : Y < 14 ? 36 : 50), sr = (G.srodki[0] + G.srodki[1]) / 2, [ox, , ow] = G.okno;
+    return plyta(w, h, q, jest, (X, Y, kant) => {
+      if (kant < 0) return [BRAZ, 0]; let v = 4.2 + .9 * (.5 - Y / H) + (szum(X / 9, Y / 9) - .5) * 1.9 + (szum(X * .7, Y * .7) - .5) * .9; if (kant) return [BRAZ, kant === 2 ? 8.4 : 2];
+      const wo = wOknie(X, Y, G.okno); if (wo < 0) return [BRAZ, 0]; const gora = Math.max(ox - X, G.okno[1] - Y) > Math.max(X - ox - ow, Y - G.okno[1] - G.okno[3]); if (wo < 2) return [BRAZ, gora ? 1.2 : 8.6]; if (wo < 5.2) return [BRAZ, gora ? 7.4 : 2.6];
+      if (Y < G.okno[1] - 6 && Y > 3) { const a = Math.atan2(X - 50, G.okno[1] + 6 - Y), n = a / .27, d = Math.abs(n - Math.round(n)); if (Math.abs(X - 50) < (Y < 15 ? 32 : 43)) v = d < .2 ? 8 : d > .42 ? 2 : 4.6; }
+      const pas = Math.min(X - 6, 94 - X); if (Y > 20 && Y < H - 10 && pas > -1.6 && pas < 1.6) v = pas < 0 === X < 50 ? 2 : 7.2; if (Y > H - 12 && Y < H - 8.8 && pas > 0) v = Y < H - 10.4 ? 2 : 7.2;
+      for (const gy of G.srodki) { const a = X - 50, b = Y - gy, d = Math.hypot(a, b) - G.r, s = swiatlo(a, b, d + G.r); if (d < 1) return [BRAZ, 0]; if (d < 6) { const z = Math.round(Math.atan2(b, a) * 14 / Math.PI * 1.15) & 1; return [BRAZ, d < 2.4 ? 3 - 2 * s : 5.4 + 2.6 * s + (z ? 1 : -1.6)]; } if (d < 8) v = 2; }
+      if (Math.abs(Y - sr) < 1.6 && Math.abs(X - 50) < 33) v = Math.abs(X - 50) < 4 ? 8.4 : Y < sr ? 1.6 : 7.4; if (Math.abs(X - 50) + Math.abs(Y - sr) < 4.6) v = X + Y < 50 + sr ? 8.6 : 6;
+      const brud = szum(X / 6 + 30, Y / 6 + 8) + (Math.min(X, 100 - X) < 14 ? .16 : -.25); if (brud > .84 && v < 5) return [SNIEDZ, 1.2 + (brud - .84) * 9];
+      return [BRAZ, v];
+    });
+  }
+  function galka(w, h, q, G, i, stan) {
+    const [x0, y0] = G.guziki[i], gy = G.srodki[i], w2 = stan === 'wcisniety';
+    return odbitka(w, h, (x, y) => { const a = (x + .5) / q + x0 - 50, b = (y + .5) / q + y0 - gy - (w2 ? 1.5 : 0), r = Math.hypot(a, b) / (G.r - (w2 ? 1.5 : 0)), s = swiatlo(a, b, r * G.r); if (r > 1) return null;
+      if (r > .93) return [BAKELIT, .2]; if (r > .66) return [BAKELIT, w2 ? .5 + .6 * s : 1.5 + (s > .5 ? 2.6 * s : .6 * s)]; if (r > .58) return [BAKELIT, 0]; const n = Math.max(0, s * r * .95 + .5); return [BAKELIT, w2 ? .6 + .7 * n : n > 1 ? 5.6 : .6 + 3.6 * n * n]; });
   }
   let kas = null, dok = null, trzyma = null;
   const [WINDA, WYZEJ, NIZEJ, NAPIETRZE, PARTER] = (sala.dataset.winda || 'winda|piętro wyżej|piętro niżej|piętro|parter').split('|');
+  const NAPISY = (sala.dataset.windaNapisy || 'w górę|w dół').split('|');
   function zbudujKasete() {
     const d = document.createElement('div'); d.className = 'winda'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', WINDA);
-    d.innerHTML = '<canvas class="beben" aria-hidden="true"></canvas>' + ['g', 'd'].map(k => '<button type="button" class="guzik-windy ' + k + '"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M8.6 1.6h6.8v10.6h6.4L12 24.6 2.2 12.2h6.4z"/></svg></button>').join('') + '<span class="tylko-czytnik" role="status"></span>';
+    d.innerHTML = '<canvas class="beben" aria-hidden="true"></canvas>' + ['g', 'd'].map((k, i) => '<button type="button" class="guzik-windy ' + k + '"><span aria-hidden="true">' + NAPISY[i] + '</span></button>').join('') + '<span class="tylko-czytnik" role="status"></span>';
     const [g, n] = d.querySelectorAll('button'); g.setAttribute('aria-label', WYZEJ); n.setAttribute('aria-label', NIZEJ); kas = { el: d, beben: d.querySelector('.beben'), pasek: null, guziki: [g, n], stan: d.querySelector('[role=status]'), n: -1, sw: '-', koniec: '-' };
     [[g, -1], [n, 1]].forEach(([b, k]) => {
       b.addEventListener('pointerdown', e => { if (e.button) return; if (e.pointerType === 'mouse') b.setPointerCapture(e.pointerId); wcisnij(k, b, e); });
@@ -175,15 +183,16 @@
     const q = trzyma; if (!q) return; trzyma = null; clearTimeout(q.czas); setTimeout(() => { if (!trzyma || trzyma.b !== q.b) q.b.classList.remove('wcisniety'); }, 110); if (q.jazda) { dok = q.k > 0 ? Math.ceil((dok === null ? cel : dok) - .05) : Math.floor((dok === null ? cel : dok) + .05); N.doPietra(PIETER - dok); } else if (q.palec && !nic) pietro(q.k);
   }
   function kasetaNa(w) {
-    if (!kas) return; const n = Math.round(w * 4) / 4, sw = zacheta && mruga ? '' : N.postep > .999 || (jedzie || f !== cel) && kier < 0 && N.postep > 0 ? 'g' : 'd', k = N.postep < .001 ? 0 : N.postep > .999 ? 1 : ''; if (n !== kas.n) { kas.n = n; obrocBeben(n); }
+    if (!kas) return; const n = Math.round(w * 4) / 4, sw = zacheta ? mruga ? '' : 'd' : jedzie || f !== cel ? kier < 0 ? 'g' : 'd' : '', k = N.postep < .001 ? 0 : N.postep > .999 ? 1 : ''; if (n !== kas.n) { kas.n = n; obrocBeben(n); }
     if (sw !== kas.sw) { kas.sw = sw; kas.el.dataset.swieci = sw; } if (k !== kas.koniec) { kas.koniec = k; kas.guziki.forEach((b, i) => b.setAttribute('aria-disabled', i === k)); } if (uzyta && f === cel && !jedzie) { const s = w === PIETER ? PARTER : NAPIETRZE + ' ' + (PIETER - w); if (kas.stan.textContent !== s) kas.stan.textContent = s; }
   }
   function uloz(U1, M) {
     U = U1; K = U.klatka; if (!K) { if (kas) kas.el.remove(); return; } if (!kas) zbudujKasete(); if (!kas.el.parentNode) M.naSzybie.append(kas.el); const X = U.px, dpr = devicePixelRatio || 1, c = Math.max(1, Math.round(1.2 * dpr)) / dpr, w = Math.round(miedzy(U.pion ? 16.7 * X : 23 * X, 50, U.pion ? 84 : 108) / c), q = w / 100, j = q * c;
-    const G = U.pion ? { r: 35, okno: [13, 27, 74, 47], guziki: [119, 206], sruby: [[50, 13.5, .5], [50, 260.5, 2.1]], H: 274 } : { r: 27, okno: [18, 28, 64, 45], guziki: [111, 180], sruby: [[50, 14, .5], [50, 229, 2.1]], H: 243 }, h = Math.round(G.H * q), e = kas.el, st = (n, o) => Object.assign(n.style, o), P = v => Math.round(v * dpr) / dpr + 'px';
-    e.querySelectorAll('canvas:not(.beben)').forEach(n => n.remove()); e.prepend(...blacha(w, h, q, G)); st(e, { width: w * c + 'px', height: h * c + 'px', left: P(U.pion ? innerWidth - w * c - 2 : Math.min(innerWidth - w * c - 8, Math.round(U.glowna.b) * X + (33 * X - w * c) / 2)), top: P(U.pion ? innerHeight - h * c - 66 : miedzy(innerHeight * .5 - h * c * .42, 112, innerHeight - h * c - 84)) });
+    const G = U.pion ? { H: 274, okno: [15, 27, 70, 40], r: 25, guziki: [[9, 73, 82, 94], [9, 171, 82, 94]], srodki: [106, 232] } : { H: 262, okno: [18, 32, 64, 42], r: 24, guziki: [[13, 82, 74, 79], [13, 165, 74, 79]], srodki: [109, 217] }, h = Math.round(G.H * q), e = kas.el, st = (n, o) => Object.assign(n.style, o), P = v => Math.round(v * dpr) / dpr + 'px';
+    e.querySelectorAll('canvas:not(.beben)').forEach(n => n.remove()); const o = odlew(w, h, q, G); e.prepend(o); e.style.setProperty('--ksztalt', 'url(' + o.toDataURL() + ')'); e.style.setProperty('--j', j + 'px'); e.style.setProperty('--pismo', U.pion ? 23 : 18); st(e, { width: w * c + 'px', height: h * c + 'px', left: P(U.pion ? innerWidth - w * c - 2 : Math.min(innerWidth - w * c - 8, Math.round(U.glowna.b) * X + (33 * X - w * c) / 2)), top: P(U.pion ? innerHeight - h * c - 66 : miedzy(innerHeight * .5 - h * c * .42, 112, innerHeight - h * c - 84)) });
     const [ox, oy, ow, oh] = G.okno, m = 3, b = kas.beben; b.width = Math.round((ow - 2 * m) * j * dpr); b.height = Math.round((oh - 2 * m) * j * dpr); st(b, { left: P((ox + m) * j), top: P((oy + m) * j), width: b.width / dpr + 'px', height: b.height / dpr + 'px' }); nawinTasme(); document.fonts.ready.then(() => { if (!kas) return; nawinTasme(); obrocBeben(Math.max(0, kas.n)); });
-    const D = Math.round(2 * G.r * q); kas.guziki.forEach((b, i) => { b.prepend(bakelit(D, false), bakelit(D, true)); st(b, { width: D * c + 'px', height: D * c + 'px', left: P(50 * j - D * c / 2), top: P(G.guziki[i] * j - D * c / 2) }); }); kas.n = -1; krok(teraz());
+    kas.guziki.forEach((b, i) => { const [x, y, sz, wy] = G.guziki[i], gw = Math.round(sz * q), gh = Math.round(wy * q); b.prepend(galka(gw, gh, q, G, i, ''), galka(gw, gh, q, G, i, 'wcisniety')); st(b, { width: gw * c + 'px', height: gh * c + 'px', left: P(Math.round(x * q) * c), top: P(Math.round(y * q) * c) }); });
+    kas.n = -1; krok(teraz());
   }
   function wylacz() { pusc(true); clearTimeout(zegar); zegar = 0; N.ktos.kiedy = 0; U = K = kas = null; }
   const blokowa = sala.querySelector('.z-blokiem'), lista = sala.querySelector('.szyba'), naKlatce = e => { if (!K || !tu() || e.target.closest('a, button, .winda')) return null; const x = (e.clientX - (+blokowa.dataset.dx || 0)) / U.px, y = e.clientY / U.px + N.s, pod = podloga(v()); if (y > U.wejscie.y ? y < U.grunt && Math.abs(x - K.sr) < 17 : y > K.gora && x >= K.x && x < K.x + K.w) return { j: miedzy(Math.floor((y - strop(0)) / U.pietro), 0, PIETER), kabina: y > pod - KAB && y < pod }; return null; };
