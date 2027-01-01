@@ -204,12 +204,12 @@
       lisc('lisc', ZIEL[i % 4], q[0], q[1], q[2], a, .35 + r() * .5, .2 * sk, .17 * sk, .12);
     }
   }
-  function pnacze(x, y, z, dl, kx, kz, ziarno) {
+  function pnacze(x, y, z, dl, kx, kz, ziarno, barwy) {
     const r = losuj(ziarno); let p = [x, y, z];
     for (let i = 1; i <= Math.ceil(dl / .09); i++) {
       const q = [x + kx * (i * .02 + r() * .03), y - i * .09, z + kz * i * .02 + (r() - .5) * .05];
       pret('kolor', '#5d7b40', p, q, .004);
-      lisc('lisc', ZIEL[i % 4], q[0], q[1], q[2], r() * 6.28, .7 + r() * .5, .1, .085, .15); p = q;
+      lisc('lisc', (barwy || ZIEL)[i % 4], q[0], q[1], q[2], r() * 6.28, .7 + r() * .5, .1, .085, .15); p = q;
     }
   }
   const GB = { grupa: 'bukiet' }, w3 = function (x, y, z) { return new T.Vector3(x, y, z); }, GORA = w3(0, 1, 0);
@@ -578,6 +578,14 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
       n([s * .32, .63, .24], [s * .3, 0, .3]); n([s * .32, .63, -.18], [s * .3, 0, -.36]);
     });
   }
+  function saturn(x, y0, z) {
+    const B = '#fdf6e2', C = '#161f19', S = '#918b7d', w = function (k, a, b, r0, r1) { wal('kolor', k, x, y0 + a, y0 + b, z, r0, r1 || r0, 12); };
+    const pola = function (a, b, r, ile, ob) { for (let i = 0; i < ile; i++) dodaj('kolor', new T.CylinderGeometry(r, r, b - a, 4, 1, true, ob + i * 2 * PI / ile, PI / ile), C, M(x, y0 + (a + b) / 2, z)); };
+    pud('kolor', C, x - .085, x + .085, y0, y0 + .012, z - .085, z + .085); [[0, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (d) { wal('kolor', S, x + d[0] * .026, y0 + .012, y0 + .05, z + d[1] * .026, .017, .008, 7); });
+    w(B, .05, .3, .05); pola(.055, .105, .0508, 4, PI / 4); pola(.19, .24, .0508, 4, 0); w(C, .3, .318, .0505); w(B, .318, .46, .05); w(C, .46, .474, .0505); w(B, .474, .515, .05, .034); w(B, .515, .6, .034); pola(.52, .555, .0348, 4, PI / 4); w(C, .6, .61, .0345); w(B, .61, .648, .034, .02); w(S, .648, .69, .02); w(B, .69, .712, .02, .006); w(C, .712, .765, .0045);
+    for (let i = 0; i < 4; i++) { const k = i * PI / 2 + PI / 4; dodaj('kolor', new T.BoxGeometry(.034, .05, .006), i % 2 ? B : S, M(x + Math.cos(k) * .062, y0 + .07, z - Math.sin(k) * .062, k)); }
+    [.36, .385, .41].forEach(function (h) { pud('kolor', '#a03d1b', x - .0525, x - .05, y0 + h, y0 + h + .016, z - .009, z + .009); });
+  }
   function regal() {
     const r = REGAL, C = '#3a2114', C2 = '#2b170e';
     pud('ciemne', '#ffffff', r.x0 + .39, W, 0, r.wys, r.z0, r.z1, { uv: .8 });
@@ -591,7 +599,10 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
     let z = r.z0 + .06;
     while (z < r.z1 - .3) { const g = .018 + q() * .03, h = .2 + q() * .16; if (q() < .07) { z += .05; continue; } pud('kolor', K[Math.floor(q() * K.length)], r.x0 + .1 + q() * .03, W - .02, r.gora + .03, r.gora + .03 + h, z, z + g); z += g + .002; }
     kaczka(r.x0 + .12, r.gora + .03, r.z1 - .16, -PI / 2, 1.6); kaczka(r.x0 + .15, r.gora + .03, r.z1 - .26, -PI / 2 + .5, 1.2);
-    pud('kolor', '#28180f', 4.02, 4.34, r.wys, r.wys + .3, 3.5, 3.84); pud('kolor', '#577a4e', 4.06, 4.33, r.wys + .3, r.wys + .5, 3.52, 3.8); pud('kolor', '#d9aa38', 4.1, 4.32, r.wys + .5, r.wys + .62, 3.56, 3.78);
+    saturn(4.13, r.wys, 4.76);
+    doniczka('#fdf6e2', 4.1, r.wys, 3.54, .1, .17); for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) dodaj('kolor', new T.CylinderGeometry(.103, .103, .03, 2, 1, true, (i + j % 2 / 2) * PI / 3, PI / 6), '#161f19', M(4.1, r.wys + .03 + j * .036, 3.54));
+    const SR = ['#3d5e48', '#8fa88a', '#577a4e', '#a9bca0']; rosnie = 'regal'; sercowe(4.1, r.wys + .15, 3.54, .2, 11, 51);
+    rosnie = 'pnacze'; [[4.02, 1.05, .2, 52], [4.1, .62, -.3, 53], [4.19, 1.3, .1, 54], [4.29, .8, -.2, 55]].forEach(function (v) { pnacze(v[0], r.wys + .03, r.z0 - .035, v[1], v[2], -.06, v[3], SR); pret('kolor', '#5d7b40', [4.1, r.wys + .15, 3.54], [v[0], r.wys + .03, r.z0 - .035], .004); }); rosnie = '';
     doniczka('#fdf6e2', 4.14, r.wys, 4.12, .1, .15); doniczka('#e58a9d', 4.15, r.wys, 4.42, .08, .13); rosnie = 'regal'; sercowe(4.14, r.wys + .14, 4.12, .4, 12, 41); sercowe(4.15, r.wys + .12, 4.42, .34, 10, 42);
     rosnie = 'pnacze'; pnacze(3.99, r.wys + .02, 4.18, .55, -1, .4, 43);        pnacze(4.0, r.wys + .02, 3.98, .42, -1, -.6, 44); pnacze(3.98, r.wys + .02, 4.7, .5, -1, .5, 45); rosnie = '';
     const slowo = nazwaSali('teksty', 'teksty'), G = 420, SZ = .315, KROK = .345, PAS = .17;
