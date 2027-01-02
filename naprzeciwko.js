@@ -88,7 +88,7 @@ window.Naprzeciwko = (function () {
     '....kk.kkkkbppbbppb',
     '....kk.kk.Dbppbbppb',
     '...kkkDkkkkDbbbppbb') },
-    marcysia: { imie: 'Marcysia', ogon: ['d', 'b'], powieka: 'd', siedzi: obrazek(
+    marcysia: { imie: 'Marcysia', lustro: true, ogon: ['d', 'b'], powieka: 'd', siedzi: obrazek(
     '....d........d',
     '....de......ed',
     '....dee....eed',
@@ -115,7 +115,7 @@ window.Naprzeciwko = (function () {
     '...fffdfffddbddbddb') } };
   const KTORY = (() => {
     const z = (location.search.match(/[?&]kot=(kulka|marcysia)\b/) || [])[1]; if (z) return KOTY[z];
-    let k; try { k = localStorage.getItem('kot') === 'kulka' ? 'marcysia' : 'kulka'; localStorage.setItem('kot', k); } catch (e) { k = Math.random() < .5 ? 'kulka' : 'marcysia'; } return KOTY[k];
+    return KOTY.kulka;
   })();
   const ramiarz = obrazek(
     '...bbbbb....',
@@ -268,7 +268,7 @@ window.Naprzeciwko = (function () {
     gasnie(g, s) { if (!s.jest) { ZWYKLE.ciemne(g, { r: 0 }); return; } pokoj(g, ['j', 'h', 'g', 'f'], 12, 4); p(g, 'b', 12, 0, 1, 3); p(g, 'q', 8, 3, 9, 3); p(g, 'k', 9, 6, 7, 1); p(g, 'd', 23, 7, 11, 9); p(g, 'x', 24, 8, 9, 7); p(g, '4', 24, 12, 9, 3); p(g, 'd', 20, 23, 17, 9); p(g, 'c', 20, 27, 17, 1); p(g, '3', 5, 20, 1, 12); p(g, '3', 3, 21, 5, 2); p(g, '4', 2, 24, 7, 2); },
     akwarium(g, s) { p(g, '0', 0, 0, 40, 32); blask(g, 20, 17, 26, ['F', 'x', 'w', '#0d1420']); p(g, 'b', 6, 8, 28, 2); p(g, 'x', 7, 10, 26, 14); p(g, 'y', 7, 10, 26, 3); p(g, 'F', 7, 10, 26, 1); p(g, 's', 7, 22, 26, 2); [[10, 15, 1, 7], [11, 17, 1, 5], [28, 13, 1, 9], [27, 16, 1, 6], [30, 18, 1, 4]].forEach(l => p(g, '6', ...l)); const x = 13 + (s.ryba || 0); p(g, 'q', x, 15, 3, 2); p(g, 'r', x + 3, 14, 1, 1); p(g, 'r', x + 3, 17, 1, 1); p(g, 'u', 24 - (s.ryba >> 1 || 0), 19, 2, 1); p(g, 'b', 5, 24, 30, 2); p(g, '0', 7, 26, 26, 6); },
     choinka(g, s) { pokoj(g, ['h', 'g', 'f', 'e'], 15, 12); p(g, 'd', 27, 6, 9, 8); p(g, 'x', 28, 7, 7, 6); p(g, 'l', 30, 9, 3, 1); p(g, 'd', 26, 21, 13, 11); p(g, 'c', 26, 26, 13, 1); p(g, 'e', 25, 20, 15, 1); p(g, 'I', 29, 17, 4, 3); p(g, 'l', 31, 17, 1, 3); p(g, '5', 35, 15, 3, 5); for (let i = 0; i < 22; i++) { const w = 1 + (i % 7) + Math.floor(i / 7) * 2; p(g, i % 7 > 4 ? '3' : '4', 15 - w, 6 + i, w * 2 + 1, 1); } p(g, 'd', 14, 28, 3, 4); p(g, 'u', 14, 3, 3, 3); p(g, 'l', 15, 4); [[14, 9], [12, 13], [17, 12], [11, 18], [16, 17], [19, 19], [9, 25], [13, 23], [18, 24], [21, 26], [15, 27]].forEach((q, i) => p(g, (i + (s.lampki || 0)) % 3 === 0 ? 'l' : ['u', 'I', 'F'][i % 3], q[0], q[1])); p(g, 'o', 4, 28, 6, 4); p(g, 'u', 6, 28, 1, 4); p(g, 'x', 20, 29, 5, 3); p(g, 'l', 22, 29, 1, 3); },
-    kot(g, s, KTO) { blask(g, 28, 4, 36, ['j', 'i', 'h', 'g']); p(g, 'b', 19, 0, 2, 32); g.drawImage(KTO.siedzi, 6, 8); const [futro, prega] = KTO.ogon; if (!s.mruga) { const d = s.patrzy || 0; [11, 17].forEach(x => { p(g, KTO.powieka, x + d, 13, 2, 1); p(g, 'u', x + d, 14, 2, 2); }); } else [11, 17].forEach(x => p(g, 'b', x, 15, 2, 1)); if (s.ogon) { p(g, futro, 22, 29, 7, 3); p(g, futro, 28, 26, 2, 4); p(g, prega, 25, 29, 1, 3); p(g, prega, 28, 27, 2, 1); } else { p(g, futro, 22, 29, 10, 3); p(g, futro, 31, 30, 3, 2); [25, 28].forEach(x => p(g, prega, x, 29, 1, 3)); p(g, prega, 31, 30, 1, 2); } p(g, 'p', 34, 26, 5, 6); p(g, 'o', 34, 26, 5, 1); [[36, 19, 1, 7], [34, 20, 2, 3], [37, 18, 2, 3], [35, 16, 2, 3]].forEach(l => p(g, '4', ...l)); p(g, 'I', 35, 15, 2, 2); p(g, 'I', 38, 17, 2, 2); },
+    kot(g, s, KTO) { if (KTO.lustro) { g.translate(40, 0); g.scale(-1, 1); } blask(g, 28, 4, 36, ['j', 'i', 'h', 'g']); p(g, 'b', 19, 0, 2, 32); g.drawImage(KTO.siedzi, 6, 8); const [futro, prega] = KTO.ogon; if (!s.mruga) { const d = (s.patrzy || 0) * (KTO.lustro ? -1 : 1); [11, 17].forEach(x => { p(g, KTO.powieka, x + d, 13, 2, 1); p(g, 'u', x + d, 14, 2, 2); }); } else [11, 17].forEach(x => p(g, 'b', x, 15, 2, 1)); if (s.ogon) { p(g, futro, 22, 29, 7, 3); p(g, futro, 28, 26, 2, 4); p(g, prega, 25, 29, 1, 3); p(g, prega, 28, 27, 2, 1); } else { p(g, futro, 22, 29, 10, 3); p(g, futro, 31, 30, 3, 2); [25, 28].forEach(x => p(g, prega, x, 29, 1, 3)); p(g, prega, 31, 30, 1, 2); } },
   };
   const WASKIE = {
     ciemne(g) { p(g, K.v, 0, 0, 16, 32); for (let y = 0; y < 32; y++) p(g, '#16213d', 11 - (y >> 2), y, 3, 1); },
@@ -311,7 +311,7 @@ window.Naprzeciwko = (function () {
   }
   function zaludnij() {
     const m = przydziel(U, PR.length), r = los(31), B = (NOC.naBalkonach || ['pranie', 'rower', 'kwiaty', 'antena', 'rower', 'kwiaty', 'pranie']).slice(), zajete = o => o.pr || o.kot || o.jasne; let n = 0; U.pora = PORA.nazwa; U.zima = PORA.snieg; U.swieta = PORA.swieta; if (U.swieta) B.unshift('lampki'); U.sa = !!m;
-    U.okna.forEach(o => { o.pr = o.balkon = null; o.kot = o.jasne = false; o.typ = ''; o.s = { r: r(), jest: true }; }); if (m) { m.projekty.forEach((o, i) => { o.pr = PR[i]; PR[i].o = o; }); m.koty.forEach((o, i) => { o.kot = KOTKI[i]; }); }
+    U.okna.forEach(o => { o.pr = o.balkon = null; o.kot = o.jasne = false; o.typ = ''; o.s = { r: r(), jest: true }; }); if (m) { m.projekty.forEach((o, i) => { o.pr = PR[i]; PR[i].o = o; }); if (m.koty.length < 2) m.koty[0].kot = KOTKI[0]; else m.koty.sort((a, b) => a.x - b.x).forEach((o, i) => { o.kot = KOTKI.find(k => !!k.kto.lustro === !i); }); }
     [[U.glowna, PIETRA], [U.boczna, LEWE]].forEach(([sz, plan]) => { if (sz) U.rzedy.forEach((rz, j) => {
       const R = rz.filter(o => o.sz === sz && o.w === OW), miejsce = o => R.length > 1 ? R.indexOf(o) / (R.length - 1) : .5, ile = Math.max(1, R.length - (sz === U.glowna && R.length < 3 && !(j % 2) && R.some(zajete) ? 0 : 1));
       (plan[j] || '').split(' ').filter(Boolean).forEach(t => { const [co, gdzie] = t.split(':'), [a, b] = co.split('/'), W = R.filter(o => !zajete(o)); if (!W.length || R.length - W.length >= ile) return; const g = R.length === 2 && gdzie === '.5' ? j % 2 : gdzie, o = W.reduce((p, q) => Math.abs(miejsce(q) - g) < Math.abs(miejsce(p) - g) ? q : p); o.typ = b && !U.swieta ? b : a; o.jasne = true; });
@@ -755,7 +755,7 @@ window.Naprzeciwko = (function () {
   let bylo = ciemno(); new MutationObserver(() => { if (ciemno() === bylo) return; bylo = ciemno(); if (U) pokaz(); }).observe(H, { attributes: true, attributeFilter: ['class'] });
   spokoj.addEventListener('change', () => { if (tu) { spokojnie(); zapal(); zyj(); } });
   return {
-    plotno: plotno, okno: malujOkno, balkon: balkon, luna: luna, sasiedzi: SAS, ustaw: ustaw, mrugaj: mrugaj, przes: przes, warstwy: () => WAR, stan: () => ({ uklad: U, projekty: PR, maluj: maluj }), kot: () => { const k = U && U.okna.find(o => o.kot === KOTKI[0]); return k ? [k.x + 2, k.y + 2, OW - 4, OH - 4, 12 + (KOT.patrzy || 0)] : null; },
+    plotno: plotno, okno: malujOkno, balkon: balkon, luna: luna, sasiedzi: SAS, ustaw: ustaw, mrugaj: mrugaj, przes: przes, warstwy: () => WAR, stan: () => ({ uklad: U, projekty: PR, maluj: maluj }), kot: () => { const k = U && U.okna.find(o => o.kot === KOTKI[0]); return k ? [k.x + 2, k.y + 2, OW - 4, OH - 4, (KTORY.lustro ? 22 : 12) + (KOT.patrzy || 0)] : null; },
     przewin: (v, o) => { if (U) jedzDo(v * U.zakres, o); }, przewinO: (px, o) => { if (U) jedzDo((jak === 'cel' && klatka ? cel : S) + px, o); }, doPietra: (n, o) => { if (U) jedzDo((1 - n / PIETER) * U.zakres, o); }, get postep() { return dane().postep; }, get pietro() { return dane().pietro; }, get przewijal() { return przewijal; }, odKasety: q => U ? odKasety(q, S) : 0, get s() { return S; }, get uklad() { return U; },
     neon: { ustaw: ustawNeon, mignij: mignijNeon, jasno: tak => { if (NEON.jasny === !!tak) return; NEON.jasny = !!tak; neonOdNowa(); } },
     znak: (n, z) => { ZNAKI[n] = z; if (nazwaZnaku() === n) wybierzZnak(); }, odmaluj: (x, y, w, h) => { if (U) odmaluj(x, y, w, h); }, pokaz: pokaz, ktos: KTOS, tram: TRAM, noc: NOC, pora: PORA, przemaluj: przemaluj, pedzel: { p: p, kolo: kolo, blask: blask, raster: raster, obrazek: obrazek, K: K, spij: spij, spokoj: spokoj },
