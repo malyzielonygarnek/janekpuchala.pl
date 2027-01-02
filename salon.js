@@ -180,36 +180,40 @@
       const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(w, 3)); g.computeVertexNormals(); dodaj('lisc', g, ['#6f9a6a', '#4f7f5a', '#86ac78'][i % 3], m);
     }
   }
-  function zamia(x, y, z, sk, n, ziarno) {
+  function wPudle(q, G, m) { if (G) { q[0] = Math.max(G[0] + m, Math.min(G[1] - m, q[0])); q[2] = Math.max(G[2] + m, Math.min(G[3] - m, q[2])); } return q; }
+  function zamia(x, y, z, sk, n, ziarno, G) {
     const r = losuj(ziarno);
     for (let i = 0; i < n; i++) {
       const a = i / n * 2 * PI + r(), dl = sk * (.75 + r() * .5), wyg = .35 + r() * .5; let p = null;
       for (let j = 0; j <= 9; j++) {
-        const t = j / 9, o = Math.sin(t * PI / 2 * wyg * 1.6) * dl * .62, q = [x + Math.sin(a) * o, y + t * dl * (1 - .25 * t * wyg), z + Math.cos(a) * o];
+        const t = j / 9, o = Math.sin(t * PI / 2 * wyg * 1.6) * dl * .62, q = [x + Math.sin(a) * o, y + t * dl * (1 - .25 * t * wyg), z + Math.cos(a) * o]; wPudle(q, G, (.1 * sk + .02) * Math.min(1, t * 3));
         if (p) pret('kolor', '#5c7a3c', p, q, .006 * sk + .002);
         if (j > 1) for (let s = -1; s < 2; s += 2) lisc('lisc', ZIEL[(i + j) % 4], q[0], q[1], q[2], a + s * 1.15, -.35 + r() * .2, .13 * sk + .03, .055 * sk + .015);
         p = q;
       }
     }
   }
-  function sansewieria(x, y, z, sk, n, ziarno) {
-    const r = losuj(ziarno);
-    for (let i = 0; i < n; i++) { const a = r() * 2 * PI, q = r() * .05 * sk; lisc('lisc', i % 3 ? '#4f7746' : '#9aac5c', x + Math.sin(a) * q, y, z + Math.cos(a) * q, a, -PI / 2 + .1 + r() * .24, sk * (.6 + r() * .5), .055 * sk + .02, .5); }
-  }
-  function sercowe(x, y, z, sk, n, ziarno) {
+  function sansewieria(x, y, z, sk, n, ziarno, G) {
     const r = losuj(ziarno);
     for (let i = 0; i < n; i++) {
-      const a = i * 2.4 + r() * .6, w = sk * (.35 + r() * .75), o = sk * (.12 + r() * .34), q = [x + Math.sin(a) * o, y + w, z + Math.cos(a) * o];
-      pret('kolor', '#587a3f', [x, y, z], q, .004 * sk + .002);
+      const a = r() * 2 * PI, q = r() * .05 * sk, x0 = x + Math.sin(a) * q, z0 = z + Math.cos(a) * q; let k = .1 + r() * .24; const dl = sk * (.6 + r() * .5);
+      if (G) { const c = wPudle([x0 + Math.sin(a) * dl * k, 0, z0 + Math.cos(a) * dl * k], G, .02); k = Math.min(k, Math.max(0, (c[0] - x0) * Math.sin(a) + (c[2] - z0) * Math.cos(a)) / dl); }
+      lisc('lisc', i % 3 ? '#4f7746' : '#9aac5c', x0, y, z0, a, -PI / 2 + k, dl, .055 * sk + .02, .5);
+    }
+  }
+  function sercowe(x, y, z, sk, n, ziarno, G) {
+    const r = losuj(ziarno);
+    for (let i = 0; i < n; i++) {
+      const a = i * 2.4 + r() * .6, w = sk * (.35 + r() * .75), o = sk * (.12 + r() * .34), q = [x + Math.sin(a) * o, y + w, z + Math.cos(a) * o], k = Math.min(.042, .1 * sk) * (.35 + .65 * (i * .618 % 1)), d = [x + Math.sin(a) * k, y - .012, z + Math.cos(a) * k]; wPudle(q, G, .2 * sk);
+      const s = [d[0] + (q[0] - d[0]) * .3, d[1] + w * .58, d[2] + (q[2] - d[2]) * .3]; pret('kolor', '#587a3f', d, s, .004 * sk + .002); pret('kolor', '#587a3f', s, q, .0035 * sk + .002);
       lisc('lisc', ZIEL[i % 4], q[0], q[1], q[2], a, .35 + r() * .5, .2 * sk, .17 * sk, .12);
     }
   }
-  function pnacze(x, y, z, dl, kx, kz, ziarno, barwy) {
-    const r = losuj(ziarno); let p = [x, y, z];
-    for (let i = 1; i <= Math.ceil(dl / .09); i++) {
-      const q = [x + kx * (i * .02 + r() * .03), y - i * .09, z + kz * i * .02 + (r() - .5) * .05];
-      pret('kolor', '#5d7b40', p, q, .004);
-      lisc('lisc', (barwy || ZIEL)[i % 4], q[0], q[1], q[2], r() * 6.28, .7 + r() * .5, .1, .085, .15); p = q;
+  function zwis(P, ziarno, barwy, sz, ry, od, co) {
+    const r = losuj(ziarno), K = new T.CatmullRomCurve3(P.map(function (q) { return new T.Vector3(q[0], q[1], q[2]); }), false, 'centripetal'), N = Math.ceil(K.getLength() / .045); let p = null, nr = 0;
+    for (let i = 0; i <= N; i++) {
+      const q = K.getPointAt(i / N), v = q.toArray(); if (p) pret('kolor', '#5d7b40', p, v, .0036); p = v; if (i % (co || 2) || i / N < (od || 0)) continue;
+      const s = (nr++ % 2 ? 1 : -1) * (.55 + r() * .5), d = sz * (.85 + r() * .4) * (i === N ? .7 : 1), m = M(v[0], v[1], v[2], ry, PI / 2 - .32 - r() * .2).multiply(M(0, 0, 0, s)); dodaj('lisc', listek(d, d * .82, .15), barwy[nr % barwy.length], m);
     }
   }
   const GB = { grupa: 'bukiet' }, w3 = function (x, y, z) { return new T.Vector3(x, y, z); }, GORA = w3(0, 1, 0);
@@ -357,7 +361,7 @@
     return { px: p, lewa: 3.52 + 275 * p, gora: 1.38 + 340 * p, w: 432 * p, h: (t ? 274 : 290) * p, dl: (10.82 * f + 34 + 16 * Math.max(1, Math.round(2 * j * r + .2)) / r / j) * p, pismo: f, wyzej: t ? 7 : 0, krzywo: t ? .0105 : .0192, wisi: [1.5, .8, .3, -.25, .55, 0, -.5, -1.3].slice(0, innerWidth < 340 ? 6 : t ? 7 : 8) };
   })();
   const NIEB = function () { return M(3.2, 1.71, D - .0286, PI - .137, 0, -.038); };
-  const BADYLE = { parapet: .995, stol: .87, stolik: .22, regal: 2.03, pnacze: 1.92, schodek: .69, szafka: .75 };
+  const BADYLE = { parapet: .995, stol: .87, stolik: .22, regal: 2.03, pnacze: 1.9, schodek: .66, szafka: .75 };
   const STOLEK = .2;
   const KARTKI = {
     'k-spacer': { x: 3.352, y: 1.222, krzywo: -.016, kolor: '#f3a08c', plik: 'idz-na-spacer' }, 'k-farmer': { x: 3.446, y: 1.214, krzywo: -.12, kolor: '#b9e0a0', plik: 'think-like-a-farmer' }, 'k-badyle': { x: 3.54, y: 1.218, krzywo: -.05, kolor: '#f3a08c', plik: 'podlej-badyle' },
@@ -393,7 +397,7 @@
     przesun = 0; Object.keys(KARTKI).forEach(function (n) { const k = KARTKI[n]; dodaj('foto:' + n, new T.PlaneGeometry(KARTKA, KARTKA), k.kolor, mKartki(n), { grupa: 'szyba' }); }); dodaj('kolor', new T.PlaneGeometry(.076, .076), '#d8487a', M(2.88, 1.19, .0215, 0, 0, .01), { grupa: 'szyba' });
     const P = .885; przesun = OX;
     [['#c9a070', 1.02, .13, .075, .12], ['#b85c34', 1.24, .12, .06, .1], ['#e9ddc4', 1.47, .13, .08, .13], ['#7d3f63', 1.74, .12, .062, .1], ['#a87a44', 1.97, .13, .075, .12], ['#dcd2bb', 2.24, .12, .07, .11]].forEach(function (d) { doniczka(d[0], d[1], P, d[2], d[3], d[4]); });
-    rosnie = 'parapet'; sansewieria(1.02, P + .11, .13, .5, 9, 3); sercowe(1.24, P + .1, .12, .36, 9, 4); zamia(1.47, P + .12, .13, .52, 6, 5); sercowe(1.74, P + .1, .12, .44, 10, 6); sansewieria(1.97, P + .11, .13, .46, 8, 7); sercowe(2.24, P + .1, .12, .4, 9, 8); rosnie = ''; doniczka('#a03d1b', 2.105, P, .175, .046, .075); rosnie = 'parapet'; aloes(2.105, P + .068, .175, .24, 15, 3); rosnie = '';
+    const SZ = [0, 9, .025, 9]; rosnie = 'parapet'; sansewieria(1.02, P + .11, .13, .5, 9, 3, SZ); sercowe(1.24, P + .1, .12, .36, 9, 4, SZ); zamia(1.47, P + .12, .13, .52, 6, 5, SZ); sercowe(1.74, P + .1, .12, .44, 10, 6, SZ); sansewieria(1.97, P + .11, .13, .46, 8, 7, SZ); sercowe(2.24, P + .1, .12, .4, 9, 8, SZ); rosnie = ''; doniczka('#a03d1b', 2.105, P, .175, .046, .075); rosnie = 'parapet'; aloes(2.105, P + .068, .175, .24, 15, 3); rosnie = '';
     kaczka(2.40, P, .12, 1.9, 2, { grupa: 'patrzy', jas: 1.7 }); [-1, 1].forEach(function (b) { dodaj('kolor', new T.IcosahedronGeometry(.0034, 1), '#161f19', M(2.40, P, .12, 1.9, 0, 0, 2).multiply(M(b * .0155, .0635, .0235)), { grupa: 'patrzy' }); });
     if (window.Pora && window.Pora.snieg) {
       const cz = function (geo, hex, py, pz, sy) { dodaj('kolor', geo, hex, M(2.40, P, .12, 1.9, 0, 0, 2).multiply(M(0, .07, .011, 0, -.24)).multiply(M(0, py, pz, 0, 0, 0, 1, sy, 1)), { grupa: 'patrzy', jas: 1.3 }); };
@@ -515,7 +519,7 @@
     if (document.getElementById('glosnik')) {
     wal('glosnik', '#c8c1b0', GLO[0], REGAL.y, REGAL.y + .17, GLO[2], .06, .06, 14, gl); wal('swiec', '#5fb9cf', GLO[0], REGAL.y + .165, REGAL.y + .176, GLO[2], .056, .056, 14, gl); wal('kolor', '#918b7d', GLO[0], REGAL.y + .174, REGAL.y + .18, GLO[2], .044, .044, 14, gl);
     }
-    doniczka('#3c2415', 4.17, 0, 2.23, .12, .24); rosnie = 'stolik'; zamia(4.17, .22, 2.23, .74, 7, 21); rosnie = '';
+    doniczka('#3c2415', 4.17, 0, 2.23, .12, .24); rosnie = 'stolik'; zamia(4.17, .22, 2.23, .74, 7, 21, [3.9, W - .01, 2.03, 2.41]); rosnie = '';
     regal();
     const dr = { grupa: 'drzwi' }, ram = '#e9dfc7';
     pud('kolor', ram, 3.02, 3.1, 0, 2.1, D - .04, D + .07); pud('kolor', ram, 3.94, 4.02, 0, 2.1, D - .04, D + .07); pud('kolor', ram, 3.02, 4.02, 2.04, 2.12, D - .04, D + .07);
@@ -535,14 +539,26 @@
     [[2.68, .5], [2.83, .46]].forEach(function (k) { dodaj('kolor', poduszka(.09, .03, .25, .014), '#161f19', M(k[0], .02, D + k[1], .18), ko); dodaj('kolor', poduszka(.1, .05, .08, .02), '#24302a', M(k[0] + .01, .045, D + k[1] - .04, .18), ko); });
     pud('szafka', '#ffffff', .97, 2.43, .16, .62, 5.14, 5.52, { uv: .7 }); pud('kolor', '#5a341a', .95, 2.45, .62, .645, 5.12, 5.54);
     pud('kolor', '#2a180d', 1.69, 1.705, .18, .6, 5.13, 5.145); [[1.05, 5.2], [2.35, 5.2], [1.05, 5.46], [2.35, 5.46]].forEach(function (n) { wal('kolor', '#6b3f20', n[0], 0, .17, n[1], .013, .024, 8); });
-    doniczka('#2b569c', 2.35, .645, 5.34, .085, .13); rosnie = 'szafka'; sercowe(2.35, .76, 5.34, .5, 11, 31); rosnie = '';
-    doniczka('#9dbfd6', 1.05, .645, 5.34, .06, .1); rosnie = 'szafka'; sansewieria(1.05, .74, 5.34, .34, 8, 32); rosnie = '';
+    doniczka('#2b569c', 2.35, .645, 5.34, .085, .13); rosnie = 'szafka'; sercowe(2.35, .76, 5.34, .5, 11, 31, [2.19, 2.72, 5.0, 5.59]); rosnie = '';
+    doniczka('#9dbfd6', 1.08, .645, 5.43, .06, .1); rosnie = 'szafka'; sansewieria(1.08, .74, 5.43, .34, 8, 32, [.97, 1.3, 5.2, 5.58]); rosnie = '';
     pud('kolor', '#762814', 1.18, 1.44, .645, .675, 5.24, 5.42); pud('kolor', '#d9aa38', 1.2, 1.43, .675, .7, 5.25, 5.41); pud('kolor', '#2c4636', 1.19, 1.45, .7, .735, 5.24, 5.42);
     kaczka(1.12, .645, 5.19, PI + .4, 1.5);
-    pud('kolor', '#8b2430', 2.44, 2.82, .5, .53, 5.2, 5.5); pud('kolor', '#8b2430', 2.44, 2.82, .24, .265, 5.0, 5.24);
-    [[2.46, 5.02], [2.8, 5.02]].forEach(function (n) { pret('kolor', '#762029', [n[0], .5, 5.24], [n[0], 0, 4.98], .015); pret('kolor', '#762029', [n[0], .5, 5.46], [n[0], 0, 5.52], .015); });
-    doniczka('#161f19', 2.63, .53, 5.35, .1, .16); rosnie = 'schodek'; sercowe(2.63, .68, 5.35, .46, 13, 33); rosnie = '';
-wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8; i++) wal('kolor', '#c99a60', 1.04, .74 + i * .115, .746 + i * .115, 5.4, .104, .104, 12, { grupa: 'bezcienia' }); wal('kolor', '#28180f', 1.04, .02, .68, 5.4, .014, .014, 6); wal('kolor', '#28180f', 1.04, 0, .02, 5.4, .11, .11, 12);
+    (function () {
+      const X = 2.67, Z = 5.56, CZE = '#8b2430', NOG = '#7d212b', d = function (x0, x1, y0, y1, f0, f1, k) { pud('kolor', k || NOG, X + x0, X + x1, y0, y1, Z - f1, Z - f0); };
+      const belka = function (a, b, sx, sf) {
+        const g = new T.BoxGeometry(sx, 1, sf).toNonIndexed(), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const q = p.getY(i) < 0 ? a : b; p.setXYZ(i, X + q[0] + p.getX(i), q[1], Z - q[2] + p.getZ(i)); } g.computeVertexNormals(); dodaj('kolor', g, NOG);
+      };
+      d(-.19, .19, .474, .5, .012, .256, CZE); d(-.05, .05, .5, .5005, .12, .146, '#2a0d10');
+      d(-.208, .208, .225, .25, .238, .392, CZE);
+      [-1, 1].forEach(function (s) {
+        belka([s * .192, 0, .02], [s * .158, .474, .046], .04, .034); belka([s * .175, .185, .244], [s * .158, .474, .214], .04, .034); belka([s * .194, 0, .378], [s * .182, .225, .362], .04, .034);
+        d(s * .158 - .009, s * .158 + .009, .43, .474, .046, .214); d(s * .177 - .009, s * .177 + .009, .183, .225, .036, .362);
+      });
+      d(-.158, .158, .43, .474, .205, .223); d(-.158, .158, .43, .474, .037, .055); d(-.182, .182, .183, .225, .353, .371); d(-.177, .177, .183, .225, .027, .045);
+      doniczka('#161f19', X, .5, Z - .134, .1, .16); rosnie = 'schodek'; sercowe(X, .65, Z - .134, .46, 13, 33, [2.2, 2.98, 4.9, 5.59]); rosnie = '';
+    })();
+    const RX = .836, RZ = 5.478;
+    wal('swiec', '#ffe2a6', RX, .68, 1.62, RZ, .1, .1, 12); for (let i = 0; i < 8; i++) wal('kolor', '#c99a60', RX, .74 + i * .115, .746 + i * .115, RZ, .104, .104, 12, { grupa: 'bezcienia' }); wal('kolor', '#28180f', RX, .02, .68, RZ, .014, .014, 6); wal('kolor', '#28180f', RX, 0, .02, RZ, .108, .108, 12);
     sciany();
     if (window.SZKIC) window.SZKIC({ T: T, M: M, dodaj: dodaj, pud: pud, wal: wal, pret: pret, poduszka: poduszka, kolor: kolor, napis: napis, W: W, D: D, H: H, ZACH: ZACH, OX: OX, REGAL: REGAL, WIERZBA: WIERZBA });
   }
@@ -601,11 +617,15 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
     while (z < r.z1 - .3) { const g = .018 + q() * .03, h = .2 + q() * .16; if (q() < .07) { z += .05; continue; } pud('kolor', K[Math.floor(q() * K.length)], r.x0 + .1 + q() * .03, W - .02, r.gora + .03, r.gora + .03 + h, z, z + g); z += g + .002; }
     kaczka(r.x0 + .12, r.gora + .03, r.z1 - .16, -PI / 2, 1.6); kaczka(r.x0 + .15, r.gora + .03, r.z1 - .26, -PI / 2 + .5, 1.2);
     saturn(4.13, r.wys, 4.76);
-    doniczka('#fdf6e2', 4.1, r.wys, 3.54, .1, .17); for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) dodaj('kolor', new T.CylinderGeometry(.103, .103, .03, 2, 1, true, (i + j % 2 / 2) * PI / 3, PI / 6), '#161f19', M(4.1, r.wys + .03 + j * .036, 3.54));
-    const SR = ['#3d5e48', '#8fa88a', '#577a4e', '#a9bca0']; rosnie = 'regal'; sercowe(4.1, r.wys + .15, 3.54, .2, 11, 51);
-    rosnie = 'pnacze'; [[4.02, 1.05, .2, 52], [4.1, .62, -.3, 53], [4.19, 1.3, .1, 54], [4.29, .8, -.2, 55]].forEach(function (v) { pnacze(v[0], r.wys + .03, r.z0 - .035, v[1], v[2], -.06, v[3], SR); pret('kolor', '#5d7b40', [4.1, r.wys + .15, 3.54], [v[0], r.wys + .03, r.z0 - .035], .004); }); rosnie = '';
-    doniczka('#fdf6e2', 4.14, r.wys, 4.12, .1, .15); doniczka('#e58a9d', 4.15, r.wys, 4.42, .08, .13); rosnie = 'regal'; sercowe(4.14, r.wys + .14, 4.12, .4, 12, 41); sercowe(4.15, r.wys + .12, 4.42, .34, 10, 42);
-    rosnie = 'pnacze'; pnacze(3.99, r.wys + .02, 4.18, .55, -1, .4, 43);        pnacze(4.0, r.wys + .02, 3.98, .42, -1, -.6, 44); pnacze(3.98, r.wys + .02, 4.7, .5, -1, .5, 45); rosnie = '';
+    const SX = 4.1, SZA = 3.545, pr = function (h) { return .078 + .022 * h / .17; }; doniczka('#b9ab8b', SX, r.wys, SZA, .1, .17); for (let j = 0; j < 4; j++) for (let i = 0; i < 6; i++) { const h = .018 + j * .036; dodaj('kolor', new T.CylinderGeometry(pr(h + .033) + .0015, pr(h) + .0015, .033, 2, 1, true, (i + j % 2 / 2) * PI / 3, PI / 6), '#161f19', M(SX, r.wys + h + .0165, SZA)); }
+    const SR = ['#3d5e48', '#6f8a70', '#577a4e', '#7f9a80'], G0 = [r.x0 - .2, W - .01, 3.2, 3.95]; rosnie = 'regal'; sercowe(SX, r.wys + .165, SZA, .24, 9, 51, G0);
+    [[-.075, .8, -.02, 52], [.03, .42, .03, 53], [.13, 1.15, .03, 54]].forEach(function (v) {
+      const x = SX + v[0], k = SX + v[0] * .45, y = r.wys, b = r.z0 - .012, e = [x + v[2] * .3, y + .012, b]; rosnie = 'regal'; zwis([[k, y + .155, SZA - .03], [k, y + .2, SZA - .075], [SX + v[0] * .7, y + .165, SZA - .112], [x, y + .05, b + .012], e], v[3], SR, .07, PI, .5);
+      rosnie = 'pnacze'; const P = [e, [x + v[2], y - .06, b - .006]], n = Math.ceil(v[1] / .2); for (let i = 1; i <= n; i++) P.push([x + v[2] * (i % 2 ? 1 : -1) * (1 + i * .25), y - .06 - (v[1] - .06) * i / n, b - .008]); zwis(P, v[3] + 9, SR, .085, PI, 0, 3);
+    });
+    rosnie = ''; doniczka('#fdf6e2', 4.14, r.wys, 4.12, .1, .15); doniczka('#e58a9d', 4.15, r.wys, 4.42, .08, .13); rosnie = 'regal'; sercowe(4.14, r.wys + .14, 4.12, .4, 12, 41, [3.7, W - .01, 3.8, 4.5]); sercowe(4.15, r.wys + .12, 4.42, .34, 10, 42, [3.7, W - .01, 4.1, 4.67]);
+    (function () { const x = 4.06, z = 3.83, y = r.wys, b = r.x0 - .014; rosnie = ''; doniczka('#3f6f6a', x, y, z, .072, .12); rosnie = 'regal'; sercowe(x, y + .115, z, .2, 9, 43, [3.85, 4.3, 3.66, 4.0]); const e = [b, y + .012, z + .03];
+      zwis([[x - .02, y + .11, z], [x - .055, y + .15, z + .005], [x - .085, y + .1, z + .012], [b + .014, y + .03, z + .024], e], 44, ZIEL, .06, -PI / 2, .5); rosnie = 'pnacze'; zwis([e, [b - .008, y - .07, z + .05], [b - .01, y - .2, z + .03], [b - .01, y - .34, z + .075], [b - .01, y - .5, z + .05]], 45, ZIEL, .09, -PI / 2); rosnie = ''; })();
     const slowo = nazwaSali('teksty', 'teksty'), G = 420, { ile: ILE, sz: SZ, wys: WYS, krok: KROK, pas: PAS } = ZINY;
     for (let i = 0; i < ILE; i++) {
       const c = (r.z0 + r.z1) / 2 + (i - (ILE - 1) / 2) * KROK, o = { grupa: 'zin' + i };
@@ -633,7 +653,7 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
     })();
     dodaj('kolor', new T.PlaneGeometry(.075, .075), '#e58a9d', M(ZACH + .03, 1.5, 3.93, PI / 2, 0, .06)); dodaj('kolor', new T.PlaneGeometry(.075, .075), '#e58a9d', M(2.9, 1.585, D - .03, PI, 0, -.05));
     obraz('okienny', 'n', 1.1, 1.76, { rama: CZ }); obraz('brazowy', 'n', 1.12, 1.36, { rama: '#28180f' });
-    obraz('drzewa', 'w', 1.18, 1.72, { rama: ZLOTO, kaczka: .5 }); obraz('pomidory', 'w', 2.98, 1.52, { rama: JASNA });
+    obraz('drzewa', 'w', 1.18, 1.72, { rama: '#6b3a1c', kaczka: .5 }); obraz('pomidory', 'w', 2.98, 1.52, { rama: JASNA });
     [[1.83, 1.78, '#5fb9cf', -.05], [1.94, 1.77, '#e58a9d', .04], [3.02, 1.86, '#f7d65f', .03]].forEach(function (k) { dodaj('kolor', new T.PlaneGeometry(.075, .075), k[2], M(W - .004, k[1], k[0], -PI / 2, 0, k[3])); });
     const kt = { grupa: 'kartki' }; [[OG.lewa - .012, OG.gora - .01, .7], [OG.lewa - OG.w + .012, OG.gora + .004, -.65]].forEach(function (t) { dodaj('kolor', new T.PlaneGeometry(.13, .04), kolor('#eadbc0').multiplyScalar(1.3), M(t[0], t[1], D - .044, PI, 0, t[2]), kt); });
     if (document.getElementById('slownik')) { const f0 = M(1.16, .535, 4.3, 1.42, .05), tm = { grupa: 'tom' }; dodaj('kolor', new T.BoxGeometry(.46, .045, .32), '#762814', f0, tm); dodaj('kolor', new T.BoxGeometry(.43, .05, .29), '#fdf6e2', f0.clone().multiply(M(0, .006, 0)), tm); dodaj('kolor', new T.BoxGeometry(.012, .052, .29), '#b17d45', f0.clone().multiply(M(0, .008, 0)), tm); }
