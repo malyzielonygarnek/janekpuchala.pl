@@ -657,7 +657,7 @@ window.Naprzeciwko = (function () {
     if (q.a) { const alt = q.a.querySelector('img').alt; q.a.setAttribute('aria-label', alt.startsWith(n) ? alt : n + ', ' + alt[0].toLowerCase() + alt.slice(1)); }
   });
   const przyciski = KOTKI.map(K => {
-    const li = document.createElement('li'), b = document.createElement('button'); li.className = 'kotek'; b.type = 'button'; b.className = 'okno-kota'; b.setAttribute('aria-label', K.kto.imie + (K.kto.pies ? ', pies w oknie' : K.kto.spi ? ', kot śpi w oknie' : ', kot w oknie')); li.append(b);
+    const li = document.createElement('li'), b = document.createElement('button'); li.className = 'kotek'; b.type = 'button'; b.className = 'okno-kota'; b.setAttribute('aria-label', K.kto.imie + (function (T) { return K.kto.pies ? T(', pies w oknie') : K.kto.spi ? T(', kot śpi w oknie') : T(', kot w oknie'); })(window.T || String)); li.append(b);
     b.addEventListener('click', async () => { if (spokoj.matches) return; if (K.kto.spi) { K.s.mruga = true; pokaz(); await spij(1100); K.s.mruga = false; pokaz(); return; } if (K.kto.scena) { for (let i = 0; i < 10; i++) { K.s.ogon = !(i % 2); pokaz(); await spij(130); } return; } for (const v of [true, false, true, false]) { K.s.mruga = v; pokaz(); await spij(v ? 420 : 160); } });
     b.addEventListener('focus', () => { const k = U && U.okna.find(o => o.kot === K); if (k && b.matches(':focus-visible') && !lot) dowiez(k); }); return b;
   });

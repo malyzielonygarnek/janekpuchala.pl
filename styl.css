@@ -408,8 +408,10 @@ dialog::backdrop { z-index: 50; }
 .zwykla .u-punch { max-width: 33em; margin-top: 14px; font-size: 21px; line-height: 1.45; text-wrap: pretty; }
 .zwykla .u-zwykle { margin-top: 10px; display: grid; gap: 8px; } .zwykla .u-zwykle:empty { display: none; } .zwykla .u-zwykle .zdanie { font-style: italic; color: #55321b; }
 .zwykla .u-spis { margin-top: 26px; border-top: 3px solid var(--ziel); display: grid; } .zwykla .u-spis a { min-height: 52px; display: flex; align-items: center; text-decoration: none; border-bottom: 1px solid rgb(115 70 36 / .35); } .zwykla .u-spis b { font-size: 27px; font-weight: 600; } .zwykla .u-spis b br { display: none; } .zwykla .u-spis a:hover b { color: var(--rdza); } .zwykla .u-spis .u-salon { display: none; }
-.zwykla .u-rog-strony { margin-top: 18px; } .zwykla:not(.js) .u-rog-strony { display: none; } .zwykla .u-rog-strony button { text-decoration: underline; text-underline-offset: 4px; padding-block: 8px; margin-block: -8px; }
+.zwykla .u-rog-strony { margin-top: 18px; } .zwykla:not(.js) .u-rog-strony > :not(.przelacz-jezyk) { display: none; } .zwykla .u-rog-strony :is(button, .przelacz-jezyk) { text-decoration: underline; text-underline-offset: 4px; padding-block: 8px; margin-block: -8px; }
 @media print { .salon #mala, .salon .u-ptak, .salon .u-ogonek, .u-rog-strony { display: none !important; } }
+.salon:lang(en) #mala .u-wez { margin-left: calc(-9 * var(--u)); } @media (max-width: 860px) { .salon:lang(en) #mala .u-wez { margin-left: calc(-16 * var(--u)); } .salon:lang(en) #mala .u-hej { margin-left: calc(-2 * var(--u)); letter-spacing: -.035em; } }
+@media (min-width: 861px) and (min-height: 521px) { .salon:lang(en) .u-malo h1 { top: calc(52 * var(--uj)); font-size: calc(86 * var(--uj)); } } @media (max-width: 860px) and (orientation: portrait) { .salon:lang(en) .u-malo h1 { top: calc(25 * var(--uj)); font-size: calc(39 * var(--uj)); } }
 .kiedy { font-size: 18px; }
 .salon .kiedy { color: var(--papier); background: var(--ciemne); width: fit-content; max-width: calc(100% - 32px); margin: -6px auto 0; padding: 2px 14px 5px; position: relative; z-index: 2; text-align: center; }
 .kiedy b { font-weight: 600; margin-right: .5em; }
@@ -707,6 +709,7 @@ dialog::backdrop { z-index: 50; }
 .zwykla .esej header { padding: 26px; }
 .zwykla .esej .strona-zina > p, .zwykla .esej .strona-zina > ol, .zwykla .esej .strona-zina > h3, .zwykla .esej footer { width: 100%; }
 .zwykla .bryla { display: none; }
+.po-ang { display: block; font-weight: 700; }
 .rama figure { background: var(--ramka, #55321b); }
 .r2 { --ramka: #a87a22; }
 .r3 { --ramka: #28180f; }

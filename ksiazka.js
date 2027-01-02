@@ -1,5 +1,6 @@
 window.Ksiazka = (function () {
   'use strict';
+  const T = window.T || function (s) { return s; };
   const zakladki = new Map();
   const nowy = function (t, k, h) { const e = document.createElement(t); if (k) e.className = k; if (h) e.innerHTML = h; return e; };
   function otworz(art, o) {
@@ -8,7 +9,8 @@ window.Ksiazka = (function () {
     const tresc = Array.from(zrodlo.children).filter(function (e) { return e !== stopka && e !== glowa; }).map(function (e) { return e.outerHTML; }).join('');
     [lewa, prawa, przod, tyl].forEach(function (s) { s.innerHTML = '<div class="okno"><div class="tekst">' + tresc + '</div></div><div class="inne"></div><span class="nr"></span>'; s.setAttribute('aria-hidden', 'true'); });
     lisc.append(przod, tyl); bryla.append(lewa, prawa, lisc);
-    const ster = nowy('div', 'ster', '<a class="wroc tasma" href="#teksty">' + art.querySelector('.wroc').innerHTML + '</a><button type="button" class="wstecz" aria-label="Poprzednia kartka"><i class="strzalka lewa"></i></button><span class="ktora" aria-live="polite"></span><button type="button" class="naprzod" aria-label="Następna kartka"><i class="strzalka"></i></button><button type="button" class="ciagiem tasma">czytaj jednym ciągiem</button>');
+    const ster = nowy('div', 'ster', '<a class="wroc tasma" href="#teksty">' + art.querySelector('.wroc').innerHTML + '</a><button type="button" class="wstecz" aria-label="' + T('Poprzednia kartka') + '"><i class="strzalka lewa"></i></button><span class="ktora" aria-live="polite"></span><button type="button" class="naprzod" aria-label="' + T('Następna kartka') + '"><i class="strzalka"></i></button><button type="button" class="ciagiem tasma">' + T('czytaj jednym ciągiem') + '</button>');
+    const jezyk = document.documentElement.lang; ster.lang = jezyk; [lewa, prawa, przod, tyl].forEach(function (s) { s.querySelector('.inne').lang = jezyk; });
     K.append(bryla, ster); art.append(K); art.classList.add('w-ksiazce');
     const wst = ster.querySelector('.wstecz'), nap = ster.querySelector('.naprzod'), kt = ster.querySelector('.ktora');
     let W = 0, Hs = 0, dwie = true, przed = 2, n = 0, kon = 0, k = 0, leci = null, zywa = true;
@@ -17,14 +19,14 @@ window.Ksiazka = (function () {
     function wypelnij(el, i) {
       const t = typ(i), inne = el.querySelector('.inne'); el.dataset.typ = t; el.querySelector('.nr').textContent = t === 'tekst' ? i - przed + 1 : '';
       if (t === 'tekst') el.querySelector('.tekst').style.transform = 'translateX(' + -(i - przed) * (el.oW + el.oG) + 'px)';
-      inne.innerHTML = t === 'okladka' ? okl.innerHTML : t === 'wewn' ? wewnatrz() : t === 'koniec' ? '<p class="tyt">koniec</p>' + stopka.innerHTML : '';
+      inne.innerHTML = t === 'okladka' ? okl.innerHTML : t === 'wewn' ? wewnatrz() : t === 'koniec' ? '<p class="tyt">' + T('koniec') + '</p>' + stopka.innerHTML : '';
       const zywe = dziala(el); inne.querySelectorAll('a, button').forEach(function (a) { a.tabIndex = zywe ? 0 : -1; }); if (el !== prawa && el !== lewa) return;
       ukryj(el, !zywe); ukryj(stopka, dziala(prawa) && prawa.dataset.typ === 'koniec'); [sub, foto].filter(Boolean).forEach(function (x) { ukryj(x, [lewa, prawa].some(function (s) { return dziala(s) && s.dataset.typ === 'wewn'; })); });
     }
     function dziala(el) { const t = el.dataset.typ; return t === 'koniec' ? el === prawa : t === 'wewn' && !!ma && el === (dwie ? lewa : prawa); }
     function ukryj(e, tak) { if (tak) e.setAttribute('aria-hidden', 'true'); else e.removeAttribute('aria-hidden'); }
     function wewnatrz() {
-      return '<p class="tyt" aria-hidden="true">' + glowa.querySelector('h2').innerHTML + '</p><p aria-hidden="true">' + glowa.querySelector('.podtytul').innerHTML + '</p>' + (sub ? '<div class="guziki">' + '<a class="guzik na-substack" href="' + sub.getAttribute('href') + '" target="_blank" rel="noopener">' + sub.innerHTML + '</a></div>' : '') + (foto ? foto.outerHTML.replace(' aria-hidden="true"', '').replace('loading="lazy"', '') : '') + '<p class="stopa" aria-hidden="true">' + glowa.querySelector('.meta').innerHTML + '</p>';
+      return '<p class="tyt" lang="pl" aria-hidden="true">' + glowa.querySelector('h2').innerHTML + '</p><p aria-hidden="true">' + glowa.querySelector('.podtytul').innerHTML + '</p>' + (sub ? '<div class="guziki">' + '<a class="guzik na-substack" href="' + sub.getAttribute('href') + '" target="_blank" rel="noopener">' + sub.innerHTML + '</a></div>' : '') + (foto ? foto.outerHTML.replace(' aria-hidden="true"', '').replace('loading="lazy"', '') : '') + '<p class="stopa" aria-hidden="true">' + glowa.querySelector('.meta').innerHTML + '</p>';
     }
     function strony() { return dwie ? [2 * k - 1, 2 * k] : [-1, k]; }
     function ile() { return dwie ? kon / 2 : kon; }
@@ -33,7 +35,7 @@ window.Ksiazka = (function () {
     function pokaz() {
       const s = strony(); wypelnij(lewa, s[0]); wypelnij(prawa, s[1]); lisc.hidden = true; K.classList.toggle('zamknieta', k === 0); K.classList.toggle('bez-lewej', k === 0);
       K.style.setProperty('--zostalo', 1 - k / ile()); K.style.setProperty('--przeczytane', k / ile());
-      wst.setAttribute('aria-disabled', k === 0); nap.setAttribute('aria-disabled', k === ile()); const o0 = dwie ? 0 : przed - 1; kt.textContent = k <= o0 ? 'okładka' : (k - o0 + ' z ' + (ile() - o0)); zakladki.set(id, miejsce());
+      wst.setAttribute('aria-disabled', k === 0); nap.setAttribute('aria-disabled', k === ile()); const o0 = dwie ? 0 : przed - 1; kt.textContent = k <= o0 ? T('okładka') : (k - o0 + ' ' + T('z') + ' ' + (ile() - o0)); zakladki.set(id, miejsce());
     }
     function idz(o1) {
       const na = Math.max(0, Math.min(ile(), k + o1)); if (na === k) return; if (leci) { leci.finish(); }

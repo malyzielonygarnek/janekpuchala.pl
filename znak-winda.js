@@ -148,7 +148,7 @@
   }
   let kas = null, dok = null, trzyma = null;
   const [WINDA, WYZEJ, NIZEJ, NAPIETRZE, PARTER] = (sala.dataset.winda || 'winda|piętro wyżej|piętro niżej|piętro|parter').split('|');
-  const NAPISY = (sala.dataset.windaNapisy || 'w górę|w dół').split('|');
+  const NAPISY = (sala.dataset.windaNapisy || (window.T || String)('w górę|w dół')).split('|');
   function zbudujKasete() {
     const d = document.createElement('div'); d.className = 'winda'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', WINDA);
     d.innerHTML = '<canvas class="beben" aria-hidden="true"></canvas>' + ['g', 'd'].map((k, i) => '<button type="button" class="guzik-windy ' + k + '"><span aria-hidden="true">' + NAPISY[i] + '</span></button>').join('') + '<span class="tylko-czytnik" role="status"></span>';
