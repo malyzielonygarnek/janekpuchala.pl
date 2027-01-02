@@ -37,5 +37,5 @@
   const RO = new ResizeObserver(x => x.forEach(i => opraw(i.target))); EL.forEach(e => RO.observe(e));
   const zdejmij = e => { RO.unobserve(e); e.querySelectorAll(':scope > canvas').forEach(c => c.remove()); e.classList.remove('w-ramie'); e.style.padding = ''; delete e.dataset.rama; delete e.dataset.jest; };
   const naWymiar = async (e, n, w, h, t) => { const im = await wczytaj(n).catch(() => null), k = [n, w, h, t].join(); if (im && e.dataset.jest !== k) { e.dataset.jest = k; naloz(e, im, DANE[n], w, h, t); } };
-  window.Ramy = { naWymiar: naWymiar, nazwy: Object.keys(DANE), zdejmij: zdejmij, zmien: (e, n) => { e.dataset.rama = n; delete e.dataset.jest; RO.observe(e); return opraw(e); } };
+  window.Ramy = { naWymiar: naWymiar, nazwy: Object.keys(DANE), zdejmij: zdejmij, zmien: (e, n) => { e.dataset.rama = n; if (DANE[n]) e.style.setProperty('--n', DANE[n].N[0]); delete e.dataset.jest; RO.observe(e); return opraw(e); } };
 })();

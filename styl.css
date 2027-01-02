@@ -159,10 +159,10 @@ dialog::backdrop { z-index: 50; }
 :root:has(#powiekszenie.w-ramce[open]) #wierzba :is(.zlota figcaption, .przy-ramie, .spacery time, .ustaw) { visibility: hidden; }
 .w-ramce, .w-ramce::backdrop { touch-action: pinch-zoom; }
 .w-ramce .kartka { width: var(--szer); background: none; }
-.w-ramce .awers { display: grid; grid-template-rows: var(--rzad) auto; place-items: center; align-content: start; min-height: calc(var(--rzad) + var(--podpis)); padding: 0; }
-.w-ramce .oprawa { padding: calc(var(--t) * 12); background: #28180f; box-shadow: none; }
+.w-ramce .awers { display: grid; grid-template-rows: var(--rzad) auto; place-items: center; place-content: start center; min-height: calc(var(--rzad) + var(--podpis)); padding: 0; }
+.w-ramce .oprawa { padding: calc(var(--t) * var(--n, 12)); background: #28180f; box-shadow: none; }
 .w-ramce .oprawa.w-ramie { background: none; }
-.w-ramce .awers img { --m: var(--mat); box-sizing: content-box; width: calc(var(--h) * 6 / 7); height: var(--h); max-width: none; max-height: none; padding: var(--m) var(--m) calc(var(--m) + .3 * var(--mat)); background: linear-gradient(#cdb990 0 0) 50% calc(var(--m) - 1px) / calc(100% - 2 * var(--m) + 2px) calc(var(--h) + 2px) no-repeat #f3e8cd; box-shadow: 0 0 0 2px #f3e8cd; touch-action: none; }
+.w-ramce .awers img { --m: max(3px, calc(var(--mat) - (var(--n, 12) - 12) * var(--t))); box-sizing: content-box; width: calc(var(--h) * 6 / 7); height: var(--h); max-width: none; max-height: none; padding: var(--m) var(--m) calc(var(--m) + .3 * var(--mat)); background: linear-gradient(#cdb990 0 0) 50% calc(var(--m) - 1px) / calc(100% - 2 * var(--m) + 2px) calc(var(--h) + 2px) no-repeat #f3e8cd; box-shadow: 0 0 0 2px #f3e8cd; touch-action: none; }
 .w-ramce [data-rama="czarna"] img { --m: calc(var(--mat) - 4 * var(--t)); box-shadow: 0 0 0 calc(var(--t) * 5) #f3e8cd; }
 .w-ramce [data-rama="liscie"] { --t: var(--tz); margin-bottom: calc(.3 * var(--mat)); }
 .w-ramce [data-rama="liscie"] img { padding: 0; background: none; box-shadow: none; }
@@ -174,6 +174,7 @@ dialog::backdrop { z-index: 50; }
 .w-ramce:not(.jedno) .zamknij { position: absolute; right: 0; }
 .w-ramce .licz { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 860px) { :root:has(#wierzba :is(.slowa, .ustaw)) .w-ramce { --wiersze: 3; } }
+@media (max-width: 560px) { .w-ramce { --t: clamp(1.25px, .36vw, 2px); } }
 @media (max-height: 500px) and (min-width: 600px) {
   .w-ramce { --mat: 3svh; --podpis: 0px; --form: 0px; --oddech: 26px; --bok: 236px; }
   .w-ramce .kartka { width: calc(var(--szer) + var(--bok)); }
@@ -1287,9 +1288,7 @@ a.zrodlo:hover { color: var(--rdza); }
 .zgaszone #wierzba:not(.ciemna) :is(.ptak, .na-stoliku) { filter: brightness(.8); }
 .salon .spacery { position: absolute; left: 0; top: 0; width: 100%; }
 .salon .spacery li { position: absolute; }
-.salon .ramka { position: relative; --t: var(--ts, 1.34px); display: block; padding: calc(var(--t) * 12); background: #28180f; }
-.salon .ramka[data-ramka="czarna"] { padding: calc(var(--t) * 14); }
-.salon .ramka[data-ramka="listewka"] { padding: calc(var(--t) * 10); }
+.salon .ramka { position: relative; --t: var(--ts, 1.34px); display: block; padding: calc(var(--t) * var(--n, 12)); background: #28180f; }
 .salon .ramka.w-ramie { background: none; }
 .spacery a { transition: translate .1s steps(2); scroll-margin: 84px 0 24px; }
 .spacery li:has(a:is(:hover, :focus-visible)) { z-index: 1; }
