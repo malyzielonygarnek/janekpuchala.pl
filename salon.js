@@ -349,7 +349,7 @@
   const GLO = [4.02, .97, 4.92];
   const KOT = [2.74 + OX, 1.74];
   const WIERZBA = { y: 1.6, z: 2.42 };
-  const EKRANY = { zdjecie: { x: 4.12, y: 1.05, z: 1.52, ry: .6, w: .64, h: .36, d: 1.4 }, muzyka: { x: 4.06, y: 1.05, z: .8, ry: .86, w: .42, h: .2625, d: 1.05 } };
+  const EKRANY = { zdjecie: { x: 4.25, y: 1.05, z: 1.45, ry: 0, w: .64, h: .36, d: 1.4 }, muzyka: { x: 4.06, y: 1.05, z: .8, ry: .86, w: .42, h: .2625, d: 1.05 } };
   const LAMPA = { x: .98, z: .36 };
   const LUZEM = function (w, h) { return w > 860 && h > 599 && w / h >= 1.2 ? 0 : Math.max(.4, Math.min(1, (w - 32) / 432)); };
   const OG = (function () {
@@ -504,7 +504,7 @@
       }
       dodaj('foto:' + n, new T.PlaneGeometry(E.w, E.h), '#ffffff', m.clone().multiply(M(-.0105, 0, 0, -PI / 2)), { grupa: 'foto' });
     });
-    dodaj('kolor', new T.BoxGeometry(.14, .016, .42), '#34342f', M(3.8, .764, 1.34, .28)); dodaj('kolor', poduszka(.09, .03, .06, .014), '#5f5b52', M(3.74, .77, 1.68, .28));
+    dodaj('kolor', new T.BoxGeometry(.14, .016, .42), '#34342f', M(3.9, .764, 1.4)); dodaj('kolor', poduszka(.09, .03, .06, .014), '#5f5b52', M(3.88, .77, 1.7));
     const KX = 3.76, KZ = 1.4; rosnie = 'krzeslo';
     wal('kolor', '#161f19', KX, .06, .44, KZ, .022, .022, 6); dodaj('kolor', poduszka(.46, .08, .46, .035), '#21322a', M(KX, .48, KZ)); dodaj('kolor', poduszka(.05, .52, .42, .022), '#1a2620', M(KX - .22, .86, KZ, 0, 0, .12));
     for (let i = 0; i < 5; i++) pret('kolor', '#161f19', [KX, .07, KZ], [KX + Math.sin(i * 1.257) * .25, .035, KZ + Math.cos(i * 1.257) * .25], .014); rosnie = '';
@@ -1068,7 +1068,7 @@ wal('swiec', '#ffe2a6', 1.04, .68, 1.62, 5.4, .1, .1, 12); for (let i = 0; i < 8
     const a = Math.atan2(-(x - poza.p.x), -(z - poza.p.z)) - poza.yaw; return -Math.atan2(Math.sin(a), Math.cos(a));
   }
   const BRYLY = { 'co-u-mnie': [1.22, .38, 3.2, 2.76, .78, 4.06], teksty: [3.9, 0, 3.42, 4.4, 1.92, 4.96], praca: [3.5, .55, .4, 4.4, 1.32, 2.1], kontakt: [3.02, 0, 5.5, 4.02, 2.12, 5.64], slownik: [.8, .28, 3.94, 1.56, 1.15, 4.66], glosnik: [3.92, .8, 4.83, 4.12, 1.02, 5.0], ksiega: [2.32 + STOLEK, .4, 3.78, 2.74 + STOLEK, .56, 4.12],
-    okno: [2.5 + OX, 1.38, -.02, 2.94 + OX, 1.54, .04], kot: [2.56 + OX, 1.56, -.2, 2.92 + OX, 1.94, 0], rama: [W - .16, WIERZBA.y - .32, WIERZBA.z - .38, W + .02, WIERZBA.y + .44, WIERZBA.z + .38], zdjecie: [3.86, .85, 1.22, 4.36, 1.26, 1.82], muzyka: [3.84, .88, .58, 4.28, 1.2, 1.04], kanapa: [ZACH, .2, 1.75, 2.92, .95, 2.76], stol: [1.08, .6, .8, 2.4, .8, 1.58],
+    okno: [2.5 + OX, 1.38, -.02, 2.94 + OX, 1.54, .04], kot: [2.56 + OX, 1.56, -.2, 2.92 + OX, 1.94, 0], rama: [W - .16, WIERZBA.y - .32, WIERZBA.z - .38, W + .02, WIERZBA.y + .44, WIERZBA.z + .38], zdjecie: [4.14, .8, 1.1, 4.38, 1.28, 1.8], muzyka: [3.84, .88, .58, 4.28, 1.2, 1.04], kanapa: [ZACH, .2, 1.75, 2.92, .95, 2.76], stol: [1.08, .6, .8, 2.4, .8, 1.58],
     karteczki: [3.28, 1.14, 0, 3.61, 1.3, .03], badyle: [.93 + OX, .89, .02, 2.36 + OX, 1.55, .3] };
   if (!document.getElementById('glosnik')) delete BRYLY.glosnik;
   function trafienie(x, y) {
