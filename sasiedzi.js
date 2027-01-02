@@ -957,9 +957,9 @@ window.Sasiedzi = function (N) {
     }
     const st = obrysKota(c); if (!N.widac(c.rz)) c.x = 9999; else if (c.siedzi > 0) { c.siedzi--; c.k = c.siedzi % 5 === 1 ? 1 : 0; }
     else { c.x += c.kier * (c.bieg ? 4 : 2); c.k ^= 1; if (c.bieg) c.bieg--; else if (c.stanie !== null && Math.abs(c.x - c.stanie) < 2) { c.stanie = null; c.siedzi = 9 + Math.floor(Math.random() * 8); c.k = 0; } }
-    if (c.x > G.b + 12 || c.x < G.a - 12) { c.x = null; c.kiedy = t + ile(15000, 30000); N.KOT.patrzy = 0; N.odmaluj(...st); return 900; }
+    if (c.x > G.b + 12 || c.x < G.a - 12) { c.x = null; c.kiedy = t + ile(15000, 30000); N.KOTKI.forEach(k => { k.s.patrzy = 0; }); N.odmaluj(...st); return 900; }
     c.y = wysoko(c.T, c.x); const no = obrysKota(c), x = Math.min(st[0], no[0]), y = Math.min(st[1], no[1]); N.odmaluj(x, y, Math.max(st[0], no[0]) + 17 - x, Math.max(st[1], no[1]) + 14 - y);
-    const kot = U.okna.find(o => o.kot); if (kot && Math.abs(kot.rz - c.rz) < 2) N.KOT.patrzy = Math.max(-1, Math.min(1, Math.round((c.x - kot.x - 22) / 26))); return c.siedzi ? 360 : 105;
+    U.okna.forEach(o => { if (o.kot && Math.abs(o.rz - c.rz) < 2) o.kot.s.patrzy = Math.max(-1, Math.min(1, Math.round((c.x - o.x - 22) / 26))); }); return c.siedzi ? 360 : 105;
   }
   function kocur(g) { const c = KOCUR, s = (c.siedzi ? RUDY.siedzi[c.k] : c.T.some(q => c.x >= q.a && c.x <= q.b) ? RUDY.idzie[c.k] : RUDY.skok)[c.kier]; g.drawImage(s, c.x - (s.width >> 1), c.y - s.height); }
   function ucieka(o) { if (N.spokoj.matches) return; const T = chodnik(o.sz, o.rz), x = o.x + 20; Object.assign(PIERNIK, { T: T, sz: o.sz, x: x, y: wysoko(T, x), kier: x > (o.sz.a + o.sz.b) / 2 ? -1 : 1, k: 0 }); }
