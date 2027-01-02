@@ -8,7 +8,7 @@ window.Ksiazka = (function () {
     const tresc = Array.from(zrodlo.children).filter(function (e) { return e !== stopka && e !== glowa; }).map(function (e) { return e.outerHTML; }).join('');
     [lewa, prawa, przod, tyl].forEach(function (s) { s.innerHTML = '<div class="okno"><div class="tekst">' + tresc + '</div></div><div class="inne"></div><span class="nr"></span>'; s.setAttribute('aria-hidden', 'true'); });
     lisc.append(przod, tyl); bryla.append(lewa, prawa, lisc);
-    const ster = nowy('div', 'ster', '<button type="button" class="wstecz" aria-label="Poprzednia kartka"><i class="strzalka lewa"></i></button><span class="ktora" aria-live="polite"></span><button type="button" class="naprzod" aria-label="Następna kartka"><i class="strzalka"></i></button>');
+    const ster = nowy('div', 'ster', '<a class="wroc tasma" href="#teksty">' + art.querySelector('.wroc').innerHTML + '</a><button type="button" class="wstecz" aria-label="Poprzednia kartka"><i class="strzalka lewa"></i></button><span class="ktora" aria-live="polite"></span><button type="button" class="naprzod" aria-label="Następna kartka"><i class="strzalka"></i></button><button type="button" class="ciagiem tasma">czytaj jednym ciągiem</button>');
     K.append(bryla, ster); art.append(K); art.classList.add('w-ksiazce');
     const wst = ster.querySelector('.wstecz'), nap = ster.querySelector('.naprzod'), kt = ster.querySelector('.ktora');
     let W = 0, Hs = 0, dwie = true, przed = 2, n = 0, kon = 0, k = 0, leci = null, zywa = true;
@@ -56,7 +56,7 @@ window.Ksiazka = (function () {
       lewa.oW = prawa.oW; lewa.querySelector('.tekst').style.columnWidth = prawa.oW + 'px';
       przed = dwie || ma ? 2 : 1; kon = przed + n + (dwie ? n % 2 : 0); k = kartka(m); pokaz(); zakladki.set(id, m);
     }
-    wst.addEventListener('click', function () { idz(-1); }); nap.addEventListener('click', function () { idz(1); });
+    wst.addEventListener('click', function () { idz(-1); }); nap.addEventListener('click', function () { idz(1); }); ster.querySelector('.ciagiem').addEventListener('click', function () { o.ciagiem(); });
     let p0 = null;
     bryla.addEventListener('pointerdown', function (e) { p0 = [e.clientX, e.clientY]; });
     bryla.addEventListener('click', function (e) {

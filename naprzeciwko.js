@@ -210,6 +210,22 @@ window.Naprzeciwko = (function () {
         reka(g, 23, 13, 25, 17, 22, 21); reka(g, 15, 12, ...(k === 4 ? [11, 17] : k ? [10, 12] : [11, 9])); if (!k) wieszak(nie, 7, 12); if (k === 2) g.drawImage(nie.bokiem, 3, 13); if (k === 3) g.drawImage(nie.plasko, 3, 18);
       },
     },
+    bowle: {
+      rysuj(g, s) {
+        const k = s.krok === undefined ? 5 : s.krok, lezy = n => k > n;
+        blask(g, 20, 2, 36, ['k', 'j', 'i', 'h', 'g']);
+        p(g, 'd', 0, 6, 12, 1); p(g, 'd', 28, 6, 12, 1); [['n', 1, 3], ['t', 4, 4], ['5', 7, 3], ['o', 29, 4], ['k', 32, 3], ['6', 35, 4]].forEach(q => { p(g, q[0], q[1], 6 - q[2], 2, q[2]); p(g, 'b', q[1], 6 - q[2], 2, 1); });
+        p(g, 'b', 19, 0, 1, 2); p(g, '4', 16, 2, 7, 1); p(g, '5', 15, 3, 9, 1); p(g, 'l', 18, 4, 3, 1);
+        p(g, 'c', 16, 6, 8, 3); p(g, 'c', 15, 7, 10, 2); p(g, 'r', 16, 9, 8, 5); p(g, 'b', 17, 10, 2, 1); p(g, 'b', 21, 10, 2, 1); p(g, 'c', 17, 12, 6, 2); p(g, 'q', 19, 11, 2, 1);
+        p(g, 'l', 13, 15, 14, 9); p(g, 'D', 13, 15, 14, 1); p(g, '4', 16, 16, 8, 8); p(g, '5', 16, 16, 8, 1); p(g, 'l', 11, 16, 2, 5); p(g, 'l', 27, 16, 2, 5); p(g, 'r', 11, 20, 3, 2); p(g, 'r', 26, k > 0 && k < 5 ? 17 : 20, 3, 2);
+        p(g, 'f', 0, 28, 40, 1); p(g, 'e', 0, 29, 40, 3); p(g, 'd', 0, 31, 40, 1);
+        p(g, 'i', 1, 27, 8, 1); p(g, 'I', 2, 25, 3, 2); p(g, '6', 2, 24, 2, 1); p(g, '6', 6, 25, 2, 2);
+        if (lezy(1)) { p(g, 'l', 13, 21, 7, 2); p(g, 'k', 14, 20, 4, 1); } if (lezy(2)) { p(g, 'p', 20, 20, 5, 3); p(g, 'q', 20, 20, 4, 1); } if (lezy(3)) { p(g, '6', 24, 21, 3, 2); p(g, '7', 24, 20, 2, 1); } if (lezy(4)) { p(g, 'I', 17, 19, 2, 2); p(g, 'E', 22, 19, 2, 1); p(g, '5', 19, 19, 1, 2); }
+        if (k > 0 && k < 5) p(g, ['l', 'p', '6', 'I'][k - 1], [16, 21, 24, 18][k - 1], 16, 2, 2);
+        p(g, 'x', 11, 23, 18, 1); p(g, 'y', 11, 23, 12, 1); p(g, 'w', 12, 24, 16, 2); p(g, 'x', 13, 24, 4, 1); p(g, 'w', 14, 26, 12, 1); p(g, 'v', 16, 27, 8, 1);
+        if (k === 5) [[15, 15], [20, 14], [25, 16]].forEach((q, i) => { const d = s.para % 2 ^ i % 2; p(g, 'l', q[0] + d, q[1], 1, 2); p(g, 'l', q[0] + 1 - d, q[1] + 2, 1, 1); });
+      },
+    },
     salon: {
       rysuj(g, s) {
         blask(g, 19, 6, 34, ['7', '6', '5', '4', '3', '3']);
@@ -561,6 +577,7 @@ window.Naprzeciwko = (function () {
     [() => PR.filter(q => naOku(q) && migocze(q)), L => { miga = (miga + 1) % MIGA.length; L.forEach(q => { q.s.blysk = q.nad ? 2 : MIGA[miga][0]; }); return MIGA[miga][1]; }],
     [pr('ostatnia-brama'), seria('statek', [[0, 260], [1, 260], [2, 260], [3, 260], [4, 260], [5, 260], [6, [2000, 5000]]])],
     [pr('krowodrza'), seria('zuje', [[1, 260], [0, 200], [-1, 260], [0, 200], [1, 260], [0, 200], [-1, 260], [0, [1800, 4200]]])], [pr('krowodrza'), seria('mruga', [[true, 150], [false, [2600, 6000]]])], [pr('krowodrza'), seria('ucho', [[true, 140], [false, 140], [true, 140], [false, [6000, 11000]]])],
+    [pr('bowle'), seria('krok', [[0, 700], [1, 320], [2, 320], [3, 320], [4, 320], [5, [5000, 9000]]])], [pr('bowle'), licz('para', 620)],
     [pr('salon'), licz('nuta', 540)], [kocur, seria('mruga', [[true, 190], [false, 4500]])], [kocur, seria('ogon', [[true, 420], [false, [6000, 12000]]])],
     [typ('telewizor'), L => { L.forEach(s => { s.blysk = 1 - (s.blysk || 0); }); return [500, 1900]; }], [typ('taniec'), licz('krok', 660)], [typ('choinka'), licz('lampki', 1000)], [typ('kuchnia'), licz('para', 420)],
     [typ('cien'), L => { let idzie = false; L.forEach(s => { s.x = s.x === undefined || s.x === null ? -13 : s.x < 40 ? s.x + 1 : null; if (s.x !== null) idzie = true; }); return idzie ? 130 : [15000, 32000]; }],
@@ -572,7 +589,7 @@ window.Naprzeciwko = (function () {
     clearTimeout(petla); if (!tu || spokoj.matches) return; const t = performance.now(); let zmiana = false;
     if (!document.hidden) ZADANIA.forEach(z => { if (z.t > t) return; const L = z.kto(), d = L.length ? z.f(L) : 900; z.t = t + (Array.isArray(d) ? ile(d[0], d[1]) : d); if (L.length) zmiana = true; }); if (zmiana) pokaz(); petla = setTimeout(zyj, TRAM.x !== null || znak && znak.zyj ? 55 : 120);
   }
-  function spokojnie() { PR.forEach(q => { q.s = { poza: 2, blysk: 1, statek: 3, nuta: 1 }; }); KOT.mruga = KOT.ogon = false; pustaUlica(); if (WEJSCIE) Object.assign(WEJSCIE.s, NOC.wejscie.s); if (SAS) SAS.spocznij(); SCHODY.rz = -1; if (U && !SAS) U.okna.forEach(o => { if (o.s) { o.s.jest = o.typ !== 'klatka'; delete o.s.kto; o.s.x = o.typ === 'cien' ? 14 : null; } }); }
+  function spokojnie() { PR.forEach(q => { q.s = { poza: 2, blysk: 1, statek: 3, nuta: 1, krok: q.scena === 'bowle' ? 5 : undefined }; }); KOT.mruga = KOT.ogon = false; pustaUlica(); if (WEJSCIE) Object.assign(WEJSCIE.s, NOC.wejscie.s); if (SAS) SAS.spocznij(); SCHODY.rz = -1; if (U && !SAS) U.okna.forEach(o => { if (o.s) { o.s.jest = o.typ !== 'klatka'; delete o.s.kto; o.s.x = o.typ === 'cien' ? 14 : null; } }); }
   function mrugaj(tak) { if (tu || !U || !!KOT.mruga === tak || !kocur().length) return; KOT.mruga = tak; pokaz(); }
   const lista = sala.querySelector('.szyba'), okno = document.getElementById('powiekszenie'), div = (n, gdzie) => { const d = document.createElement('div'); d.className = n; if (gdzie) gdzie.append(d); return d; };
   const zaSzyba = div('za-szyba'), zBlokiem = div('z-blokiem', zaSzyba), znakBlok = div('miejsce-znaku'), znakSzyba = div('miejsce-znaku', zaSzyba); lista.before(zaSzyba); zBlokiem.append(lista, znakBlok);
