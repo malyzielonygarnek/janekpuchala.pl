@@ -113,6 +113,50 @@ window.Naprzeciwko = (function () {
     '....dd.dddbddbddbdd',
     '....bb.bb.bddbddbdd',
     '...fffdfffddbddbddb') } };
+  const LUSIA = { imie: 'Lusia', pies: true, scena: 'lusia', siedzi: obrazek(
+    '...................bb.....',
+    '..................beb.....',
+    '.................beeb.....',
+    '................beEeb.....',
+    '.bbbbb..........bEEeb.....',
+    'beeeeebb.fffff..bEEe......',
+    'beEEEEeeffggggffbEeb......',
+    '.beEEEeggggffggggeb.......',
+    '..bbeeegggggfggggggf......',
+    '.....bgghhggghhggf........',
+    '......ghkhgffghkhg........',
+    '......ghhhgffghhhg........',
+    '......ghhhhffhhhhg........',
+    '......ghhkDCCDkhhg........',
+    '.......hkkDaaDkkh.........',
+    '.......kDkkaakkDk.........',
+    '........kDkbbkDkk.........',
+    '.......kkkDDDDkkkk........',
+    '......gkkkkkkkkkkk........',
+    '.....ggkkkkkkkkkkkg.......',
+    '....gggkkkkkkkkkkkg.......',
+    '...fgggkkkkkkkkkkkg.......',
+    '...fggggkkkkkkkkkkg.......',
+    '..ffggggkkkkkkkkkgg.......',
+    '..fgggghkkkkkkkkkhg.......',
+    '..fggghhhkkDkkkkkhh.......',
+    '..ffgghkkkDDDkkkDkkk......',
+    '...ffgkkkkDfDDDDDkkk......') };
+  const FIGMA = { imie: 'Figma', scena: 'figma', spi: true, siedzi: obrazek(
+    '........BBBBBBB',
+    '.....BBBBBBBBBBBBB....A......A',
+    '...BBBBBBrrrBBBBBBBB..BA....AB',
+    '..BBBBBBrrrrrBBBBBBBB.BrA..ArB',
+    '.BBBBBBBBrrrBBBBBBBBBABBBrkBBBB',
+    '.BBBBBBBBBBBBBBBBBBBrABBBrkBBBBB',
+    'BBBBBBBBBBBBBBBBBBBrrABBBkkBBBBB',
+    'BBBBBBBBBBBBBBBBBBrrrABBBkkBBBBB',
+    'BBBBBBBBBBBBBBBBBrrrrABBkkkkBBBB',
+    'ABBBBBkkkBBBBBBBBrrrkAAkkEEkkBBA',
+    'ABBBBkkkkkBBBBBBrrrkkkAkkkkkkBA',
+    'AABBkkkkkkkBBBBrrrkkkkkkkkkkkk',
+    '.AAAAAAAAAAAAkkrrrrkkkkkkk',
+    '..AAAAAAAAAAAA') };
   const KTORY = (() => {
     const z = (location.search.match(/[?&]kot=(kulka|marcysia)\b/) || [])[1]; if (z) return KOTY[z];
     return KOTY.kulka;
@@ -268,6 +312,18 @@ window.Naprzeciwko = (function () {
     gasnie(g, s) { if (!s.jest) { ZWYKLE.ciemne(g, { r: 0 }); return; } pokoj(g, ['j', 'h', 'g', 'f'], 12, 4); p(g, 'b', 12, 0, 1, 3); p(g, 'q', 8, 3, 9, 3); p(g, 'k', 9, 6, 7, 1); p(g, 'd', 23, 7, 11, 9); p(g, 'x', 24, 8, 9, 7); p(g, '4', 24, 12, 9, 3); p(g, 'd', 20, 23, 17, 9); p(g, 'c', 20, 27, 17, 1); p(g, '3', 5, 20, 1, 12); p(g, '3', 3, 21, 5, 2); p(g, '4', 2, 24, 7, 2); },
     akwarium(g, s) { p(g, '0', 0, 0, 40, 32); blask(g, 20, 17, 26, ['F', 'x', 'w', '#0d1420']); p(g, 'b', 6, 8, 28, 2); p(g, 'x', 7, 10, 26, 14); p(g, 'y', 7, 10, 26, 3); p(g, 'F', 7, 10, 26, 1); p(g, 's', 7, 22, 26, 2); [[10, 15, 1, 7], [11, 17, 1, 5], [28, 13, 1, 9], [27, 16, 1, 6], [30, 18, 1, 4]].forEach(l => p(g, '6', ...l)); const x = 13 + (s.ryba || 0); p(g, 'q', x, 15, 3, 2); p(g, 'r', x + 3, 14, 1, 1); p(g, 'r', x + 3, 17, 1, 1); p(g, 'u', 24 - (s.ryba >> 1 || 0), 19, 2, 1); p(g, 'b', 5, 24, 30, 2); p(g, '0', 7, 26, 26, 6); },
     choinka(g, s) { pokoj(g, ['h', 'g', 'f', 'e'], 15, 12); p(g, 'd', 27, 6, 9, 8); p(g, 'x', 28, 7, 7, 6); p(g, 'l', 30, 9, 3, 1); p(g, 'd', 26, 21, 13, 11); p(g, 'c', 26, 26, 13, 1); p(g, 'e', 25, 20, 15, 1); p(g, 'I', 29, 17, 4, 3); p(g, 'l', 31, 17, 1, 3); p(g, '5', 35, 15, 3, 5); for (let i = 0; i < 22; i++) { const w = 1 + (i % 7) + Math.floor(i / 7) * 2; p(g, i % 7 > 4 ? '3' : '4', 15 - w, 6 + i, w * 2 + 1, 1); } p(g, 'd', 14, 28, 3, 4); p(g, 'u', 14, 3, 3, 3); p(g, 'l', 15, 4); [[14, 9], [12, 13], [17, 12], [11, 18], [16, 17], [19, 19], [9, 25], [13, 23], [18, 24], [21, 26], [15, 27]].forEach((q, i) => p(g, (i + (s.lampki || 0)) % 3 === 0 ? 'l' : ['u', 'I', 'F'][i % 3], q[0], q[1])); p(g, 'o', 4, 28, 6, 4); p(g, 'u', 6, 28, 1, 4); p(g, 'x', 20, 29, 5, 3); p(g, 'l', 22, 29, 1, 3); },
+    lusia(g, s) {
+      blask(g, 30, 3, 40, ['j', 'i', 'h', 'g']); p(g, 'b', 19, 0, 2, 32); p(g, 'B', 0, 9, 40, 1); p(g, 'A', 0, 10, 40, 22); p(g, '0', 27, 12, 1, 15); p(g, 'H', 0, 27, 40, 5); p(g, 'n', 0, 27, 40, 1); for (let x = 0; x < 40; x += 2) p(g, x % 4 ? 'p' : 'q', x, 30, 1, 2);
+      if (s.ogon) { p(g, 'f', 5, 24, 4, 3); p(g, 'f', 3, 20, 3, 5); p(g, 'g', 3, 20, 1, 4); p(g, 'l', 3, 18, 2, 2); } else { p(g, 'f', 3, 27, 6, 3); p(g, 'g', 3, 27, 5, 1); p(g, 'l', 1, 28, 2, 2); }
+      g.drawImage(LUSIA.siedzi, 6, 3); const d = s.patrzy || 0; [14, 20].forEach(x => { if (s.mruga) p(g, 'c', x, 14, 2, 1); else { p(g, 'a', x + d, 13, 2, 2); p(g, 'D', x + d, 13); } });
+    },
+    figma(g, s) {
+      blask(g, 30, 2, 40, ['j', 'i', 'h', 'g']); for (let x = 1; x < 17; x += 4) { p(g, '5', x, 2, 3, 20); p(g, '6', x, 2, 1, 19); p(g, '3', x + 3, 4, 1, 16); }
+      p(g, 'C', 0, 23, 40, 9); p(g, 'D', 0, 23, 40, 1); p(g, 'B', 0, 31, 40, 1); p(g, 'B', 31, 25, 1, 7);
+      if (s.ogon) g.drawImage(FIGMA.siedzi, 0, 0, 21, 6, 3, 9, 21, 6); g.drawImage(FIGMA.siedzi, 3, 10); p(g, 'r', 18, 22, 4, 4); p(g, 'i', 18, 23, 1, 3); p(g, 'k', 18, 26, 4, 3); p(g, 'D', 19, 28, 1, 1);
+      [25, 31].forEach(x => { if (s.mruga) { p(g, '7', x, 16, 2, 2); p(g, 'a', x + 1, 16, 1, 2); } else { p(g, 'b', x - 1, 16); p(g, 'b', x, 17, 2, 1); p(g, 'b', x + 2, 16); } });
+      if (!s.mruga) (s.ogon ? [[32, 6]] : [[31, 7], [35, 2]]).forEach(([x, y]) => { p(g, 'd', x, y, 4, 1); p(g, 'd', x + 2, y + 1); p(g, 'd', x + 1, y + 2); p(g, 'd', x, y + 3, 4, 1); });
+    },
     kot(g, s, KTO) { if (KTO.lustro) { g.translate(40, 0); g.scale(-1, 1); } blask(g, 28, 4, 36, ['j', 'i', 'h', 'g']); p(g, 'b', 19, 0, 2, 32); g.drawImage(KTO.siedzi, 6, 8); const [futro, prega] = KTO.ogon; if (!s.mruga) { const d = (s.patrzy || 0) * (KTO.lustro ? -1 : 1); [11, 17].forEach(x => { p(g, KTO.powieka, x + d, 13, 2, 1); p(g, 'u', x + d, 14, 2, 2); }); } else [11, 17].forEach(x => p(g, 'b', x, 15, 2, 1)); if (s.ogon) { p(g, futro, 22, 29, 7, 3); p(g, futro, 28, 26, 2, 4); p(g, prega, 25, 29, 1, 3); p(g, prega, 28, 27, 2, 1); } else { p(g, futro, 22, 29, 10, 3); p(g, futro, 31, 30, 3, 2); [25, 28].forEach(x => p(g, prega, x, 29, 1, 3)); p(g, prega, 31, 30, 1, 2); } },
   };
   const WASKIE = {
@@ -307,11 +363,12 @@ window.Naprzeciwko = (function () {
     const wez = (x, y) => { let naj = null, b = 99; G.forEach(o => { if (zajete.includes(o)) return; const k = Math.abs((N > 1 ? kol.indexOf(o.x) / (N - 1) : .5) - x) * .9 + Math.abs(o.rz - y) + zajete.reduce((s, z) => s + (z.rz === o.rz && Math.abs(z.x - o.x) < 60 ? 3 : Math.abs(z.kol - o.kol) + Math.abs(z.rz - o.rz) === 1 ? .3 : 0), 0); if (k < b) { b = k; naj = o; } }); zajete.push(naj); return naj; };
     if (L) { zajete.push(L); wynik[0] = L; } (L ? [null, [1, 0], [0, 2]] : N < 3 ? [[0, 0], [1, 2], [0, 3]] : [[0, 0], [1, 1], [0, 2]]).forEach((c, i) => { if (c && i < ile) wynik[i] = wez(c[0], c[1]); }); const kot = wez(L ? .5 : 0, 1), obok = G.filter(o => o.rz === kot.rz && !zajete.includes(o)).sort((a, b) => Math.abs(a.x - kot.x) - Math.abs(b.x - kot.x))[0]; if (obok) zajete.push(obok);
     const n = ile - 3, od = Math.max(3, Math.min(Math.ceil((U.h - U.y0) / U.pietro), PIETER - Math.ceil(n / Math.max(1, N - 1)))); for (let i = 0; i < n; i++) wynik.push(wez([1, 0, .5][i % 3], od + (PIETER - 1 - od) * (n > 1 ? Math.pow(i / (n - 1), .6) : .45)));
-    return { projekty: wynik, koty: obok ? [kot, obok] : [kot] };
+    const pod = o => { const q = o && G.filter(w => w.rz > o.rz && !zajete.includes(w)).sort((a, b) => a.rz - b.rz || Math.abs(b.x - o.x) - Math.abs(a.x - o.x))[0]; if (q) zajete.push(q); return q; }, pies = pod(kot), figma = pod(pies);
+    return { projekty: wynik, koty: obok ? [kot, obok] : [kot], pies: pies, figma: figma };
   }
   function zaludnij() {
     const m = przydziel(U, PR.length), r = los(31), B = (NOC.naBalkonach || ['pranie', 'rower', 'kwiaty', 'antena', 'rower', 'kwiaty', 'pranie']).slice(), zajete = o => o.pr || o.kot || o.jasne; let n = 0; U.pora = PORA.nazwa; U.zima = PORA.snieg; U.swieta = PORA.swieta; if (U.swieta) B.unshift('lampki'); U.sa = !!m;
-    U.okna.forEach(o => { o.pr = o.balkon = null; o.kot = o.jasne = false; o.typ = ''; o.s = { r: r(), jest: true }; }); if (m) { m.projekty.forEach((o, i) => { o.pr = PR[i]; PR[i].o = o; }); if (m.koty.length < 2) m.koty[0].kot = KOTKI[0]; else m.koty.sort((a, b) => a.x - b.x).forEach((o, i) => { o.kot = KOTKI.find(k => !!k.kto.lustro === !i); }); }
+    U.okna.forEach(o => { o.pr = o.balkon = null; o.kot = o.jasne = false; o.typ = ''; o.s = { r: r(), jest: true }; }); if (m) { m.projekty.forEach((o, i) => { o.pr = PR[i]; PR[i].o = o; }); if (m.koty.length < 2) m.koty[0].kot = KOTKI[0]; else m.koty.sort((a, b) => a.x - b.x).forEach((o, i) => { o.kot = KOTKI.find(k => !!k.kto.lustro === !i); }); if (m.pies) m.pies.kot = KOTKI[2]; if (m.figma) m.figma.kot = KOTKI[3]; }
     [[U.glowna, PIETRA], [U.boczna, LEWE]].forEach(([sz, plan]) => { if (sz) U.rzedy.forEach((rz, j) => {
       const R = rz.filter(o => o.sz === sz && o.w === OW), miejsce = o => R.length > 1 ? R.indexOf(o) / (R.length - 1) : .5, ile = Math.max(1, R.length - (sz === U.glowna && R.length < 3 && !(j % 2) && R.some(zajete) ? 0 : 1));
       (plan[j] || '').split(' ').filter(Boolean).forEach(t => { const [co, gdzie] = t.split(':'), [a, b] = co.split('/'), W = R.filter(o => !zajete(o)); if (!W.length || R.length - W.length >= ile) return; const g = R.length === 2 && gdzie === '.5' ? j % 2 : gdzie, o = W.reduce((p, q) => Math.abs(miejsce(q) - g) < Math.abs(miejsce(p) - g) ? q : p); o.typ = b && !U.swieta ? b : a; o.jasne = true; });
@@ -397,7 +454,7 @@ window.Naprzeciwko = (function () {
     const d = U.grunt + 5; p(g, '0', x, y + 8, 2, d - y - 8); p(g, '#33415f', x, y + 10, 1, d - y - 12); p(g, '0', x - 1, d - 9, 4, 9); p(g, '0', x - 2, d - 2, 6, 3); p(g, '0', x - 1, y + 20, 4, 2);
     p(g, '0', x - 3, y, 8, 1); p(g, '0', x - 1, y - 2, 4, 2); p(g, '0', x - 3, y + 1, 1, 6); p(g, '0', x + 4, y + 1, 1, 6); p(g, 'l', x - 2, y + 1, 6, 6); p(g, 'u', x - 2, y + 5, 6, 2); p(g, '0', x - 2, y + 7, 6, 1); if (U.zima) { p(g, 'z', x - 3, y - 1, 8, 1); p(g, 'l', x - 1, y - 3, 4, 1); }
   }
-  const KOT = {}, KOTKI = [{ kto: KTORY, s: KOT }, { kto: KTORY === KOTY.kulka ? KOTY.marcysia : KOTY.kulka, s: {} }], ciepla = ['e', 'd', 'c'], chlodna = ['x', 'x', 'w'], rozowa = ['H', 'm', 'm'], SWIATLO = { telewizor: chlodna, akwarium: chlodna, rosliny: rozowa, lazienka: chlodna, ciemne: null, firana: null, zaslonieta: null }, LUNY = {};
+  const KOT = {}, KOTKI = [{ kto: KTORY, s: KOT }, { kto: KTORY === KOTY.kulka ? KOTY.marcysia : KOTY.kulka, s: {} }, { kto: LUSIA, s: {} }, { kto: FIGMA, s: {} }], ciepla = ['e', 'd', 'c'], chlodna = ['x', 'x', 'w'], rozowa = ['H', 'm', 'm'], SWIATLO = { telewizor: chlodna, akwarium: chlodna, rosliny: rozowa, lazienka: chlodna, ciemne: null, firana: null, zaslonieta: null }, LUNY = {};
   function luna(g, o, kol, sila) {
     if (!kol || sila <= 0) return; const R = Math.round(8 + 18 * sila), x0 = o.x - R, y0 = o.y - R, k = [kol[0], o.w, R, x0 & 3, y0 & 3].join(); let c = LUNY[k];
     if (!c) { c = LUNY[k] = plotnoN(o.w + 2 * R, OH + 2 * R); const q = pedzel(c); for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) { const a = 1 - Math.hypot(Math.max(R - x, 0, x - R - o.w + 1), Math.max(R - y, 0, y - R - OH + 1)) / R; if (a > 0 && raster(x + x0, y + y0, Math.pow(a, 1.7) * .97)) p(q, kol[a > .82 ? 0 : a > .6 ? 1 : 2], x, y); } }
@@ -423,7 +480,7 @@ window.Naprzeciwko = (function () {
   }
   function zaslonka(g, x, w, prawa) { for (let i = 0; i < w; i++) { const f = (i + (prawa ? 1 : 0)) % 4; p(g, f === 0 ? 'n' : f === 2 ? 'p' : 'o', x + i, 0, 1, 32); } p(g, 'm', prawa ? x : x + w - 1, 0, 1, 32); p(g, 'q', prawa ? x + 1 : x + w - 2, 0, 1, 32); }
   function malujOkno(g, o) {
-    const pr = o.pr, sw = pr ? pr.wl : 2; let sc, s, jasne; if (pr) { sc = SCENY[pr.scena]; jasne = sw > 0; s = pr.s; } else if (o.kot) { sc = { rysuj: (g, s) => ZWYKLE.kot(g, s, o.kot.kto) }; s = o.kot.s; jasne = true; } else { sc = { rysuj: (o.w === OW ? ZWYKLE : WASKIE)[o.typ] }; s = o.s; jasne = !/^(ciemne|firana|zaslonieta)$/.test(o.typ) && s.jest !== false; }
+    const pr = o.pr, sw = pr ? pr.wl : 2; let sc, s, jasne; if (pr) { sc = SCENY[pr.scena]; jasne = sw > 0; s = pr.s; } else if (o.kot) { sc = { rysuj: (g, s) => ZWYKLE[o.kot.kto.scena || 'kot'](g, s, o.kot.kto) }; s = o.kot.s; jasne = true; } else { sc = { rysuj: (o.w === OW ? ZWYKLE : WASKIE)[o.typ] }; s = o.s; jasne = !/^(ciemne|firana|zaslonieta)$/.test(o.typ) && s.jest !== false; }
     ramka(g, o, jasne, pr && pr.nad); g.save(); g.translate(o.x + 2, o.y + 2); g.beginPath(); g.rect(0, 0, o.w - 4, OH - 4); g.clip();
     if (pr && !sw) ZWYKLE.ciemne(g, { r: 0 }); else sc.rysuj(g, s);
     if (pr && sw) { if (/u mnie/.test(pr.stan)) { const l = Math.round(3 + 6 * pr.zas), r = Math.round(3 + 2 * pr.zas); zaslonka(g, 0, l, false); zaslonka(g, 40 - r, r, true); } if (sw === 1) p(g, 'rgb(12 17 30 / .6)', 0, 0, 40, 32); }
@@ -568,7 +625,7 @@ window.Naprzeciwko = (function () {
     for (let y = 0, i = 0; y < U.h; y++) for (let x = 0; x < U.w; x++, i += 4) { const v = 1 - ((x / U.w - .5) ** 2 + (y / U.h - .5) ** 2) * .42, s = (B4[((rama2.maska[(y + n) * U.w + x] ? y : y + S) & 3) * 4 + (x & 3)] / 16 - .47) * 29, q = n => Math.max(0, Math.min(31, Math.round((t[i + n] * v + s) / 8.23))), k = (q(0) << 10 | q(1) << 5 | q(2)) * 3; t[i] = lut[k]; t[i + 1] = lut[k + 1]; t[i + 2] = lut[k + 2]; }
     g.putImageData(im, 0, 0);
   }
-  let tu = false, wSalonie = false, petla = 0, lot = null; const ile = (a, b) => a + Math.random() * (b - a), typ = n => () => U.okna.filter(o => o.sz && o.typ === n && widacRzad(o.rz)).map(o => o.s), naOku = q => q.wl === 2 && q.o && widacRzad(q.o.rz), pr = n => () => PR.filter(q => q.scena === n && naOku(q)).map(q => q.s), kocur = () => U.okna.some(o => o.kot && widacRzad(o.rz)) ? [KOT] : [], drugi = () => U.okna.some(o => o.kot === KOTKI[1] && widacRzad(o.rz)) ? [KOTKI[1].s] : [];
+  let tu = false, wSalonie = false, petla = 0, lot = null; const ile = (a, b) => a + Math.random() * (b - a), typ = n => () => U.okna.filter(o => o.sz && o.typ === n && widacRzad(o.rz)).map(o => o.s), naOku = q => q.wl === 2 && q.o && widacRzad(q.o.rz), pr = n => () => PR.filter(q => q.scena === n && naOku(q)).map(q => q.s), kocur = () => U.okna.some(o => o.kot && widacRzad(o.rz)) ? [KOT] : [], zwierz = i => () => U.okna.some(o => o.kot === KOTKI[i] && widacRzad(o.rz)) ? [KOTKI[i].s] : [], drugi = zwierz(1), piesek = zwierz(2), spioch = zwierz(3);
   const pokaz = () => { if (!U) return; maluj(); if (lataj) window.Salon.odswiezBlok(); else naEkran(); };
   const seria = (co, kroki) => { let i = -1; return L => { i = (i + 1) % kroki.length; L.forEach(s => { s[co] = kroki[i][0]; }); return kroki[i][1]; }; }, licz = (co, ms) => L => { L.forEach(s => { s[co] = (s[co] || 0) + 1; }); return ms; };
   const MIGA = [[1, [1500, 3600]], [2, 120], [0, 130], [2, 90], [1, 240], [0, 110], [2, [1100, 2600]], [0, 120], [1, 140], [2, 100]]; let miga = 0;
@@ -579,6 +636,8 @@ window.Naprzeciwko = (function () {
     [pr('krowodrza'), seria('zuje', [[1, 260], [0, 200], [-1, 260], [0, 200], [1, 260], [0, 200], [-1, 260], [0, [1800, 4200]]])], [pr('krowodrza'), seria('mruga', [[true, 150], [false, [2600, 6000]]])], [pr('krowodrza'), seria('ucho', [[true, 140], [false, 140], [true, 140], [false, [6000, 11000]]])],
     [pr('bowle'), seria('krok', [[0, 700], [1, 320], [2, 320], [3, 320], [4, 320], [5, [5000, 9000]]])], [pr('bowle'), licz('para', 620)],
     [pr('salon'), licz('nuta', 540)], [kocur, seria('mruga', [[true, 190], [false, 4500]])], [kocur, seria('ogon', [[true, 420], [false, [6000, 12000]]])], [drugi, seria('mruga', [[false, [2600, 5600]], [true, 190]])], [drugi, seria('ogon', [[false, [4000, 9000]], [true, 420]])],
+    [spioch, seria('ogon', [[true, 1500], [false, 1900]])],
+    [piesek, seria('mruga', [[false, 5300], [true, 170]])], [piesek, seria('ogon', [[false, [4000, 9000]], [true, 190], [false, 190], [true, 190], [false, 190], [true, 190]])],
     [typ('telewizor'), L => { L.forEach(s => { s.blysk = 1 - (s.blysk || 0); }); return [500, 1900]; }], [typ('taniec'), licz('krok', 660)], [typ('choinka'), licz('lampki', 1000)], [typ('kuchnia'), licz('para', 420)],
     [typ('cien'), L => { let idzie = false; L.forEach(s => { s.x = s.x === undefined || s.x === null ? -13 : s.x < 40 ? s.x + 1 : null; if (s.x !== null) idzie = true; }); return idzie ? 130 : [15000, 32000]; }],
     [typ('gasnie'), seria('jest', [[true, [12000, 26000]], [false, [6000, 14000]]])], [() => U.okna.filter(o => o.typ === 'klatka'), schody], [() => KTOS.x !== null || widacUlice() && performance.now() > KTOS.kiedy && !U.okna.some(o => o.typ === 'klatka') ? [KTOS] : [], idzieKtos],
@@ -598,11 +657,11 @@ window.Naprzeciwko = (function () {
     if (q.a) { const alt = q.a.querySelector('img').alt; q.a.setAttribute('aria-label', alt.startsWith(n) ? alt : n + ', ' + alt[0].toLowerCase() + alt.slice(1)); }
   });
   const przyciski = KOTKI.map(K => {
-    const li = document.createElement('li'), b = document.createElement('button'); li.className = 'kotek'; b.type = 'button'; b.className = 'okno-kota'; b.setAttribute('aria-label', K.kto.imie + ', kot w oknie'); li.append(b);
-    b.addEventListener('click', async () => { if (spokoj.matches) return; for (const v of [true, false, true, false]) { K.s.mruga = v; pokaz(); await spij(v ? 420 : 160); } });
+    const li = document.createElement('li'), b = document.createElement('button'); li.className = 'kotek'; b.type = 'button'; b.className = 'okno-kota'; b.setAttribute('aria-label', K.kto.imie + (K.kto.pies ? ', pies w oknie' : K.kto.spi ? ', kot śpi w oknie' : ', kot w oknie')); li.append(b);
+    b.addEventListener('click', async () => { if (spokoj.matches) return; if (K.kto.spi) { K.s.mruga = true; pokaz(); await spij(1100); K.s.mruga = false; pokaz(); return; } if (K.kto.scena) { for (let i = 0; i < 10; i++) { K.s.ogon = !(i % 2); pokaz(); await spij(130); } return; } for (const v of [true, false, true, false]) { K.s.mruga = v; pokaz(); await spij(v ? 420 : 160); } });
     b.addEventListener('focus', () => { const k = U && U.okna.find(o => o.kot === K); if (k && b.matches(':focus-visible') && !lot) dowiez(k); }); return b;
   });
-  { const L = przyciski.map(b => b.parentNode); if (PR[1]) PR[1].li.after(...L); else lista.append(...L); }
+  { const L = przyciski.map(b => b.parentNode), P = L.splice(2); if (PR[1]) PR[1].li.after(...L); else lista.append(...L); if (PR[2]) PR[2].li.after(...P); else lista.append(...P); }
   let prost = []; const wspolne = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)), naSzybie = (r, s) => ({ x: r.x, y: r.y - s * U.px, w: r.w, h: r.h });
   function miejsce(r, w, h, L, s) {
     const W = innerWidth, nazwa = document.querySelector('.pigulka').getBoundingClientRect(), O = [{ x: 0, y: 0, w: W, h: 84, f: .4 }, { x: nazwa.x - 10, y: 0, w: nazwa.width + 20, h: nazwa.bottom + 8, f: 9 }].concat([...znakSzyba.children].map(z => { const q = z.getBoundingClientRect(); return { x: q.x - 20, y: q.y - 12, w: q.width + 40, h: q.height + 24, f: 9 }; })); let naj = null;
